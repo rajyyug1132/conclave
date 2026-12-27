@@ -1,5 +1,7 @@
 # Five Votes on one page
 
+Live demo: https://five-votes.vercel.app
+
 **Design.** Five simple factors vote on 29 large US stocks. The total decides: buy, sell or stay out. Votes are equal, with no fitted weights. We decide after the close, trade at the next open, and pay 0.1% for each trade.
 
 **Version 1 failed.** Factors: trend, strength, dip, calm and our own SEC filing heartbeat. On 2014 to 2022 it made 7.7% per year with a worst drop of 13.3%; buy and hold had a drop of 34.2%. Then we froze the rules and opened 2023 to 2026 one time: 5.2% per year against 18.5%, with the same worst drop.

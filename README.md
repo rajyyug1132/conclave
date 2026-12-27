@@ -2,6 +2,8 @@
 
 A trading decision system for large US stocks. Each day, five factors vote **+1, 0 or -1**. The total decides: **buy, sell or stay out**. Every decision shows its reasons.
 
+**Live demo:** https://five-votes.vercel.app
+
 Dumroo Hackathon 2026, Problem 1. Historical data only, no real money.
 
 **The story in short:** version 1 looked good on the years that we used to build it, and then failed its sealed test. We learned why, built version 2, froze it, and tested it one time on 87 stocks that we had never used. Version 2 is better than version 1 in all three new groups. It still earns less than buy and hold.
