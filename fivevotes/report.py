@@ -6,7 +6,8 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from . import data
+from . import analysis, chart, data, v2
+from .analysis import Group
 from .experiments import Lab, curve_numbers, numbers, sharpe
 from .factors import NAMES
 from .settings import DESIGNS, MAIN, OPEN_PERIOD, VERSIONS
@@ -154,52 +155,158 @@ def between(values: list[float], digits: int = 1) -> str:
     return f"{min(values):.{digits}%} to {max(values):.{digits}%}"
 
 
-def summary_text(result: dict) -> list[str]:
+def comparison_rows(result: dict, groups: list[Group]) -> list[list[str]]:
+    """Version 2 against buy and hold, and against buy and hold with the same money in stocks."""
+    names = {
+        "**Version 2**": ("v2", "v2"),
+        "Buy and hold": ("hold", "hold"),
+        "Same money*": ("hold_same_share", "same"),
+    }
+    rows = []
+    for saved, group in zip(result["new_2023_2026"], groups, strict=True):
+        for name, (key, curve) in names.items():
+            n = saved[key]
+            rows.append(
+                [
+                    str(group.number),
+                    name,
+                    f"{n['yearly']:.1%}",
+                    f"{analysis.volatility(group.equity[curve]):.1%}",
+                    f"{-n['drawdown']:.1%}",
+                    f"{-n['worst_month']:.1%}",
+                    f"{n['sharpe']:.2f}",
+                    f"{group.winners[curve]:.0%}",
+                    "100%" if key == "hold" else f"{saved['v2']['invested']:.0%}",
+                ]
+            )
+    return rows
+
+
+def summary_text(result: dict, groups: list[Group]) -> list[str]:
     """The main result of version 2, and what the lower risk cost."""
-    groups = result["new_2023_2026"]
-    names = {"**Version 2**": "v2", "Buy and hold": "hold", "Same money*": "hold_same_share"}
-    rows = [
-        [
-            str(number),
-            name,
-            f"{group[key]['yearly']:.1%}",
-            f"{-group[key]['drawdown']:.1%}",
-            f"{-group[key]['worst_month']:.1%}",
-            f"{group[key]['sharpe']:.2f}",
-            "100%" if key == "hold" else f"{group['v2']['invested']:.0%}",
-        ]
-        for number, group in enumerate(groups, 1)
-        for name, key in names.items()
-    ]
-    head = ["Group", "", "Profit per year", "Worst drop", "Worst month", "Sharpe", "In stocks"]
-    invested = between([group["v2"]["invested"] for group in groups], 0)
-    luckier = between([1 - group["beats_random_drop"] for group in groups], 1)
-    better = sum(group["v2"]["sharpe"] > group["hold"]["sharpe"] for group in groups)
+    saved = result["new_2023_2026"]
+    invested = between([n["v2"]["invested"] for n in saved], 0)
+    luckier = between([1 - n["beats_random_drop"] for n in saved], 1)
+    better = sum(n["v2"]["sharpe"] > n["hold"]["sharpe"] for n in saved)
+    head = ["Group", "", "Profit per year", "Volatility", "Worst drop", "Worst month"]
+    head += ["Sharpe", "Winners**", "In stocks"]
     return [
         "# Backtest report",
         "",
-        "Made by `python -m fivevotes report`. Costs are included. No real money.",
+        "Made by `python -m fivevotes report`. All results are after costs. No real money.",
         "",
         "## Main result: version 2 on 87 new stocks, 2023 to 2026",
         "",
-        *table(head, rows),
+        *table(head, comparison_rows(result, groups)),
         "",
-        "*Buy and hold with the same share of the money in stocks as version 2. The rest is cash.",
+        "*Buy and hold with the same share of the money in stocks as version 2. The rest is cash. "
+        "**For version 2, the trades that made a profit. For buy and hold, the stocks that rose.",
+        "",
+        "![The value of one dollar in each group](docs/growth.svg)",
         "",
         "**What we gave up, and what we got.** Version 2 made less profit than buy and hold. Its "
-        "worst drop and its worst month were smaller, in all three groups. The main reason is the "
-        "size of the positions. One trade can lose about 1% of the account, and the stop is far "
-        f"away, so each position is small. Only {invested} of the money was in stocks. The cash "
-        "missed a strong market, and it also missed the falls.",
+        "volatility, worst drop and worst month were smaller, in all three groups. The main reason "
+        "is the size of the positions. One trade can lose about 1% of the account, and the stop is "
+        f"far away, so each position is small. Only {invested} of the money was in stocks. The "
+        "cash missed a strong market, and it also missed the falls.",
         "",
         "**What this does not mean.** Version 2 has a better Sharpe than buy and hold in "
         f"{better} of 3 groups, so it did not pay better for the risk that it took. Buy and hold "
         "with the same money in stocks had a smaller worst month in all three groups. So the "
         f"smaller falls come from small positions, and not from good timing: {luckier} of the "
         "runs with votes on random dates had a smaller worst drop than version 2.",
-        "",
-        "The code does not calculate volatility or Sortino, so we do not state them.",
     ]
+
+
+def luck_text(result: dict) -> list[str]:
+    """Is the edge real? Random dates, and other cut-offs."""
+    saved = result["new_2023_2026"]
+    cut_offs = list(saved[0]["cut_offs"])
+    lines = [
+        "",
+        "## Is it luck?",
+        "",
+        "**Random dates.** We moved the votes to other dates, 500 times. The table shows the share "
+        "of these runs that version 2 beats. Proof needs 95%.",
+        "",
+        *table(
+            ["", "Group 1", "Group 2", "Group 3"],
+            [
+                ["Better Sharpe than", *(f"{n['beats_random']:.0%}" for n in saved)],
+                ["Smaller worst drop than", *(f"{n['beats_random_drop']:.1%}" for n in saved)],
+            ],
+        ),
+        "",
+        "**Other cut-offs.** Profit per year, with the Sharpe. We chose +3 and 0 on the old "
+        "stocks, before we had the new stocks.",
+        "",
+    ]
+    rows = [
+        [
+            f"**{name.replace('/', ' and ')}**" if name == "+3/+0" else name.replace("/", " and "),
+            *(
+                f"{n['cut_offs'][name]['yearly']:.1%} ({n['cut_offs'][name]['sharpe']:.2f})"
+                for n in saved
+            ),
+        ]
+        for name in cut_offs
+    ]
+    lines += table(["Buy and sell at", "Group 1", "Group 2", "Group 3"], rows)
+    lines += [
+        "",
+        "**Answer: we have no proof of an edge.** Another cut-off is better in groups 2 and 3, and "
+        "we do not switch to it, because that would be a choice with knowledge of the answer.",
+    ]
+    return lines
+
+
+def friction_text(groups: list[Group]) -> list[str]:
+    """Costs, turnover, and each time that a limit acted."""
+    costs = [analysis.with_costs(group) for group in groups]
+    rows = [
+        [f"**{cost:.2%}**" if cost == v2.MAIN_V2.cost_per_side else f"{cost:.2%}"]
+        + [f"{found[cost]:.1%}" for found in costs]
+        for cost in analysis.COSTS
+    ]
+    turnovers = ", ".join(f"{analysis.turnover(group.result):.1f}" for group in groups)
+    lines = [
+        "",
+        "## Costs and slippage",
+        "",
+        "Profit per year of version 2 if each buy and each sell costs this share of its value, for "
+        "commission and slippage together. The main test uses 0.10%.",
+        "",
+        *table(["Cost for each side", "Group 1", "Group 2", "Group 3"], rows),
+        "",
+        f"The system buys {turnovers} times the account in one year, so costs do not decide the "
+        "result. All buys happened at the open of the trading day after the decision.",
+        "",
+        "## When the limits acted",
+        "",
+    ]
+    if not all(analysis.next_day_only(group) for group in groups):
+        raise RuntimeError("A buy did not wait for the next trading day.")
+    events = [
+        [str(group.number), f"{day:%Y-%m-%d}", text]
+        for group in groups
+        for day, text in group.result.events
+    ]
+    lines += table(["Group", "Day", "Limit"], events)
+    lines += ["", "**Stops.** A stop is far away, so it acts only after a large fall:", ""]
+    stops = [
+        [
+            str(group.number),
+            trade["stock"],
+            f"{trade['bought']:%Y-%m-%d}",
+            f"{trade['sold']:%Y-%m-%d}",
+            f"{trade['result']:.1%}",
+            f"{trade['account']:.2%}",
+        ]
+        for group in groups
+        for trade in analysis.stops(group.result)
+    ]
+    head = ["Group", "Stock", "Bought", "Stopped", "Loss of the trade", "Loss of the account"]
+    return lines + table(head, stops)
 
 
 def version1_text(periods: dict) -> list[str]:
@@ -267,18 +374,30 @@ def version2_text(result: dict) -> list[str]:
 
 
 def build() -> None:
-    from . import page, seal, v2  # here, because the seal also uses this file
+    from . import page, seal  # here, because the seal also uses this file
 
     def saved(file) -> dict | None:
         return json.loads(file.read_text()) if file.exists() else None
 
     built, sealed, second = study(OPEN_PERIOD, note="report"), saved(seal.RESULT), saved(v2.RESULT)
+    groups = analysis.load_all() if second else []
+    text = []
+    if second:
+        text += summary_text(second, groups) + luck_text(second) + friction_text(groups)
+        text += version2_text(second)
+        lines = {"Version 1": "v1", "Buy and hold": "hold", "Version 2": "v2"}
+        panels = {
+            f"Group {group.number}: value of $1.00": {
+                name: group.equity[key] for name, key in lines.items()
+            }
+            for group in groups
+        }
+        chart.growth(ROOT / "docs" / "growth.svg", panels)
     periods = {"Built on: 2014 to 2022": built}
     if sealed:
         periods["Sealed test: 2023 to 2026"] = sealed
-    text = summary_text(second) + version2_text(second) if second else []
     text += version1_text(periods)
     (ROOT / "BACKTEST.md").write_text("\n".join(text) + "\n")
     numbers_only = {"open": built, "sealed": sealed}
     (ROOT / "BACKTEST.json").write_text(json.dumps(numbers_only, indent=1) + "\n")
-    page.write(built, saved(seal.SEAL), sealed, second)
+    page.write(built, saved(seal.SEAL), sealed, second, groups)

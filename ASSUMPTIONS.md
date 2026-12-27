@@ -17,7 +17,25 @@ Each line is a choice that we made without outside confirmation. The first part 
 
 ## Volume and market regime: the plan, written before the test
 
-Two common factors are not in our system: volume and market regime. We never tested them, so we do that now. **Version 2 is frozen, so the result cannot change it.** We use one definition for each, without a second try, on the 29 old stocks in 2014 to 2022 only.
+Two common factors are not in our system: volume and market regime. We had never tested them, so we do that here. **Version 2 is frozen, so the result cannot change it.** We use one definition for each, without a second try, on the 29 old stocks in 2014 to 2022 only.
 
 - **Volume:** the volume of 20 days is at least 1.2 times that of 250 days. If the price rose in those 20 days, +1. If it fell, -1. All other cases are 0. The score is the same t-value as for the other ten factors.
 - **Market regime:** the average of the 29 stocks is more than 2% above its 200-day average: +1. More than 2% below: -1. This vote is the same for all stocks on a day, so it cannot choose between stocks. We measure if the average return of the next 21 trading days follows the vote (correlation over time, as a t-value).
+
+**The result** (`python -m fivevotes extra-factors`, first run after the plan was saved in git):
+
+| Factor | Score (t-value) | Reading |
+|---|---|---|
+| Volume | -0.26 | No help. A move with high volume did not continue |
+| Market regime | -2.05 | The opposite of what we expected. The next month was better after a weak market than after a strong one |
+
+By the rule in `V2_PLAN.md`, a factor with a negative score is not chosen. So neither of them would be in version 2. We do not turn the regime vote around to use its -2.05. That would be a new rule made from the answer, and with 12 factors tested, one score near 2 can come from luck.
+
+## Other choices in the report
+
+| Choice | What we took |
+|---|---|
+| Volatility | Standard deviation of the daily returns, times the square root of 252 |
+| "Winners" for buy and hold | The share of the stocks that rose from the first open to the last close. It is not the same thing as the share of trades that won, so compare it with care |
+| Measured values | `values.py` measures them again, because the frozen code saves only the votes. The report stops if a value does not give the frozen vote |
+| Why a buy vote did not buy | `analysis.py` finds the reason again from the trades and the limits. The report stops if one case has no reason |

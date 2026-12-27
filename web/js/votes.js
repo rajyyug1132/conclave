@@ -1,4 +1,4 @@
-// Read the packed votes. report.py stores the five votes of one day in two characters:
+// Read the packed votes. page.py stores the five votes of one day in two characters:
 // the first holds votes 1 to 4 in base 3, the second holds vote 5.
 import { sum } from "./format.js";
 
@@ -39,21 +39,28 @@ export function versions(data) {
   return [
     {
       name: "Version 2",
+      number: 2,
       factors: second.names,
       buy: second.buy,
       sell: second.sell,
       days: second.all_days,
       votes: second.votes,
       trades: second.trades,
+      noBuy(stock, day) {
+        const group = second.groups.findIndex((g) => g.stocks.includes(stock));
+        return second.no_buy_reasons[second.no_buys[group][day]];
+      },
     },
     {
       name: "Version 1",
+      number: 1,
       factors: data.names,
       buy: data.buy,
       sell: data.sell,
       days: [...first.all_days, ...sealed.all_days],
       votes: joined,
       trades: [...first.trades, ...sealed.trades],
+      noBuy: () => null,
     },
   ];
 }

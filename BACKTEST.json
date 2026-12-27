@@ -177,7 +177,7 @@
   },
   "versions": {
    "+2/+0": {
-    "total": 0.61692,
+    "total": 0.61691,
     "yearly": 0.05489,
     "sharpe": 0.49944,
     "drawdown": -0.23911,
@@ -189,7 +189,7 @@
     "win_rate": 0.43472,
     "average_win": 0.05944,
     "average_loss": -0.03497,
-    "profit_factor": 1.22162,
+    "profit_factor": 1.22161,
     "worst_trade": -0.01458,
     "invested": 0.81323,
     "days_held": 27.31494,
@@ -234,9 +234,9 @@
     "limit_events": 34
    },
    "+3/+0": {
-    "total": 0.68901,
+    "total": 0.689,
     "yearly": 0.06002,
-    "sharpe": 0.57363,
+    "sharpe": 0.57362,
     "drawdown": -0.15655,
     "months": 108,
     "best_month": 0.08989,
@@ -310,7 +310,7 @@
     "limit_events": 17
    },
    "+4/-1": {
-    "total": 0.70292,
+    "total": 0.70291,
     "yearly": 0.06099,
     "sharpe": 0.68942,
     "drawdown": -0.13489,
@@ -489,9 +489,9 @@
    "trend": 0.496,
    "strength": 0.732,
    "dip": 0.832,
-   "calm": 0.804,
+   "calm": 0.806,
    "heartbeat": 0.848,
-   "all_five": 0.74,
+   "all_five": 0.742,
    "all_five_drop": 0.99
   },
   "sold_by": {

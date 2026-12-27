@@ -82,29 +82,38 @@ def test_trade_at_next_open_with_cost_and_gap_stop():
     s = Settings(buy_at=3, max_position=0.15, risk_per_trade=0.01, stop_in_atr=3)
     result = run(m, score, np.ones((5, 1)), np.full((5, 1), 2.0), s, (days[0], days[-1]))
     (trade,) = result.trades
-    assert (
-        trade["bought"],
-        trade["buy_price"],
-        trade["sold"],
-        trade["sell_price"],
-        trade["why"],
-    ) == (days[1], 102, days[3], 80, "stop")
-    value = min(
-        0.01 * 102 / 6, 0.15
-    )  # 1% risk with a stop 6 dollars away is 17%, so the 15% limit holds
+    assert (trade["bought"], trade["buy_price"]) == (days[1], 102)
+    assert (trade["sold"], trade["sell_price"], trade["why"]) == (days[3], 80, "stop")
+    # 1% risk with a stop 6 dollars away is 17% of the account, so the 15% limit holds.
+    value = min(0.01 * 102 / 6, 0.15)
     expected = value / 102 * (80 * 0.999 - 102 * 1.001)
     assert result.equity.iloc[-1] == pytest.approx(1 + expected)
 
 
+def _run_all_in(m, days, score, **limits):
+    """One stock with the full account in it, so that a price fall reaches the limits."""
+    s = Settings(max_position=1.0, risk_per_trade=1.0, stop_in_atr=50, wait_days=100, **limits)
+    ones = np.ones((len(days), 1))
+    return run(m, np.array(score).reshape(-1, 1), ones, ones, s, (days[0], days[-1]))
+
+
 def test_total_loss_limit_sells_all():
-    falling = [(100 - 4 * i, 101 - 4 * i, 99 - 4 * i, 100 - 4 * i) for i in range(12)]
-    m, days = _one_stock(falling)
-    s = Settings(
-        max_position=1.0, risk_per_trade=1.0, stop_in_atr=50, wait_days=100, month_loss_limit=1
-    )
-    result = run(
-        m, np.full((12, 1), 5), np.ones((12, 1)), np.full((12, 1), 1.0), s, (days[0], days[-1])
-    )
-    assert [t["why"] for t in result.trades] == ["total loss limit"] and result.invested.iloc[
-        -1
-    ] == 0
+    m, days = _one_stock([(100 - 4 * i, 101 - 4 * i, 99 - 4 * i, 100 - 4 * i) for i in range(12)])
+    result = _run_all_in(m, days, [5] * 12, month_loss_limit=1)
+    assert [t["why"] for t in result.trades] == ["total loss limit"]
+    assert result.invested.iloc[-1] == 0
+
+
+def test_month_loss_limit_stops_new_buys_until_the_next_month():
+    """Buy, lose 10%, and sell by vote. The buy votes after that must wait for February."""
+    m, days = _one_stock([(100, 100, 100, 100)] * 2 + [(90, 90, 90, 90)] * 28)
+    score = [5, 5, -5] + [5] * 27
+    result = _run_all_in(m, days, score, month_loss_limit=0.05, total_loss_limit=1)
+    first, second = (t["bought"] for t in result.trades)
+    assert first == days[1] and [day for day, _ in result.events] == [days[2]]
+    assert (second.month, second) == (
+        2,
+        days[days.month == 2][1],
+    )  # decided on 3 Feb, bought next day
+    free = _run_all_in(m, days, score, month_loss_limit=1, total_loss_limit=1)
+    assert free.trades[1]["bought"] == days[4]  # without the limit, it buys at once

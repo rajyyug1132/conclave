@@ -1,7 +1,8 @@
 import numpy as np
 
-from fivevotes.page import decision, pack, reason
+from fivevotes.page import decision, pack
 from fivevotes.settings import MAIN
+from fivevotes.v2 import MAIN_V2
 
 
 def test_packed_votes_can_be_read_again():
@@ -17,11 +18,7 @@ def test_packed_votes_can_be_read_again():
 
 
 def test_decision_follows_the_total():
-    buy, sell = MAIN.buy_at, MAIN.sell_at
-    assert [decision(n) for n in (buy, buy - 1)] == ["BUY", "STAY OUT"]
-    assert [decision(n) for n in (sell + 1, sell)] == ["STAY OUT", "SELL"]
-
-
-def test_reason_names_both_sides():
-    text = reason([1, 0, 0, -1, 0])
-    assert text.startswith("+0 votes. For: price is above") and "Against: price moves are" in text
+    for rules in (MAIN, MAIN_V2):
+        buy, sell = rules.buy_at, rules.sell_at
+        words = [decision(n, rules).split()[0].strip(",") for n in (buy, buy - 1, sell + 1, sell)]
+        assert words == ["BUY", "STAY", "STAY", "SELL"]

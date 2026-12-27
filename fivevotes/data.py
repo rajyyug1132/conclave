@@ -42,7 +42,8 @@ def _get(url: str) -> dict:  # v2.py is frozen and uses this name
             time.sleep(2**attempt)
 
 
-def fetch_prices(ticker: str, last_day: str) -> pd.DataFrame:
+def _quotes(ticker: str, last_day: str) -> tuple[pd.DataFrame, pd.Series]:
+    """Open, high, low, close and volume of each day, and the close adjusted for dividends."""
     start = int(pd.Timestamp(FIRST_PRICE_DAY).timestamp())
     end = int((pd.Timestamp(last_day) + pd.Timedelta(days=1)).timestamp())
     url = (
@@ -52,10 +53,18 @@ def fetch_prices(ticker: str, last_day: str) -> pd.DataFrame:
     result = _get(url)["chart"]["result"][0]
     times = pd.to_datetime(result["timestamp"], unit="s", utc=True)
     days = times.tz_convert("America/New_York").normalize().tz_localize(None)
-    table = pd.DataFrame(result["indicators"]["quote"][0], index=days)[PRICES]
+    adjusted = pd.Series(result["indicators"]["adjclose"][0]["adjclose"], index=days)
+    return pd.DataFrame(result["indicators"]["quote"][0], index=days), adjusted
+
+
+def fetch_prices(ticker: str, last_day: str) -> pd.DataFrame:
+    quotes, adjusted = _quotes(ticker, last_day)
     # Scale all four prices so that dividends count as return.
-    ratio = pd.Series(result["indicators"]["adjclose"][0]["adjclose"], index=days) / table.close
-    return table.mul(ratio, axis=0)
+    return quotes[PRICES].mul(adjusted / quotes.close, axis=0)
+
+
+def fetch_volume(ticker: str, last_day: str) -> pd.Series:
+    return _quotes(ticker, last_day)[0].volume
 
 
 def fetch_filings(ticker: str, last_day: str, companies: list[int] | None = None) -> list[dict]:

@@ -1,510 +1,510 @@
-group,stock,bought,sold,result,votes,votes_for,votes_against,sold_because
-1,VLO,2023-01-05,2023-01-11,11.24%,+3,calm + trend + profit growth,none,sell vote
-1,GWW,2023-01-04,2023-02-07,19.94%,+4,strength + calm + trend + profit growth,none,sell vote
-1,GNW,2023-01-10,2023-02-14,18.91%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,CAG,2023-01-09,2023-03-01,-12.56%,+3,strength + calm + trend + profit growth,dip,stop
-1,DVN,2023-01-20,2023-03-02,-15.83%,+3,calm + trend + profit growth,none,sell vote
-1,SRE,2023-01-18,2023-03-06,-7.38%,+3,calm + trend + profit growth,none,sell vote
-1,ORCL,2023-01-04,2023-03-22,4.15%,+3,strength + trend + profit growth,none,sell vote
-1,REGN,2023-03-13,2023-03-24,7.25%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,KMI,2023-01-05,2023-03-27,-5.63%,+3,calm + trend + profit growth,none,sell vote
-1,PM,2023-02-22,2023-03-29,-4.01%,+3,calm + dip + trend,none,sell vote
-1,A,2023-01-04,2023-05-01,-10.35%,+3,strength + calm + trend,none,sell vote
-1,KMI,2023-04-12,2023-05-04,-6.74%,+3,calm + trend + profit growth,none,sell vote
-1,ROP,2023-01-04,2023-05-10,5.12%,+3,calm + trend + profit growth,none,sell vote
-1,VLO,2023-01-19,2023-05-17,-16.14%,+3,calm + trend + profit growth,none,sell vote
-1,REGN,2023-04-27,2023-05-17,-4.82%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,URBN,2023-02-10,2023-05-25,20.51%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,CAG,2023-03-02,2023-06-01,-1.49%,+4,strength + calm + trend + profit growth,none,sell vote
-1,HPQ,2023-06-26,2023-07-13,10.90%,+3,strength + dip + trend,none,sell vote
-1,F,2023-07-07,2023-08-16,-19.93%,+3,calm + trend + profit growth,none,stop
-1,SBUX,2023-02-06,2023-08-25,-6.91%,+4,strength + calm + dip + trend,none,sell vote
-1,HPQ,2023-07-20,2023-08-30,-14.97%,+3,strength + calm + trend,none,stop
-1,WYNN,2023-01-04,2023-09-06,11.81%,+4,strength + calm + trend + profit growth,none,sell vote
-1,HPQ,2023-09-06,2023-09-13,-2.80%,+3,strength + dip + trend,none,sell vote
-1,PWR,2023-03-24,2023-10-11,13.39%,+3,strength + calm + trend,none,sell vote
-1,THC,2023-05-08,2023-10-12,-22.34%,+3,calm + dip + trend,none,stop
-1,F,2023-08-17,2023-10-30,-15.34%,+3,strength + calm + dip + profit growth,trend,sell vote
-1,REGN,2023-09-01,2023-11-06,-1.57%,+3,calm + trend + profit growth,none,sell vote
-1,ORCL,2023-06-26,2023-12-20,-9.75%,+3,strength + dip + trend + profit growth,calm,sell vote
-1,KMI,2024-01-02,2024-01-31,-1.30%,+3,strength + calm + trend,none,sell vote
-1,GWW,2023-03-06,2024-02-06,36.87%,+3,strength + calm + trend + profit growth,dip,sell vote
-1,SRE,2023-12-21,2024-02-06,-4.88%,+3,dip + trend + profit growth,none,sell vote
-1,ROP,2023-08-25,2024-02-22,12.68%,+3,calm + trend + profit growth,none,sell vote
-1,A,2024-01-02,2024-02-22,-4.33%,+3,strength + calm + trend,none,sell vote
-1,PWR,2023-12-08,2024-02-23,20.60%,+3,calm + trend + profit growth,none,sell vote
-1,VLO,2023-12-05,2024-02-27,16.35%,+3,strength + calm + trend,none,sell vote
-1,CNX,2023-07-06,2024-03-11,20.37%,+3,calm + trend + profit growth,none,sell vote
-1,ORCL,2024-03-04,2024-03-13,12.48%,+3,calm + trend + profit growth,none,sell vote
-1,COF,2023-11-29,2024-04-01,36.70%,+3,strength + calm + trend,none,sell vote
-1,HPQ,2024-04-03,2024-04-22,-5.18%,+3,calm + trend + profit growth,none,sell vote
-1,F,2024-03-11,2024-04-23,7.38%,+3,calm + trend + profit growth,none,sell vote
-1,CNX,2024-04-25,2024-04-29,-1.03%,+3,calm + trend + profit growth,none,sell vote
-1,CME,2023-04-27,2024-05-03,16.52%,+3,calm + dip + trend,none,sell vote
-1,REGN,2024-02-07,2024-05-03,-1.59%,+3,strength + calm + trend,none,sell vote
-1,WYNN,2024-03-11,2024-05-08,-3.01%,+3,calm + trend + profit growth,none,sell vote
-1,DVN,2024-05-07,2024-06-03,-4.34%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,KMI,2024-05-28,2024-06-05,2.94%,+3,calm + dip + trend,none,sell vote
-1,ORCL,2024-04-22,2024-06-11,6.71%,+3,calm + dip + profit growth,none,sell vote
-1,GWW,2024-03-01,2024-06-14,-7.74%,+3,strength + trend + profit growth,none,sell vote
-1,A,2024-03-19,2024-06-14,-11.00%,+3,strength + calm + trend,none,sell vote
-1,CAG,2024-05-17,2024-06-18,-8.24%,+3,strength + calm + trend,none,sell vote
-1,URBN,2023-06-27,2024-06-25,43.84%,+4,strength + calm + trend + profit growth,none,sell vote
-1,GNW,2024-06-06,2024-07-01,-4.49%,+3,calm + trend + profit growth,none,sell vote
-1,REGN,2024-07-03,2024-07-11,2.07%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,GWW,2024-07-03,2024-07-16,3.73%,+3,strength + calm + trend,none,sell vote
-1,URBN,2024-06-27,2024-07-17,8.55%,+3,strength + trend + profit growth,none,sell vote
-1,KMI,2024-07-16,2024-07-19,2.77%,+3,strength + calm + trend,none,sell vote
-1,FOSL,2024-07-17,2024-07-19,-12.33%,+3,strength + trend + profit growth,none,sell vote
-1,CNX,2024-07-24,2024-07-31,6.08%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,ROP,2024-07-12,2024-08-01,-2.79%,+3,calm + trend + profit growth,none,sell vote
-1,COF,2024-05-06,2024-08-05,-7.81%,+3,strength + trend + profit growth,none,sell vote
-1,AMZN,2023-06-06,2024-08-14,37.37%,+3,calm + trend + profit growth,none,sell vote
-1,REGN,2024-08-07,2024-08-15,8.44%,+3,strength + trend + profit growth,none,sell vote
-1,SRE,2024-08-08,2024-08-16,4.24%,+3,dip + trend + profit growth,none,sell vote
-1,URBN,2024-08-01,2024-08-23,-17.90%,+3,strength + trend + profit growth,none,sell vote
-1,ORCL,2024-07-15,2024-09-11,7.37%,+3,calm + trend + profit growth,none,sell vote
-1,PWR,2024-03-25,2024-09-24,15.74%,+3,strength + calm + trend + profit growth,dip,sell vote
-1,A,2024-09-04,2024-10-03,5.05%,+3,calm + trend + profit growth,none,sell vote
-1,REGN,2024-09-10,2024-10-07,-11.81%,+3,dip + trend + profit growth,none,sell vote
-1,KMI,2024-09-04,2024-10-16,15.31%,+3,strength + calm + trend,none,sell vote
-1,VTR,2024-09-20,2024-10-16,3.80%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,AMZN,2024-10-04,2024-11-04,5.55%,+3,dip + trend + profit growth,none,sell vote
-1,SRE,2024-09-04,2024-11-07,6.91%,+3,calm + trend + profit growth,none,sell vote
-1,PWR,2024-10-10,2024-11-08,4.64%,+3,calm + trend + profit growth,none,sell vote
-1,AEE,2024-09-04,2024-11-11,8.41%,+3,strength + calm + trend,none,sell vote
-1,FOSL,2024-11-11,2024-12-04,73.68%,+4,strength + calm + trend + profit growth,none,sell vote
-1,PWR,2024-12-05,2024-12-17,1.75%,+3,calm + dip + trend,none,sell vote
-1,THC,2024-02-27,2024-12-23,40.28%,+3,strength + trend + profit growth,none,sell vote
-1,SBUX,2024-12-17,2025-01-21,2.38%,+3,strength + dip + trend,none,sell vote
-1,ORCL,2024-10-09,2025-01-23,4.34%,+3,strength + trend + profit growth,none,sell vote
-1,FIS,2024-02-29,2025-01-30,21.53%,+3,strength + calm + trend + profit growth,dip,sell vote
-1,CNX,2024-11-01,2025-01-30,-17.27%,+3,strength + dip + trend + profit growth,calm,sell vote
-1,PM,2024-08-21,2025-02-10,23.32%,+3,strength + trend + profit growth,none,sell vote
-1,GWW,2024-12-23,2025-02-10,-4.12%,+4,strength + calm + dip + trend,none,sell vote
-1,FIS,2025-02-11,2025-02-12,-0.60%,+3,calm + trend + profit growth,none,sell vote
-1,VTR,2024-11-04,2025-02-14,0.50%,+3,strength + trend + profit growth,none,sell vote
-1,GNW,2024-12-09,2025-02-21,-10.84%,+4,calm + dip + trend + profit growth,none,sell vote
-1,CME,2024-09-12,2025-03-11,23.77%,+3,calm + trend + profit growth,none,sell vote
-1,CHRW,2024-09-03,2025-03-12,-3.21%,+4,strength + calm + trend + profit growth,none,sell vote
-1,ORCL,2025-01-30,2025-03-13,-9.29%,+3,strength + dip + trend + profit growth,calm,sell vote
-1,COF,2024-12-09,2025-03-18,-11.27%,+3,strength + calm + trend,none,sell vote
-1,FOSL,2025-01-21,2025-03-18,-22.21%,+3,strength + trend + profit growth,none,sell vote
-1,AMZN,2025-01-27,2025-03-31,-17.41%,+3,strength + calm + trend + profit growth,dip,stop
-1,ROP,2025-03-14,2025-04-08,-5.62%,+3,dip + trend + profit growth,none,sell vote
-1,KMI,2024-10-25,2025-04-15,9.49%,+3,strength + trend + profit growth,none,sell vote
-1,AEE,2025-02-21,2025-04-15,3.07%,+3,strength + calm + trend,none,sell vote
-1,VTR,2025-04-04,2025-04-15,-2.84%,+3,calm + trend + profit growth,none,sell vote
-1,PM,2025-03-11,2025-04-16,7.90%,+3,strength + dip + trend,none,sell vote
-1,ORCL,2025-06-03,2025-06-13,20.63%,+3,calm + trend + profit growth,none,sell vote
-1,FOSL,2025-06-27,2025-07-09,20.33%,+4,strength + calm + trend + profit growth,none,sell vote
-1,AEE,2025-05-07,2025-08-06,3.26%,+3,strength + trend + profit growth,none,sell vote
-1,COF,2025-06-13,2025-08-15,14.00%,+3,strength + calm + trend,none,sell vote
-1,KMI,2025-05-21,2025-08-18,-3.93%,+3,strength + calm + trend,none,sell vote
-1,COF,2025-08-22,2025-08-25,3.39%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,AMZN,2025-05-28,2025-08-28,11.00%,+3,strength + trend + profit growth,none,sell vote
-1,ORCL,2025-07-16,2025-09-12,29.62%,+3,strength + trend + profit growth,none,sell vote
-1,DVN,2025-09-09,2025-09-16,-1.77%,+3,calm + dip + trend,none,sell vote
-1,AEE,2025-09-02,2025-10-01,4.98%,+4,strength + calm + dip + trend,none,sell vote
-1,VTR,2025-05-07,2025-10-03,7.52%,+3,strength + dip + trend + profit growth,calm,sell vote
-1,F,2025-08-04,2025-10-07,16.11%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,PM,2025-05-06,2025-10-14,-6.94%,+4,strength + calm + trend + profit growth,none,sell vote
-1,CME,2025-05-08,2025-10-17,-6.44%,+4,strength + calm + trend + profit growth,none,sell vote
-1,COF,2025-10-03,2025-10-20,-0.37%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,VLO,2025-10-03,2025-10-24,4.78%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,KMI,2025-09-18,2025-10-28,-5.24%,+3,calm + trend + profit growth,none,sell vote
-1,VTR,2025-10-09,2025-10-31,8.58%,+3,dip + trend + profit growth,none,sell vote
-1,AMZN,2025-09-23,2025-11-03,11.87%,+3,calm + trend + profit growth,none,sell vote
-1,FOSL,2025-09-16,2025-11-18,-39.70%,+4,strength + calm + trend + profit growth,none,sell vote
-1,ORCL,2025-11-18,2025-11-24,-9.14%,+3,strength + calm + trend,none,sell vote
-1,THC,2025-08-22,2025-11-25,20.51%,+3,strength + calm + trend,none,sell vote
-1,URBN,2025-02-20,2025-12-01,32.52%,+3,strength + trend + profit growth,none,sell vote
-1,A,2025-10-30,2026-02-13,-12.16%,+3,calm + trend + profit growth,none,sell vote
-1,COF,2025-11-05,2026-02-13,-6.23%,+3,strength + trend + profit growth,none,sell vote
-1,F,2025-11-24,2026-02-18,10.87%,+3,strength + trend + profit growth,none,sell vote
-1,AMZN,2025-12-03,2026-02-18,-13.59%,+3,strength + trend + profit growth,none,sell vote
-1,WYNN,2025-11-11,2026-02-23,-10.51%,+3,strength + trend + profit growth,none,sell vote
-1,WY,2026-02-13,2026-02-26,-11.07%,+3,calm + trend + profit growth,none,sell vote
-1,F,2026-02-24,2026-02-26,4.73%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,GNW,2025-10-23,2026-03-03,-0.67%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,VLO,2025-10-31,2026-03-03,30.31%,+3,strength + trend + profit growth,none,sell vote
-1,PM,2026-02-23,2026-03-19,-10.02%,+3,calm + trend + profit growth,none,sell vote
-1,THC,2026-03-17,2026-03-27,-11.61%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,REGN,2026-02-13,2026-05-07,-9.01%,+3,strength + calm + trend,none,sell vote
-1,DVN,2026-02-20,2026-05-14,5.08%,+3,strength + calm + trend,none,sell vote
-1,CHRW,2025-09-02,2026-05-21,42.09%,+3,calm + trend + profit growth,none,sell vote
-1,CME,2026-03-27,2026-06-02,-13.32%,+3,dip + trend + profit growth,none,sell vote
-1,CNX,2025-10-16,2026-06-04,3.19%,+3,dip + trend + profit growth,none,sell vote
-1,AEE,2025-10-30,2026-06-11,8.79%,+3,calm + dip + trend,none,sell vote
-1,URBN,2026-06-10,2026-06-12,5.49%,+3,calm + trend + profit growth,none,sell vote
-1,AMZN,2026-05-08,2026-06-23,-14.57%,+3,calm + trend + profit growth,none,sell vote
-1,VTR,2025-12-02,2026-06-26,10.73%,+3,calm + trend + profit growth,none,sell vote
-1,PM,2026-06-23,2026-07-29,13.85%,+3,strength + dip + trend,none,sell vote
-1,CHRW,2026-07-14,2026-07-29,-15.23%,+3,strength + calm + trend,none,sell vote
-1,F,2026-06-29,2026-07-31,5.97%,+3,strength + trend + profit growth,none,sell vote
-1,HPQ,2026-07-06,2026-07-31,20.34%,+3,strength + calm + profit growth,none,sell vote
-1,AMZN,2026-07-29,2026-08-03,21.13%,+3,calm + dip + profit growth,none,sell vote
-1,SRE,2026-07-09,2026-08-12,-10.60%,+3,calm + trend + profit growth,none,sell vote
-1,FOSL,2026-03-04,2026-08-17,25.92%,+3,strength + calm + dip + trend,profit growth,sell vote
-1,VTR,2026-07-31,2026-08-19,-0.65%,+3,strength + dip + trend + profit growth,calm,sell vote
-1,PM,2026-08-28,2026-09-15,0.72%,+3,strength + calm + trend,none,sell vote
-1,KMI,2026-02-26,2026-09-23,-2.50%,+3,calm + trend + profit growth,none,sell vote
-1,AEE,2026-07-29,2026-09-23,-9.98%,+3,strength + trend + profit growth,none,sell vote
-1,GNW,2026-08-18,2026-10-07,-6.00%,+3,strength + calm + trend,none,sell vote
-1,ROP,2026-10-15,2026-10-23,15.53%,+3,calm + trend + profit growth,none,sell vote
-1,PWR,2025-06-02,2026-10-28,75.14%,+3,calm + trend + profit growth,none,sell vote
-1,AMZN,2026-09-15,2026-11-03,-1.65%,+3,strength + trend + profit growth,none,sell vote
-1,DVN,2026-08-07,2026-11-05,5.52%,+3,strength + trend + profit growth,none,sell vote
-1,SBUX,2026-05-08,2026-11-10,5.17%,+3,strength + trend + profit growth,none,sell vote
-1,COF,2026-08-27,2026-11-17,-10.65%,+3,calm + trend + profit growth,none,sell vote
-1,URBN,2026-09-24,2026-12-08,-6.01%,+3,strength + trend + profit growth,none,sell vote
-1,PM,2026-10-22,2026-12-11,-7.60%,+3,strength + dip + trend,none,sell vote
-1,AEE,2026-11-23,2026-12-23,-2.63%,+3,dip + trend + profit growth,none,sell vote
-1,COF,2026-12-14,2026-12-23,-0.48%,+3,strength + calm + dip + profit growth,trend,sell vote
-1,VLO,2026-05-04,2026-12-24,48.43%,+3,strength + trend + profit growth,none,end of test
-1,GWW,2026-05-19,2026-12-24,14.25%,+3,strength + trend + profit growth,none,end of test
-1,A,2026-08-21,2026-12-24,18.39%,+3,calm + trend + profit growth,none,end of test
-1,THC,2026-08-25,2026-12-24,11.69%,+3,strength + trend + profit growth,none,end of test
-1,FOSL,2026-11-19,2026-12-24,-5.78%,+3,strength + dip + trend + profit growth,calm,end of test
-1,ROP,2026-11-20,2026-12-24,-3.34%,+3,strength + trend + profit growth,none,end of test
-1,CME,2026-11-24,2026-12-24,5.36%,+3,dip + trend + profit growth,none,end of test
-1,REGN,2026-12-01,2026-12-24,8.03%,+3,strength + trend + profit growth,none,end of test
-1,SBUX,2026-12-11,2026-12-24,1.62%,+3,dip + trend + profit growth,none,end of test
-2,HSY,2023-01-04,2023-01-12,-0.28%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,PNW,2023-01-04,2023-02-02,2.99%,+3,calm + dip + trend,none,sell vote
-2,VRTX,2023-01-12,2023-02-09,0.79%,+3,strength + calm + trend,none,sell vote
-2,PEP,2023-01-04,2023-02-15,-2.66%,+4,strength + calm + trend + profit growth,none,sell vote
-2,LLY,2023-01-04,2023-02-27,-11.43%,+4,strength + calm + trend + profit growth,none,sell vote
-2,EIX,2023-01-20,2023-02-27,5.02%,+3,dip + trend + profit growth,none,sell vote
-2,PEP,2023-02-17,2023-03-03,-0.77%,+3,calm + trend + profit growth,none,sell vote
-2,VRTX,2023-03-06,2023-03-13,-0.78%,+3,strength + calm + profit growth,none,sell vote
-2,AFL,2023-01-04,2023-03-15,-14.72%,+4,strength + calm + trend + profit growth,none,stop
-2,MAC,2023-02-10,2023-03-17,-28.73%,+3,strength + calm + dip + trend,profit growth,stop
-2,JCI,2023-01-04,2023-03-21,-8.48%,+3,strength + calm + trend,none,sell vote
-2,SPG,2023-02-10,2023-03-27,-13.96%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,BBY,2023-02-10,2023-04-13,-12.23%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,CMG,2023-01-13,2023-04-27,34.48%,+3,strength + calm + trend + profit growth,dip,sell vote
-2,PEP,2023-03-20,2023-04-27,6.41%,+3,calm + trend + profit growth,none,sell vote
-2,LLY,2023-03-31,2023-05-02,18.79%,+3,calm + trend + profit growth,none,sell vote
-2,FCX,2023-02-27,2023-05-12,-13.42%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,SPG,2023-04-21,2023-05-23,-4.81%,+3,strength + calm + trend,none,sell vote
-2,SLB,2023-01-04,2023-05-24,-8.68%,+3,strength + trend + profit growth,none,sell vote
-2,BDX,2023-05-23,2023-06-01,-2.78%,+3,strength + calm + trend,none,sell vote
-2,COST,2023-05-30,2023-06-05,0.35%,+3,calm + trend + profit growth,none,sell vote
-2,AN,2023-03-22,2023-06-08,10.47%,+3,strength + calm + trend,none,sell vote
-2,GILD,2023-05-01,2023-06-09,-6.20%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,GILD,2023-06-16,2023-07-07,-4.73%,+3,calm + trend + profit growth,none,sell vote
-2,BDX,2023-06-09,2023-07-25,10.42%,+3,strength + calm + trend,none,sell vote
-2,SLM,2023-07-11,2023-08-02,-2.88%,+3,strength + calm + trend,none,sell vote
-2,AFL,2023-05-05,2023-08-03,13.63%,+3,dip + trend + profit growth,none,sell vote
-2,CLX,2023-03-08,2023-08-04,9.66%,+3,calm + trend + profit growth,none,sell vote
-2,FFIV,2023-06-13,2023-08-08,6.18%,+3,calm + trend + profit growth,none,sell vote
-2,JCI,2023-06-20,2023-08-11,-8.56%,+3,calm + trend + profit growth,none,sell vote
-2,HSY,2023-03-07,2023-08-14,-6.29%,+3,calm + trend + profit growth,none,sell vote
-2,PNW,2023-05-22,2023-08-15,-0.37%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,TROW,2023-08-08,2023-08-15,-2.94%,+3,dip + trend + profit growth,none,sell vote
-2,MAC,2023-08-11,2023-08-24,-9.50%,+3,strength + calm + trend,none,sell vote
-2,SPG,2023-08-04,2023-08-25,-6.83%,+3,calm + dip + trend,none,sell vote
-2,WFC,2023-07-25,2023-09-07,-11.70%,+3,calm + trend + profit growth,none,sell vote
-2,TROW,2023-08-29,2023-09-11,-0.22%,+3,strength + calm + profit growth,none,sell vote
-2,PEP,2023-08-02,2023-09-13,-3.95%,+3,dip + trend + profit growth,none,sell vote
-2,CMG,2023-05-25,2023-09-27,-11.70%,+3,calm + trend + profit growth,none,stop
-2,EIX,2023-05-04,2023-10-02,-13.37%,+4,strength + calm + trend + profit growth,none,stop
-2,FFIV,2023-08-31,2023-10-23,-9.95%,+3,strength + calm + trend,none,sell vote
-2,MAT,2023-09-13,2023-10-24,-6.96%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,BDX,2023-08-23,2023-11-06,-6.41%,+3,strength + trend + profit growth,none,sell vote
-2,AFL,2023-08-24,2023-11-06,12.43%,+3,dip + trend + profit growth,none,sell vote
-2,LLY,2023-09-07,2023-11-06,1.02%,+4,strength + calm + trend + profit growth,none,sell vote
-2,SLB,2023-09-11,2023-12-06,-17.39%,+3,strength + calm + trend,none,stop
-2,VRTX,2023-03-22,2023-12-14,32.92%,+3,calm + trend + profit growth,none,sell vote
-2,SLB,2023-12-07,2024-01-16,0.75%,+3,strength + calm + dip + profit growth,trend,sell vote
-2,WMB,2023-08-03,2024-01-29,4.79%,+3,calm + trend + profit growth,none,sell vote
-2,GILD,2023-12-11,2024-01-31,-0.35%,+3,calm + trend + profit growth,none,sell vote
-2,EIX,2024-01-16,2024-02-01,-6.07%,+3,calm + trend + profit growth,none,sell vote
-2,CMG,2023-09-28,2024-02-08,48.16%,+4,strength + calm + dip + profit growth,none,sell vote
-2,FCX,2024-01-17,2024-02-15,-1.88%,+3,calm + dip + profit growth,none,sell vote
-2,SLM,2024-02-06,2024-02-15,4.88%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,WFC,2023-11-28,2024-02-16,21.50%,+3,calm + trend + profit growth,none,sell vote
-2,AFL,2024-03-04,2024-04-23,5.05%,+3,strength + calm + trend,none,sell vote
-2,FFIV,2023-11-20,2024-05-01,0.88%,+3,strength + trend + profit growth,none,sell vote
-2,MAC,2024-02-05,2024-05-01,-11.65%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,WMB,2024-02-09,2024-05-08,15.64%,+3,calm + dip + trend,none,sell vote
-2,JCI,2024-05-02,2024-05-09,7.66%,+3,dip + trend + profit growth,none,sell vote
-2,VRTX,2024-01-16,2024-05-22,2.29%,+3,calm + trend + profit growth,none,sell vote
-2,LLY,2024-05-06,2024-05-28,9.59%,+3,strength + trend + profit growth,none,sell vote
-2,WEC,2024-05-23,2024-06-03,-1.44%,+3,calm + dip + trend + profit growth,strength,sell vote
-2,VRTX,2024-05-23,2024-06-06,7.54%,+3,calm + trend + profit growth,none,sell vote
-2,KEY,2024-01-19,2024-07-01,10.25%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,AIZ,2023-08-31,2024-07-11,19.51%,+3,calm + trend + profit growth,none,sell vote
-2,JCI,2024-06-21,2024-07-12,3.10%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,WFC,2024-05-02,2024-07-22,-1.06%,+4,strength + calm + trend + profit growth,none,sell vote
-2,SLM,2024-02-26,2024-07-26,18.41%,+4,strength + calm + trend + profit growth,none,sell vote
-2,CMG,2024-03-08,2024-08-02,-2.62%,+4,strength + calm + trend + profit growth,none,sell vote
-2,AFL,2024-07-02,2024-08-05,11.92%,+3,calm + trend + profit growth,none,sell vote
-2,HSY,2024-07-31,2024-08-05,1.50%,+3,calm + trend + profit growth,none,sell vote
-2,TROW,2024-01-29,2024-08-06,-4.12%,+3,calm + trend + profit growth,none,sell vote
-2,SPG,2024-01-17,2024-08-09,10.80%,+3,strength + calm + trend,none,sell vote
-2,VRTX,2024-06-20,2024-08-13,-0.78%,+4,strength + dip + trend + profit growth,none,sell vote
-2,FCX,2024-05-10,2024-08-15,-16.04%,+3,strength + trend + profit growth,none,sell vote
-2,BBY,2024-07-25,2024-08-30,15.04%,+3,strength + calm + trend,none,sell vote
-2,AIZ,2024-09-12,2024-10-15,2.20%,+4,calm + dip + trend + profit growth,none,sell vote
-2,PEP,2024-08-23,2024-10-25,-1.81%,+3,calm + trend + profit growth,none,sell vote
-2,FFIV,2024-09-23,2024-10-30,9.03%,+3,calm + trend + profit growth,none,sell vote
-2,AFL,2024-09-04,2024-11-07,-1.73%,+3,strength + calm + trend,none,sell vote
-2,JCI,2024-09-09,2024-11-07,19.48%,+3,strength + dip + trend,none,sell vote
-2,KEY,2024-09-16,2024-11-07,21.50%,+3,strength + calm + trend,none,sell vote
-2,WEC,2024-10-30,2024-11-11,1.24%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,FCX,2024-10-25,2024-11-12,-6.62%,+3,calm + trend + profit growth,none,sell vote
-2,PNW,2024-07-25,2024-11-13,10.68%,+3,calm + trend + profit growth,none,sell vote
-2,LLY,2024-05-30,2024-11-14,-0.50%,+3,strength + trend + profit growth,none,sell vote
-2,GILD,2024-09-10,2024-11-14,17.47%,+3,calm + trend + profit growth,none,sell vote
-2,BBY,2024-10-02,2024-11-26,-16.21%,+3,strength + calm + trend,none,stop
-2,BBY,2024-12-10,2024-12-19,0.63%,+3,strength + dip + trend,none,sell vote
-2,EIX,2024-08-13,2025-01-08,-15.91%,+3,calm + trend + profit growth,none,stop
-2,TROW,2024-12-06,2025-01-13,-13.09%,+3,calm + trend + profit growth,none,stop
-2,WEC,2025-01-07,2025-01-16,3.00%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,PNW,2024-12-12,2025-01-17,-3.07%,+4,strength + calm + dip + trend,none,sell vote
-2,KEY,2024-12-19,2025-01-21,0.84%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,ABT,2024-12-03,2025-01-24,5.03%,+3,calm + trend + profit growth,none,sell vote
-2,GILD,2025-01-10,2025-01-31,7.04%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,JCI,2024-12-06,2025-02-06,4.55%,+3,strength + calm + trend,none,sell vote
-2,CLX,2024-10-15,2025-03-10,-5.01%,+3,calm + trend + profit growth,none,sell vote
-2,SPG,2025-03-07,2025-03-11,-4.02%,+3,strength + dip + trend,none,sell vote
-2,MAC,2024-11-07,2025-03-17,-10.42%,+3,calm + trend + profit growth,none,sell vote
-2,AIZ,2025-02-24,2025-03-17,4.58%,+4,strength + dip + trend + profit growth,none,sell vote
-2,COST,2023-07-07,2025-03-18,76.49%,+3,strength + calm + trend,none,sell vote
-2,WFC,2025-02-25,2025-03-18,-9.00%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,MAT,2025-03-10,2025-04-03,-19.35%,+3,calm + trend + profit growth,none,stop
-2,AFL,2025-04-02,2025-04-07,-11.57%,+3,calm + trend + profit growth,none,sell vote
-2,JCI,2025-02-25,2025-04-14,-6.02%,+3,strength + dip + trend + profit growth,calm,sell vote
-2,PNW,2025-02-27,2025-04-15,2.87%,+3,calm + trend + profit growth,none,sell vote
-2,ABT,2025-02-28,2025-07-18,-9.46%,+3,strength + trend + profit growth,none,sell vote
-2,FCX,2025-07-30,2025-07-31,-10.12%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,AN,2025-05-27,2025-08-12,8.49%,+3,strength + calm + trend,none,sell vote
-2,JCI,2025-05-20,2025-08-19,8.15%,+4,strength + calm + trend + profit growth,none,sell vote
-2,SLM,2025-05-20,2025-08-19,-9.43%,+3,strength + calm + trend,none,sell vote
-2,COST,2025-05-20,2025-09-02,-8.93%,+3,strength + calm + trend,none,sell vote
-2,FCX,2025-08-12,2025-10-03,-5.20%,+3,strength + trend + profit growth,none,sell vote
-2,HSY,2025-09-30,2025-10-06,5.55%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,ABT,2025-08-15,2025-10-31,-4.45%,+3,strength + trend + profit growth,none,sell vote
-2,WMB,2025-05-13,2025-11-05,-0.32%,+3,strength + dip + trend,none,sell vote
-2,HSY,2025-10-23,2025-11-05,-10.02%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,FFIV,2024-11-29,2025-11-06,-2.35%,+3,strength + trend + profit growth,none,sell vote
-2,FCX,2025-11-11,2025-11-18,2.05%,+3,strength + calm + trend,none,sell vote
-2,WEC,2025-02-25,2025-12-17,1.57%,+3,strength + trend + profit growth,none,sell vote
-2,TROW,2025-10-03,2026-02-05,-4.89%,+3,strength + calm + trend,none,sell vote
-2,AN,2025-10-13,2026-02-06,-5.33%,+3,strength + calm + dip + trend,profit growth,sell vote
-2,AFL,2025-12-17,2026-02-11,6.05%,+3,calm + trend + profit growth,none,sell vote
-2,BDX,2026-02-06,2026-02-13,9.59%,+3,strength + calm + trend,none,sell vote
-2,WEC,2026-02-06,2026-02-17,3.57%,+3,calm + trend + profit growth,none,sell vote
-2,MAC,2025-11-07,2026-02-24,17.88%,+3,strength + trend + profit growth,none,sell vote
-2,WFC,2025-05-12,2026-02-26,17.52%,+3,strength + calm + trend,none,sell vote
-2,AIZ,2025-09-08,2026-03-18,3.23%,+3,calm + trend + profit growth,none,sell vote
-2,SPG,2025-09-04,2026-04-01,6.76%,+3,calm + trend + profit growth,none,sell vote
-2,FCX,2026-03-06,2026-04-06,0.56%,+3,strength + dip + trend,none,sell vote
-2,BDX,2026-03-04,2026-05-04,-14.28%,+3,strength + dip + trend + profit growth,calm,sell vote
-2,LLY,2025-10-31,2026-05-18,19.60%,+3,calm + trend + profit growth,none,sell vote
-2,PEP,2026-04-20,2026-05-27,-8.05%,+3,strength + trend + profit growth,none,sell vote
-2,VRTX,2026-03-09,2026-06-02,-5.29%,+3,strength + dip + trend + profit growth,calm,sell vote
-2,COST,2026-02-24,2026-06-05,-0.96%,+3,dip + trend + profit growth,none,sell vote
-2,EIX,2025-11-17,2026-06-08,29.48%,+3,calm + trend + profit growth,none,sell vote
-2,GILD,2025-05-09,2026-06-10,31.29%,+3,strength + dip + trend + profit growth,calm,sell vote
-2,TROW,2026-06-25,2026-06-30,7.55%,+3,calm + dip + trend,none,sell vote
-2,LLY,2026-06-22,2026-07-01,9.26%,+3,dip + trend + profit growth,none,sell vote
-2,COST,2026-06-17,2026-07-10,-6.95%,+3,strength + trend + profit growth,none,sell vote
-2,WEC,2026-07-13,2026-07-20,-1.66%,+3,dip + trend + profit growth,none,sell vote
-2,SLB,2026-05-04,2026-07-27,-7.53%,+3,strength + calm + trend,none,sell vote
-2,JCI,2025-11-18,2026-08-06,33.23%,+3,strength + dip + trend + profit growth,calm,sell vote
-2,VRTX,2026-08-03,2026-08-11,9.17%,+3,calm + trend + profit growth,none,sell vote
-2,FCX,2026-05-27,2026-08-28,22.80%,+3,strength + trend + profit growth,none,sell vote
-2,WMB,2026-02-26,2026-08-31,1.55%,+3,strength + trend + profit growth,none,sell vote
-2,PNW,2026-04-21,2026-09-17,-5.90%,+3,strength + calm + trend,none,sell vote
-2,JCI,2026-09-02,2026-09-22,3.66%,+3,strength + calm + trend,none,sell vote
-2,KEY,2025-07-01,2026-09-24,22.43%,+3,calm + trend + profit growth,none,sell vote
-2,WFC,2026-08-18,2026-09-29,-8.89%,+3,calm + trend + profit growth,none,sell vote
-2,SPG,2026-06-02,2026-10-01,0.48%,+3,strength + trend + profit growth,none,sell vote
-2,VRTX,2026-09-22,2026-10-21,-1.90%,+3,strength + calm + trend,none,sell vote
-2,WMB,2026-09-28,2026-10-23,1.57%,+3,calm + dip + profit growth,none,sell vote
-2,FFIV,2026-07-20,2026-11-02,-18.20%,+3,strength + dip + trend,none,sell vote
-2,TROW,2026-08-28,2026-11-05,1.95%,+3,strength + trend + profit growth,none,sell vote
-2,AFL,2026-08-11,2026-11-09,3.55%,+3,dip + trend + profit growth,none,sell vote
-2,FCX,2026-09-17,2026-11-10,-15.44%,+4,strength + dip + trend + profit growth,none,sell vote
-2,MAT,2026-11-11,2026-11-25,-13.68%,+3,strength + trend + profit growth,none,sell vote
-2,AIZ,2026-04-17,2026-12-24,36.99%,+3,calm + trend + profit growth,none,end of test
-2,MAC,2026-05-18,2026-12-24,7.48%,+3,strength + trend + profit growth,none,end of test
-2,BBY,2026-07-09,2026-12-24,20.15%,+3,calm + trend + profit growth,none,end of test
-2,LLY,2026-07-15,2026-12-24,17.93%,+4,strength + dip + trend + profit growth,none,end of test
-2,CLX,2026-12-04,2026-12-24,-6.82%,+3,strength + trend + profit growth,none,end of test
-2,WEC,2026-12-04,2026-12-24,-2.80%,+3,calm + trend + profit growth,none,end of test
-2,COST,2026-12-04,2026-12-24,-5.43%,+3,calm + trend + profit growth,none,end of test
-2,BDX,2026-12-11,2026-12-24,2.76%,+3,strength + calm + dip + trend,profit growth,end of test
-2,SPG,2026-12-22,2026-12-24,0.95%,+3,strength + calm + dip + trend,profit growth,end of test
-3,DG,2023-01-04,2023-01-18,-6.06%,+3,strength + calm + trend,none,sell vote
-3,FE,2023-01-24,2023-02-06,-4.57%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,NSC,2023-01-04,2023-02-07,-0.27%,+3,strength + trend + profit growth,none,sell vote
-3,NDAQ,2023-01-17,2023-02-15,-7.86%,+3,strength + calm + trend,none,sell vote
-3,OXY,2023-01-20,2023-03-06,-7.85%,+3,calm + trend + profit growth,none,sell vote
-3,UNM,2023-01-04,2023-03-23,-4.76%,+4,strength + calm + trend + profit growth,none,sell vote
-3,MUR,2023-01-04,2023-03-24,-14.81%,+5,strength + calm + dip + trend + profit growth,none,sell vote
-3,PVH,2023-03-10,2023-03-29,18.02%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,CCL,2023-02-06,2023-04-21,-20.01%,+3,calm + trend + profit growth,none,sell vote
-3,TXN,2023-01-06,2023-04-28,-2.32%,+3,strength + calm + profit growth,none,sell vote
-3,UNM,2023-04-20,2023-05-04,5.99%,+3,calm + trend + profit growth,none,sell vote
-3,PBI,2023-02-10,2023-05-09,-25.39%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,APD,2023-01-04,2023-05-17,-9.39%,+3,strength + calm + trend,none,sell vote
-3,DE,2023-01-04,2023-05-19,-14.62%,+4,strength + calm + trend + profit growth,none,stop
-3,NFLX,2023-01-04,2023-05-31,31.17%,+3,strength + calm + trend,none,sell vote
-3,GPC,2023-01-04,2023-06-05,-8.66%,+5,strength + calm + dip + trend + profit growth,none,sell vote
-3,MA,2023-02-16,2023-06-07,3.90%,+3,calm + trend + profit growth,none,sell vote
-3,LYB,2023-04-26,2023-06-09,0.90%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,STX,2023-06-26,2023-08-02,7.16%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,WDC,2023-06-27,2023-08-24,9.41%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,PVH,2023-07-03,2023-08-24,-4.91%,+3,strength + calm + trend,none,sell vote
-3,DE,2023-07-18,2023-08-29,-6.63%,+3,calm + trend + profit growth,none,sell vote
-3,DE,2023-09-12,2023-09-21,-0.30%,+3,strength + dip + profit growth,none,sell vote
-3,MKC,2023-07-03,2023-09-27,-15.00%,+3,dip + trend + profit growth,none,stop
-3,MKC,2023-09-28,2023-10-05,-8.01%,+3,strength + calm + dip + profit growth,trend,sell vote
-3,DAL,2023-02-14,2023-10-10,-7.24%,+4,strength + calm + trend + profit growth,none,sell vote
-3,MUR,2023-09-22,2023-10-12,2.55%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,NFLX,2023-07-26,2023-10-20,-4.57%,+3,strength + dip + trend,none,sell vote
-3,WDC,2023-10-20,2023-10-27,-10.28%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,UNM,2023-06-06,2023-11-02,-1.44%,+3,calm + trend + profit growth,none,sell vote
-3,MA,2023-07-31,2023-11-03,-2.33%,+3,calm + trend + profit growth,none,sell vote
-3,CCL,2023-05-05,2023-11-06,32.37%,+3,strength + calm + profit growth,none,sell vote
-3,MUR,2023-11-09,2023-12-15,-0.58%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,LH,2023-12-12,2023-12-29,4.24%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,ACN,2023-06-14,2024-01-17,12.39%,+3,strength + calm + trend,none,sell vote
-3,KSS,2024-01-18,2024-01-29,14.00%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,NFLX,2023-11-17,2024-01-30,21.27%,+3,strength + calm + trend + profit growth,dip,sell vote
-3,SYY,2023-12-21,2024-01-31,10.43%,+3,calm + dip + trend,none,sell vote
-3,FE,2024-01-17,2024-02-14,-0.88%,+3,calm + trend + profit growth,none,sell vote
-3,DE,2024-01-31,2024-02-14,-3.80%,+3,calm + trend + profit growth,none,sell vote
-3,NFLX,2024-02-14,2024-02-16,5.03%,+3,strength + trend + profit growth,none,sell vote
-3,CCL,2023-11-22,2024-02-22,7.03%,+3,strength + trend + profit growth,none,sell vote
-3,LYB,2023-11-24,2024-02-26,5.19%,+3,calm + trend + profit growth,none,sell vote
-3,AKAM,2023-09-08,2024-03-01,6.10%,+3,strength + calm + trend,none,sell vote
-3,NDAQ,2024-01-30,2024-03-20,3.31%,+3,strength + calm + trend,none,sell vote
-3,ACN,2024-01-29,2024-04-03,-9.44%,+3,strength + calm + trend,none,sell vote
-3,CCL,2024-03-06,2024-04-11,-8.06%,+3,calm + trend + profit growth,none,sell vote
-3,KSS,2024-04-05,2024-04-18,-14.23%,+3,dip + trend + profit growth,none,sell vote
-3,GPC,2024-03-08,2024-04-19,6.67%,+3,calm + trend + profit growth,none,sell vote
-3,FE,2024-03-21,2024-05-03,2.43%,+3,calm + trend + profit growth,none,sell vote
-3,ETR,2023-12-04,2024-05-06,9.37%,+3,calm + trend + profit growth,none,sell vote
-3,NDAQ,2024-04-18,2024-05-21,3.14%,+3,strength + dip + trend,none,sell vote
-3,SYY,2024-02-29,2024-05-23,-9.81%,+3,calm + trend + profit growth,none,sell vote
-3,DG,2024-04-17,2024-05-23,-3.96%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,KSS,2024-05-23,2024-05-31,-17.46%,+3,calm + trend + profit growth,none,sell vote
-3,LYB,2024-05-06,2024-06-04,-4.15%,+3,calm + dip + trend,none,sell vote
-3,MKC,2024-05-06,2024-06-06,-9.38%,+3,calm + trend + profit growth,none,sell vote
-3,CCL,2024-05-21,2024-06-18,0.68%,+3,strength + calm + trend + profit growth,dip,sell vote
-3,PVH,2023-12-22,2024-07-17,-13.20%,+3,calm + trend + profit growth,none,sell vote
-3,DAL,2024-04-30,2024-07-17,-9.07%,+3,strength + trend + profit growth,none,sell vote
-3,CCL,2024-07-08,2024-07-17,7.58%,+3,dip + trend + profit growth,none,sell vote
-3,MA,2023-11-28,2024-07-29,7.53%,+3,calm + trend + profit growth,none,sell vote
-3,UNM,2024-06-06,2024-08-02,8.03%,+3,strength + trend + profit growth,none,sell vote
-3,WDC,2024-02-14,2024-08-09,5.28%,+4,strength + dip + trend + profit growth,none,sell vote
-3,CCL,2024-07-31,2024-08-12,-15.33%,+3,dip + trend + profit growth,none,sell vote
-3,MA,2024-08-08,2024-08-13,1.10%,+3,strength + dip + trend + profit growth,calm,sell vote
-3,WDC,2024-09-03,2024-09-10,-3.23%,+3,calm + trend + profit growth,none,sell vote
-3,UNM,2024-09-03,2024-09-19,2.31%,+3,strength + calm + trend,none,sell vote
-3,SYY,2024-09-09,2024-09-19,-4.72%,+3,calm + trend + profit growth,none,sell vote
-3,FLS,2023-03-24,2024-10-08,80.15%,+3,calm + trend + profit growth,none,sell vote
-3,WDC,2024-09-18,2024-10-10,-2.93%,+3,strength + trend + profit growth,none,sell vote
-3,ETR,2024-10-11,2024-11-01,18.83%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,NSC,2024-08-27,2024-11-07,14.25%,+3,calm + trend + profit growth,none,sell vote
-3,MA,2024-09-05,2024-11-07,8.39%,+3,calm + trend + profit growth,none,sell vote
-3,FLS,2024-10-24,2024-11-07,11.92%,+3,strength + trend + profit growth,none,sell vote
-3,ACN,2024-10-28,2024-11-08,-1.09%,+3,calm + dip + trend,none,sell vote
-3,NFLX,2024-02-23,2024-11-12,37.47%,+4,strength + calm + trend + profit growth,none,sell vote
-3,PBI,2024-06-03,2024-11-22,42.26%,+3,strength + trend + profit growth,none,sell vote
-3,FE,2024-09-20,2024-12-16,-6.55%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,NSC,2024-12-06,2024-12-24,-11.22%,+3,calm + trend + profit growth,none,sell vote
-3,STX,2024-01-30,2024-12-27,1.73%,+3,strength + trend + profit growth,none,sell vote
-3,ACN,2024-12-16,2024-12-27,-0.41%,+3,strength + calm + trend,none,sell vote
-3,APD,2024-08-30,2025-01-15,12.14%,+3,calm + trend + profit growth,none,sell vote
-3,MKC,2024-08-06,2025-01-21,-3.37%,+3,calm + trend + profit growth,none,sell vote
-3,PBI,2024-12-24,2025-01-24,13.09%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,ETR,2025-01-03,2025-02-04,7.48%,+3,strength + calm + trend,none,sell vote
-3,FLS,2024-12-06,2025-03-03,-14.41%,+4,strength + calm + trend + profit growth,none,stop
-3,DAL,2024-12-02,2025-03-04,-11.44%,+3,strength + trend + profit growth,none,sell vote
-3,NSC,2025-01-27,2025-03-12,-9.87%,+3,calm + trend + profit growth,none,sell vote
-3,NDAQ,2024-12-05,2025-03-13,-9.88%,+3,strength + dip + trend,none,sell vote
-3,STX,2025-02-21,2025-03-14,-15.50%,+3,calm + trend + profit growth,none,sell vote
-3,CCL,2024-09-25,2025-03-17,8.36%,+3,calm + trend + profit growth,none,sell vote
-3,ACN,2024-12-31,2025-03-24,-13.02%,+3,strength + dip + trend + profit growth,calm,sell vote
-3,MA,2025-02-14,2025-04-04,-12.74%,+3,strength + trend + profit growth,none,stop
-3,LH,2024-12-06,2025-04-14,-4.95%,+3,strength + dip + trend,none,sell vote
-3,UNM,2024-12-06,2025-05-02,4.82%,+3,strength + trend + profit growth,none,sell vote
-3,MA,2025-05-21,2025-06-24,-3.54%,+3,strength + calm + trend,none,sell vote
-3,TXN,2025-07-14,2025-07-23,-14.21%,+3,strength + calm + trend,none,stop
-3,LH,2025-07-01,2025-07-25,2.28%,+3,strength + calm + trend,none,sell vote
-3,TXN,2025-08-21,2025-10-06,-9.50%,+3,calm + trend + profit growth,none,sell vote
-3,NFLX,2024-11-18,2025-10-30,33.97%,+3,calm + trend + profit growth,none,sell vote
-3,NDAQ,2025-05-12,2025-10-30,5.40%,+3,strength + trend + profit growth,none,sell vote
-3,DG,2025-07-03,2025-11-07,-15.83%,+3,strength + calm + trend,none,sell vote
-3,MA,2025-08-04,2025-11-10,-2.20%,+3,calm + trend + profit growth,none,sell vote
-3,PVH,2025-10-30,2025-11-11,-3.68%,+3,strength + trend + profit growth,none,sell vote
-3,PBI,2025-02-25,2025-11-25,-5.57%,+3,strength + trend + profit growth,none,sell vote
-3,CCL,2025-06-11,2025-11-25,0.12%,+3,calm + trend + profit growth,none,sell vote
-3,KSS,2025-10-06,2025-12-05,34.54%,+4,strength + calm + trend + profit growth,none,sell vote
-3,LH,2025-12-11,2026-01-12,-4.13%,+3,calm + trend + profit growth,none,sell vote
-3,MUR,2025-12-19,2026-01-14,7.16%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,ETR,2025-05-06,2026-01-15,14.95%,+3,strength + trend + profit growth,none,sell vote
-3,AKAM,2025-12-16,2026-01-23,11.13%,+4,strength + calm + trend + profit growth,none,sell vote
-3,NSC,2025-06-11,2026-01-28,14.48%,+3,calm + trend + profit growth,none,sell vote
-3,PBI,2026-01-12,2026-01-28,-2.88%,+3,calm + trend + profit growth,none,sell vote
-3,NDAQ,2025-11-20,2026-02-06,-1.04%,+3,calm + dip + profit growth,none,sell vote
-3,CCL,2026-01-16,2026-02-09,13.48%,+3,strength + dip + trend,none,sell vote
-3,FE,2025-05-19,2026-02-11,15.26%,+3,strength + trend + profit growth,none,sell vote
-3,PBI,2026-02-09,2026-02-12,-3.74%,+3,calm + trend + profit growth,none,sell vote
-3,AKAM,2026-02-23,2026-03-02,3.17%,+3,strength + dip + trend + profit growth,calm,sell vote
-3,KSS,2026-02-25,2026-03-10,-18.01%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,EL,2025-11-07,2026-03-16,1.96%,+4,strength + dip + trend + profit growth,none,sell vote
-3,DG,2026-01-14,2026-03-24,-20.09%,+3,strength + trend + profit growth,none,stop
-3,TXN,2026-03-03,2026-03-30,-7.13%,+3,strength + calm + trend,none,sell vote
-3,DAL,2025-10-30,2026-04-10,17.18%,+3,strength + trend + profit growth,none,sell vote
-3,PBI,2026-04-13,2026-04-22,30.26%,+3,calm + trend + profit growth,none,sell vote
-3,FE,2026-04-17,2026-05-13,-11.18%,+3,strength + dip + trend,none,sell vote
-3,ETR,2026-04-22,2026-05-15,-0.39%,+3,strength + dip + trend + profit growth,calm,sell vote
-3,FLS,2025-12-01,2026-05-19,-6.47%,+3,strength + trend + profit growth,none,sell vote
-3,DG,2026-04-17,2026-05-21,-17.59%,+3,strength + trend + profit growth,none,sell vote
-3,NDAQ,2026-06-01,2026-06-03,-5.50%,+3,calm + trend + profit growth,none,sell vote
-3,APD,2026-05-04,2026-07-01,-2.48%,+3,calm + trend + profit growth,none,sell vote
-3,LYB,2026-06-23,2026-07-06,-8.83%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,UNM,2026-05-29,2026-07-31,5.88%,+3,calm + trend + profit growth,none,sell vote
-3,PVH,2026-08-04,2026-09-04,-16.35%,+3,calm + trend + profit growth,none,sell vote
-3,WDC,2025-05-30,2026-09-16,713.07%,+3,calm + trend + profit growth,none,total loss limit
-3,STX,2025-06-16,2026-09-16,517.37%,+3,strength + trend + profit growth,none,total loss limit
-3,OXY,2026-05-07,2026-09-16,16.60%,+3,strength + dip + trend + profit growth,calm,total loss limit
-3,PBI,2026-05-21,2026-09-16,13.23%,+3,strength + trend + profit growth,none,total loss limit
-3,TXN,2026-05-22,2026-09-16,-12.23%,+3,strength + trend + profit growth,none,total loss limit
-3,LYB,2026-08-04,2026-09-16,10.51%,+4,strength + calm + trend + profit growth,none,total loss limit
-3,ETR,2026-08-04,2026-09-16,-3.50%,+3,strength + dip + trend,none,total loss limit
-3,FE,2026-08-05,2026-09-16,-4.69%,+3,dip + trend + profit growth,none,total loss limit
-3,DAL,2026-09-02,2026-09-16,2.58%,+3,strength + calm + dip + trend,profit growth,total loss limit
-3,LH,2026-09-02,2026-09-16,-1.91%,+3,calm + trend + profit growth,none,total loss limit
-3,FLS,2026-09-03,2026-09-16,-8.04%,+3,calm + dip + trend + profit growth,strength,total loss limit
-3,MUR,2026-09-04,2026-09-16,5.73%,+3,strength + trend + profit growth,none,total loss limit
-3,NDAQ,2026-10-15,2026-10-23,10.17%,+3,calm + trend + profit growth,none,sell vote
-3,LH,2026-10-15,2026-10-29,10.47%,+4,strength + calm + trend + profit growth,none,sell vote
-3,WDC,2026-10-19,2026-10-30,7.07%,+3,strength + calm + dip + profit growth,trend,sell vote
-3,DAL,2026-10-16,2026-11-02,5.89%,+3,strength + calm + dip + trend,profit growth,sell vote
-3,DG,2026-10-30,2026-11-05,7.90%,+3,dip + trend + profit growth,none,sell vote
-3,STX,2026-10-15,2026-11-12,-22.60%,+4,strength + dip + trend + profit growth,none,sell vote
-3,MUR,2026-10-15,2026-11-17,-9.01%,+3,calm + trend + profit growth,none,sell vote
-3,PBI,2026-10-15,2026-11-24,-11.72%,+4,strength + calm + trend + profit growth,none,sell vote
-3,TXN,2026-10-15,2026-11-25,-9.12%,+4,strength + calm + trend + profit growth,none,sell vote
-3,KSS,2026-10-15,2026-11-27,27.52%,+3,strength + calm + trend,none,sell vote
-3,OXY,2026-10-16,2026-11-27,-11.13%,+3,calm + trend + profit growth,none,sell vote
-3,DE,2026-11-13,2026-12-01,-3.56%,+3,strength + calm + trend,none,sell vote
-3,APD,2026-11-23,2026-12-16,-6.24%,+3,dip + trend + profit growth,none,sell vote
-3,GPC,2026-10-22,2026-12-24,-4.56%,+3,strength + dip + trend,none,sell vote
-3,MA,2026-10-21,2026-12-24,10.28%,+3,calm + trend + profit growth,none,end of test
-3,EL,2026-10-23,2026-12-24,-2.60%,+3,strength + trend + profit growth,none,end of test
-3,ACN,2026-11-19,2026-12-24,-1.27%,+3,strength + dip + trend,none,end of test
-3,NDAQ,2026-11-20,2026-12-24,10.61%,+3,dip + trend + profit growth,none,end of test
-3,LH,2026-12-01,2026-12-24,2.31%,+3,strength + calm + trend,none,end of test
-3,DG,2026-12-02,2026-12-24,2.99%,+3,strength + trend + profit growth,none,end of test
-3,CCL,2026-12-07,2026-12-24,5.95%,+3,strength + calm + trend,none,end of test
-3,KSS,2026-12-09,2026-12-24,-8.72%,+3,strength + dip + trend + profit growth,calm,end of test
-3,PVH,2026-12-11,2026-12-24,-6.26%,+3,dip + trend + profit growth,none,end of test
+group,stock,bought,sold,result,votes,votes_for,votes_against,sold_because,strength value,calm value,dip value,trend value,profit growth value
+1,VLO,2023-01-05,2023-01-11,11.24%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.89 times,-0.92,+3.36%,+508.42%
+1,GWW,2023-01-04,2023-02-07,19.94%,+4,strength + calm + trend + profit growth,none,sell vote,82.8%,0.71 times,-0.41,+6.34%,+43.43%
+1,GNW,2023-01-10,2023-02-14,18.91%,+3,strength + calm + dip + trend,profit growth,sell vote,89.7%,0.70 times,-1.18,+20.62%,-66.88%
+1,CAG,2023-01-09,2023-03-01,-12.56%,+3,strength + calm + trend + profit growth,dip,stop,79.3%,0.81 times,+2.11,+18.78%,+38.62%
+1,DVN,2023-01-20,2023-03-02,-15.83%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.71 times,+0.30,+2.03%,+125.89%
+1,SRE,2023-01-18,2023-03-06,-7.38%,+3,calm + trend + profit growth,none,sell vote,65.5%,0.88 times,+0.90,+3.10%,+188.77%
+1,ORCL,2023-01-04,2023-03-22,4.15%,+3,strength + trend + profit growth,none,sell vote,69.0%,0.91 times,+0.91,+12.87%,+239.62%
+1,REGN,2023-03-13,2023-03-24,7.25%,+3,strength + calm + dip + trend,profit growth,sell vote,82.8%,0.72 times,-1.08,+8.54%,-46.28%
+1,KMI,2023-01-05,2023-03-27,-5.63%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.88 times,-0.04,+2.44%,+16.36%
+1,PM,2023-02-22,2023-03-29,-4.01%,+3,calm + dip + trend,none,sell vote,62.1%,0.76 times,-1.47,+4.41%,-0.67%
+1,A,2023-01-04,2023-05-01,-10.35%,+3,strength + calm + trend,none,sell vote,79.3%,0.65 times,+0.14,+14.25%,+3.64%
+1,KMI,2023-04-12,2023-05-04,-6.74%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.80 times,+0.49,+2.40%,+42.83%
+1,ROP,2023-01-04,2023-05-10,5.12%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.78 times,+0.27,+3.54%,+12.95%
+1,VLO,2023-01-19,2023-05-17,-16.14%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.88 times,+0.51,+15.40%,+508.42%
+1,REGN,2023-04-27,2023-05-17,-4.82%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.44 times,-1.08,+8.26%,-46.28%
+1,URBN,2023-02-10,2023-05-25,20.51%,+3,strength + calm + dip + trend,profit growth,sell vote,96.6%,0.63 times,-1.44,+13.80%,-58.10%
+1,CAG,2023-03-02,2023-06-01,-1.49%,+4,strength + calm + trend + profit growth,none,sell vote,72.4%,0.83 times,-0.54,+2.72%,+38.62%
+1,HPQ,2023-06-26,2023-07-13,10.90%,+3,strength + dip + trend,none,sell vote,69.0%,1.19 times,-1.17,+5.49%,+6.60%
+1,F,2023-07-07,2023-08-16,-19.93%,+3,calm + trend + profit growth,none,stop,48.3%,0.69 times,+0.27,+22.93%,+156.50%
+1,SBUX,2023-02-06,2023-08-25,-6.91%,+4,strength + calm + dip + trend,none,sell vote,93.1%,0.69 times,-1.30,+19.28%,+4.82%
+1,HPQ,2023-07-20,2023-08-30,-14.97%,+3,strength + calm + trend,none,stop,69.0%,0.88 times,+0.02,+15.29%,+6.60%
+1,WYNN,2023-01-04,2023-09-06,11.81%,+4,strength + calm + trend + profit growth,none,sell vote,93.1%,0.73 times,+0.75,+26.06%,+14.05%
+1,HPQ,2023-09-06,2023-09-13,-2.80%,+3,strength + dip + trend,none,sell vote,69.0%,1.04 times,-1.04,+2.24%,+6.60%
+1,PWR,2023-03-24,2023-10-11,13.39%,+3,strength + calm + trend,none,sell vote,69.0%,0.68 times,+0.27,+12.22%,+1.08%
+1,THC,2023-05-08,2023-10-12,-22.34%,+3,calm + dip + trend,none,stop,44.8%,0.57 times,-1.01,+25.67%,+5.71%
+1,F,2023-08-17,2023-10-30,-15.34%,+3,strength + calm + dip + profit growth,trend,sell vote,79.3%,0.69 times,-1.50,-4.76%,+200.47%
+1,REGN,2023-09-01,2023-11-06,-1.57%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.72 times,-0.15,+8.82%,+13.65%
+1,ORCL,2023-06-26,2023-12-20,-9.75%,+3,strength + dip + trend + profit growth,calm,sell vote,93.1%,1.76 times,-1.62,+37.95%,+26.59%
+1,KMI,2024-01-02,2024-01-31,-1.30%,+3,strength + calm + trend,none,sell vote,72.4%,0.89 times,+0.00,+5.76%,-7.64%
+1,GWW,2023-03-06,2024-02-06,36.87%,+3,strength + calm + trend + profit growth,dip,sell vote,72.4%,0.71 times,+1.02,+27.60%,+48.32%
+1,SRE,2023-12-21,2024-02-06,-4.88%,+3,dip + trend + profit growth,none,sell vote,41.4%,1.22 times,-1.37,+2.11%,+52.23%
+1,ROP,2023-08-25,2024-02-22,12.68%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.59 times,+0.22,+9.11%,+35.75%
+1,A,2024-01-02,2024-02-22,-4.33%,+3,strength + calm + trend,none,sell vote,69.0%,0.77 times,+0.05,+13.69%,-1.12%
+1,PWR,2023-12-08,2024-02-23,20.60%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.87 times,+0.61,+7.29%,+74.94%
+1,VLO,2023-12-05,2024-02-27,16.35%,+3,strength + calm + trend,none,sell vote,86.2%,0.68 times,+0.18,+2.04%,-6.92%
+1,CNX,2023-07-06,2024-03-11,20.37%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.62 times,+0.75,+8.27%,+176.97%
+1,ORCL,2024-03-04,2024-03-13,12.48%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.85 times,+0.34,+2.31%,+43.77%
+1,COF,2023-11-29,2024-04-01,36.70%,+3,strength + calm + trend,none,sell vote,72.4%,0.77 times,+0.31,+7.14%,+5.67%
+1,HPQ,2024-04-03,2024-04-22,-5.18%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.87 times,-0.34,+2.17%,+32.62%
+1,F,2024-03-11,2024-04-23,7.38%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.77 times,-0.45,+3.24%,+319.43%
+1,CNX,2024-04-25,2024-04-29,-1.03%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.71 times,+0.41,+13.65%,+999% or more
+1,CME,2023-04-27,2024-05-03,16.52%,+3,calm + dip + trend,none,sell vote,51.7%,0.63 times,-1.26,+2.96%,+2.07%
+1,REGN,2024-02-07,2024-05-03,-1.59%,+3,strength + calm + trend,none,sell vote,100.0%,0.80 times,-0.91,+15.89%,-8.87%
+1,WYNN,2024-03-11,2024-05-08,-3.01%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.75 times,-0.19,+4.44%,+272.23%
+1,DVN,2024-05-07,2024-06-03,-4.34%,+3,strength + calm + dip + trend,profit growth,sell vote,69.0%,0.73 times,-1.62,+9.33%,-40.10%
+1,KMI,2024-05-28,2024-06-05,2.94%,+3,calm + dip + trend,none,sell vote,65.5%,0.89 times,-1.48,+11.95%,+9.87%
+1,ORCL,2024-04-22,2024-06-11,6.71%,+3,calm + dip + profit growth,none,sell vote,65.5%,0.66 times,-1.14,+1.71%,+26.64%
+1,GWW,2024-03-01,2024-06-14,-7.74%,+3,strength + trend + profit growth,none,sell vote,96.6%,1.23 times,+0.55,+26.70%,+18.23%
+1,A,2024-03-19,2024-06-14,-11.00%,+3,strength + calm + trend,none,sell vote,72.4%,0.90 times,-0.24,+18.52%,-1.14%
+1,CAG,2024-05-17,2024-06-18,-8.24%,+3,strength + calm + trend,none,sell vote,69.0%,0.87 times,+0.24,+9.29%,-9.69%
+1,URBN,2023-06-27,2024-06-25,43.84%,+4,strength + calm + trend + profit growth,none,sell vote,86.2%,0.88 times,-0.45,+18.40%,+67.50%
+1,GNW,2024-06-06,2024-07-01,-4.49%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.57 times,+0.32,+2.57%,+13.93%
+1,REGN,2024-07-03,2024-07-11,2.07%,+3,strength + calm + dip + trend,profit growth,sell vote,75.9%,0.79 times,-1.06,+14.68%,-11.71%
+1,GWW,2024-07-03,2024-07-16,3.73%,+3,strength + calm + trend,none,sell vote,69.0%,0.81 times,+0.32,+5.82%,-2.05%
+1,URBN,2024-06-27,2024-07-17,8.55%,+3,strength + trend + profit growth,none,sell vote,89.7%,0.99 times,-0.86,+12.68%,+16.94%
+1,KMI,2024-07-16,2024-07-19,2.77%,+3,strength + calm + trend,none,sell vote,69.0%,0.76 times,+0.60,+14.57%,+9.87%
+1,FOSL,2024-07-17,2024-07-19,-12.33%,+3,strength + trend + profit growth,none,sell vote,75.9%,1.27 times,+0.58,+13.85%,+40.96%
+1,CNX,2024-07-24,2024-07-31,6.08%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.85 times,-1.02,+13.41%,-99.04%
+1,ROP,2024-07-12,2024-08-01,-2.79%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.84 times,-0.33,+4.59%,+34.93%
+1,COF,2024-05-06,2024-08-05,-7.81%,+3,strength + trend + profit growth,none,sell vote,96.6%,0.97 times,-0.81,+19.18%,+33.33%
+1,AMZN,2023-06-06,2024-08-14,37.37%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.65 times,+0.96,+19.71%,+182.52%
+1,REGN,2024-08-07,2024-08-15,8.44%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.05 times,-0.50,+13.46%,+47.90%
+1,SRE,2024-08-08,2024-08-16,4.24%,+3,dip + trend + profit growth,none,sell vote,34.5%,1.23 times,-1.34,+6.64%,+17.89%
+1,URBN,2024-08-01,2024-08-23,-17.90%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.29 times,+0.51,+15.21%,+16.94%
+1,ORCL,2024-07-15,2024-09-11,7.37%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.88 times,+0.05,+24.56%,+23.10%
+1,PWR,2024-03-25,2024-09-24,15.74%,+3,strength + calm + trend + profit growth,dip,sell vote,69.0%,0.66 times,+1.24,+28.23%,+51.61%
+1,A,2024-09-04,2024-10-03,5.05%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.80 times,-0.33,+2.10%,+154.05%
+1,REGN,2024-09-10,2024-10-07,-11.81%,+3,dip + trend + profit growth,none,sell vote,65.5%,1.29 times,-1.20,+16.62%,+47.90%
+1,KMI,2024-09-04,2024-10-16,15.31%,+3,strength + calm + trend,none,sell vote,89.7%,0.89 times,+0.26,+17.81%,-1.88%
+1,VTR,2024-09-20,2024-10-16,3.80%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.72 times,-1.89,+26.53%,-79.85%
+1,AMZN,2024-10-04,2024-11-04,5.55%,+3,dip + trend + profit growth,none,sell vote,34.5%,1.00 times,-1.04,+2.91%,+99.78%
+1,SRE,2024-09-04,2024-11-07,6.91%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.65 times,+0.29,+12.41%,+17.89%
+1,PWR,2024-10-10,2024-11-08,4.64%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.86 times,+0.48,+22.37%,+13.42%
+1,AEE,2024-09-04,2024-11-11,8.41%,+3,strength + calm + trend,none,sell vote,72.4%,0.48 times,+0.38,+13.88%,+8.79%
+1,FOSL,2024-11-11,2024-12-04,73.68%,+4,strength + calm + trend + profit growth,none,sell vote,72.4%,0.79 times,-0.97,+2.23%,+47.49%
+1,PWR,2024-12-05,2024-12-17,1.75%,+3,calm + dip + trend,none,sell vote,51.7%,0.81 times,-1.03,+21.68%,+7.46%
+1,THC,2024-02-27,2024-12-23,40.28%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.02 times,+0.21,+25.82%,+30.97%
+1,SBUX,2024-12-17,2025-01-21,2.38%,+3,strength + dip + trend,none,sell vote,86.2%,1.23 times,-2.24,+6.65%,-8.82%
+1,ORCL,2024-10-09,2025-01-23,4.34%,+3,strength + trend + profit growth,none,sell vote,86.2%,1.01 times,+0.88,+35.96%,+21.03%
+1,FIS,2024-02-29,2025-01-30,21.53%,+3,strength + calm + trend + profit growth,dip,sell vote,69.0%,0.87 times,+1.63,+18.21%,+60.20%
+1,CNX,2024-11-01,2025-01-30,-17.27%,+3,strength + dip + trend + profit growth,calm,sell vote,89.7%,1.52 times,-1.82,+33.21%,+206.53%
+1,PM,2024-08-21,2025-02-10,23.32%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.24 times,+0.41,+24.37%,+53.44%
+1,GWW,2024-12-23,2025-02-10,-4.12%,+4,strength + calm + dip + trend,none,sell vote,69.0%,0.75 times,-1.28,+8.60%,+2.10%
+1,FIS,2025-02-11,2025-02-12,-0.60%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.80 times,+0.39,+3.36%,+148.59%
+1,VTR,2024-11-04,2025-02-14,0.50%,+3,strength + trend + profit growth,none,sell vote,93.1%,0.95 times,-0.47,+24.84%,+130.18%
+1,GNW,2024-12-09,2025-02-21,-10.84%,+4,calm + dip + trend + profit growth,none,sell vote,37.9%,0.69 times,-1.02,+14.17%,+193.10%
+1,CME,2024-09-12,2025-03-11,23.77%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.89 times,+0.77,+6.57%,+13.58%
+1,CHRW,2024-09-03,2025-03-12,-3.21%,+4,strength + calm + trend + profit growth,none,sell vote,75.9%,0.61 times,+0.34,+25.43%,+29.73%
+1,ORCL,2025-01-30,2025-03-13,-9.29%,+3,strength + dip + trend + profit growth,calm,sell vote,75.9%,2.40 times,-1.80,+7.32%,+25.89%
+1,COF,2024-12-09,2025-03-18,-11.27%,+3,strength + calm + trend,none,sell vote,86.2%,0.87 times,-0.35,+27.81%,-0.73%
+1,FOSL,2025-01-21,2025-03-18,-22.21%,+3,strength + trend + profit growth,none,sell vote,86.2%,1.04 times,-0.30,+37.28%,+47.49%
+1,AMZN,2025-01-27,2025-03-31,-17.41%,+3,strength + calm + trend + profit growth,dip,stop,72.4%,0.88 times,+1.51,+21.60%,+55.16%
+1,ROP,2025-03-14,2025-04-08,-5.62%,+3,dip + trend + profit growth,none,sell vote,55.2%,1.20 times,-1.52,+2.32%,+11.93%
+1,KMI,2024-10-25,2025-04-15,9.49%,+3,strength + trend + profit growth,none,sell vote,79.3%,1.18 times,+0.26,+28.69%,+17.48%
+1,AEE,2025-02-21,2025-04-15,3.07%,+3,strength + calm + trend,none,sell vote,86.2%,0.76 times,-0.02,+17.00%,+2.59%
+1,VTR,2025-04-04,2025-04-15,-2.84%,+3,calm + trend + profit growth,none,sell vote,65.5%,0.84 times,+0.81,+15.31%,+391.62%
+1,PM,2025-03-11,2025-04-16,7.90%,+3,strength + dip + trend,none,sell vote,75.9%,1.27 times,-1.24,+24.84%,-9.68%
+1,ORCL,2025-06-03,2025-06-13,20.63%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.77 times,+1.00,+3.32%,+22.28%
+1,FOSL,2025-06-27,2025-07-09,20.33%,+4,strength + calm + trend + profit growth,none,sell vote,93.1%,0.89 times,+0.70,+5.76%,+26.59%
+1,AEE,2025-05-07,2025-08-06,3.26%,+3,strength + trend + profit growth,none,sell vote,86.2%,1.05 times,+0.08,+10.72%,+10.69%
+1,COF,2025-06-13,2025-08-15,14.00%,+3,strength + calm + trend,none,sell vote,82.8%,0.90 times,+0.39,+12.41%,+9.69%
+1,KMI,2025-05-21,2025-08-18,-3.93%,+3,strength + calm + trend,none,sell vote,86.2%,0.83 times,+0.40,+10.86%,-3.89%
+1,COF,2025-08-22,2025-08-25,3.39%,+3,strength + calm + dip + trend,profit growth,sell vote,75.9%,0.88 times,-1.14,+11.17%,-816.42%
+1,AMZN,2025-05-28,2025-08-28,11.00%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.29 times,-0.01,+2.60%,+64.19%
+1,ORCL,2025-07-16,2025-09-12,29.62%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.00 times,+0.07,+38.40%,+18.88%
+1,DVN,2025-09-09,2025-09-16,-1.77%,+3,calm + dip + trend,none,sell vote,44.8%,0.83 times,-1.01,+2.82%,+6.52%
+1,AEE,2025-09-02,2025-10-01,4.98%,+4,strength + calm + dip + trend,none,sell vote,69.0%,0.84 times,-1.10,+4.47%,+6.54%
+1,VTR,2025-05-07,2025-10-03,7.52%,+3,strength + dip + trend + profit growth,calm,sell vote,82.8%,1.59 times,-1.06,+5.84%,+485.61%
+1,F,2025-08-04,2025-10-07,16.11%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.88 times,-1.51,+7.33%,-101.97%
+1,PM,2025-05-06,2025-10-14,-6.94%,+4,strength + calm + trend + profit growth,none,sell vote,100.0%,0.86 times,+0.67,+31.96%,+25.23%
+1,CME,2025-05-08,2025-10-17,-6.44%,+4,strength + calm + trend + profit growth,none,sell vote,93.1%,0.90 times,+0.94,+23.76%,+11.81%
+1,COF,2025-10-03,2025-10-20,-0.37%,+3,strength + calm + dip + trend,profit growth,sell vote,69.0%,0.80 times,-1.09,+8.72%,-816.42%
+1,VLO,2025-10-03,2025-10-24,4.78%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.80 times,-1.38,+23.30%,-18.86%
+1,KMI,2025-09-18,2025-10-28,-5.24%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.65 times,+0.24,+2.13%,+24.35%
+1,VTR,2025-10-09,2025-10-31,8.57%,+3,dip + trend + profit growth,none,sell vote,44.8%,0.95 times,-1.54,+5.57%,+237.59%
+1,AMZN,2025-09-23,2025-11-03,11.87%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.89 times,-0.40,+6.00%,+34.70%
+1,FOSL,2025-09-16,2025-11-18,-39.70%,+4,strength + calm + trend + profit growth,none,sell vote,100.0%,0.82 times,+0.09,+79.19%,+94.59%
+1,ORCL,2025-11-18,2025-11-24,-9.14%,+3,strength + calm + trend,none,sell vote,96.6%,0.84 times,-0.70,+5.15%,-0.07%
+1,THC,2025-08-22,2025-11-25,20.51%,+3,strength + calm + trend,none,sell vote,82.8%,0.76 times,+0.55,+20.77%,+9.43%
+1,URBN,2025-02-20,2025-12-01,32.52%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.05 times,+0.07,+26.64%,+23.97%
+1,A,2025-10-30,2026-02-13,-12.16%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.70 times,-0.43,+16.32%,+19.15%
+1,COF,2025-11-05,2026-02-13,-6.23%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.23 times,-0.03,+9.93%,+79.63%
+1,F,2025-11-24,2026-02-18,10.87%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.07 times,-0.51,+19.66%,+173.21%
+1,AMZN,2025-12-03,2026-02-18,-13.59%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.05 times,+0.74,+9.17%,+38.22%
+1,WYNN,2025-11-11,2026-02-23,-10.51%,+3,strength + trend + profit growth,none,sell vote,93.1%,1.16 times,+0.43,+28.77%,+375.61%
+1,WY,2026-02-13,2026-02-26,-11.07%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.59 times,+0.32,+9.44%,+185.71%
+1,F,2026-02-24,2026-02-26,4.73%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.89 times,-1.01,+14.52%,-238.48%
+1,GNW,2025-10-23,2026-03-03,-0.67%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.79 times,-1.28,+12.11%,-32.89%
+1,VLO,2025-10-31,2026-03-03,30.31%,+3,strength + trend + profit growth,none,sell vote,75.9%,1.19 times,-0.44,+23.34%,+200.82%
+1,PM,2026-02-23,2026-03-19,-10.02%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.82 times,-0.88,+11.41%,+60.80%
+1,THC,2026-03-17,2026-03-27,-11.61%,+3,strength + calm + dip + trend,profit growth,sell vote,82.8%,0.88 times,-1.39,+13.46%,-41.76%
+1,REGN,2026-02-13,2026-05-07,-9.01%,+3,strength + calm + trend,none,sell vote,93.1%,0.81 times,+0.49,+25.14%,+2.09%
+1,DVN,2026-02-20,2026-05-14,5.08%,+3,strength + calm + trend,none,sell vote,69.0%,0.80 times,-0.14,+28.84%,-8.61%
+1,CHRW,2025-09-02,2026-05-21,42.09%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.66 times,+0.47,+27.24%,+20.77%
+1,CME,2026-03-27,2026-06-02,-13.32%,+3,dip + trend + profit growth,none,sell vote,51.7%,1.20 times,-1.39,+9.42%,+15.50%
+1,CNX,2025-10-16,2026-06-04,3.19%,+3,dip + trend + profit growth,none,sell vote,34.5%,1.08 times,-1.08,+4.65%,+999% or more
+1,AEE,2025-10-30,2026-06-11,8.79%,+3,calm + dip + trend,none,sell vote,51.7%,0.74 times,-1.66,+4.67%,+6.54%
+1,URBN,2026-06-10,2026-06-12,5.49%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.85 times,+0.40,+5.13%,+15.52%
+1,AMZN,2026-05-08,2026-06-23,-14.57%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.79 times,+0.56,+18.78%,+76.65%
+1,VTR,2025-12-02,2026-06-26,10.73%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.55 times,+0.51,+19.24%,+227.24%
+1,PM,2026-06-23,2026-07-29,13.85%,+3,strength + dip + trend,none,sell vote,75.9%,1.11 times,-1.26,+5.09%,-9.37%
+1,CHRW,2026-07-14,2026-07-29,-15.23%,+3,strength + calm + trend,none,sell vote,82.8%,0.87 times,+0.77,+17.71%,+8.82%
+1,F,2026-06-29,2026-07-31,5.97%,+3,strength + trend + profit growth,none,sell vote,86.2%,1.28 times,+0.07,+10.15%,+439.32%
+1,HPQ,2026-07-06,2026-07-31,20.34%,+3,strength + calm + profit growth,none,sell vote,72.4%,0.81 times,-0.53,-0.86%,+10.84%
+1,AMZN,2026-07-29,2026-08-03,21.13%,+3,calm + dip + profit growth,none,sell vote,44.8%,0.88 times,-1.63,-1.62%,+76.65%
+1,SRE,2026-07-09,2026-08-12,-10.60%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.86 times,+0.98,+5.38%,+13.09%
+1,FOSL,2026-03-04,2026-08-17,25.92%,+3,strength + calm + dip + trend,profit growth,sell vote,100.0%,0.82 times,-1.20,+59.85%,-25.39%
+1,VTR,2026-07-31,2026-08-19,-0.65%,+3,strength + dip + trend + profit growth,calm,sell vote,69.0%,1.80 times,-1.53,+12.27%,+22.11%
+1,PM,2026-08-28,2026-09-15,0.72%,+3,strength + calm + trend,none,sell vote,72.4%,0.84 times,-0.13,+11.07%,-7.31%
+1,KMI,2026-02-26,2026-09-23,-2.50%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.77 times,+0.51,+20.02%,+16.95%
+1,AEE,2026-07-29,2026-09-23,-9.98%,+3,strength + trend + profit growth,none,sell vote,82.8%,1.30 times,+0.76,+6.02%,+23.45%
+1,GNW,2026-08-18,2026-10-07,-6.00%,+3,strength + calm + trend,none,sell vote,79.3%,0.74 times,+0.97,+13.62%,-7.84%
+1,ROP,2026-10-15,2026-10-23,15.53%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.90 times,+0.88,+2.38%,+208.88%
+1,PWR,2025-06-02,2026-10-28,75.14%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.64 times,+0.53,+14.56%,+21.88%
+1,AMZN,2026-09-15,2026-11-03,-1.65%,+3,strength + trend + profit growth,none,sell vote,89.7%,0.94 times,-0.31,+5.67%,+244.90%
+1,DVN,2026-08-07,2026-11-05,5.52%,+3,strength + trend + profit growth,none,sell vote,82.8%,1.06 times,-0.46,+3.46%,+112.57%
+1,SBUX,2026-05-08,2026-11-10,5.17%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.15 times,-0.22,+16.32%,+32.98%
+1,COF,2026-08-27,2026-11-17,-10.65%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.89 times,-0.36,+5.47%,+170.61%
+1,URBN,2026-09-24,2026-12-08,-6.01%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.24 times,-0.52,+3.42%,+67.28%
+1,PM,2026-10-22,2026-12-11,-7.60%,+3,strength + dip + trend,none,sell vote,69.0%,1.05 times,-1.16,+11.06%,-7.31%
+1,AEE,2026-11-23,2026-12-23,-2.63%,+3,dip + trend + profit growth,none,sell vote,37.9%,0.95 times,-1.08,+3.52%,+14.08%
+1,COF,2026-12-14,2026-12-23,-0.48%,+3,strength + calm + dip + profit growth,trend,sell vote,69.0%,0.72 times,-1.37,-13.24%,+10.87%
+1,VLO,2026-05-04,2026-12-24,48.43%,+3,strength + trend + profit growth,none,end of test,96.6%,1.26 times,+0.83,+35.73%,+312.27%
+1,GWW,2026-05-19,2026-12-24,14.25%,+3,strength + trend + profit growth,none,end of test,72.4%,1.30 times,+0.91,+21.67%,+15.87%
+1,A,2026-08-21,2026-12-24,18.39%,+3,calm + trend + profit growth,none,end of test,37.9%,0.83 times,+0.76,+19.48%,+57.67%
+1,THC,2026-08-25,2026-12-24,11.69%,+3,strength + trend + profit growth,none,end of test,82.8%,1.06 times,+0.71,+35.76%,+100.19%
+1,FOSL,2026-11-19,2026-12-24,-5.78%,+3,strength + dip + trend + profit growth,calm,end of test,82.8%,1.80 times,-1.35,+62.95%,+128.47%
+1,ROP,2026-11-20,2026-12-24,-3.34%,+3,strength + trend + profit growth,none,end of test,72.4%,1.13 times,-0.65,+25.17%,+21.63%
+1,CME,2026-11-24,2026-12-24,5.36%,+3,dip + trend + profit growth,none,end of test,58.6%,1.13 times,-1.41,+8.83%,+14.20%
+1,REGN,2026-12-01,2026-12-24,8.03%,+3,strength + trend + profit growth,none,end of test,69.0%,1.30 times,+0.92,+28.47%,+33.47%
+1,SBUX,2026-12-11,2026-12-24,1.62%,+3,dip + trend + profit growth,none,end of test,48.3%,1.05 times,-1.23,+3.68%,+36.11%
+2,HSY,2023-01-04,2023-01-12,-0.28%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.86 times,-1.34,+2.20%,-10.21%
+2,PNW,2023-01-04,2023-02-02,2.99%,+3,calm + dip + trend,none,sell vote,48.3%,0.64 times,-1.22,+3.39%,-3.92%
+2,VRTX,2023-01-12,2023-02-09,0.79%,+3,strength + calm + trend,none,sell vote,86.2%,0.82 times,+0.40,+2.09%,+9.23%
+2,PEP,2023-01-04,2023-02-15,-2.66%,+4,strength + calm + trend + profit growth,none,sell vote,79.3%,0.63 times,-0.59,+5.05%,+21.49%
+2,LLY,2023-01-04,2023-02-27,-11.43%,+4,strength + calm + trend + profit growth,none,sell vote,96.6%,0.76 times,-0.24,+13.73%,+30.77%
+2,EIX,2023-01-20,2023-02-27,5.02%,+3,dip + trend + profit growth,none,sell vote,48.3%,1.03 times,-1.39,+2.90%,+75.08%
+2,PEP,2023-02-17,2023-03-03,-0.77%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.75 times,+0.77,+2.14%,+16.96%
+2,VRTX,2023-03-06,2023-03-13,-0.78%,+3,strength + calm + profit growth,none,sell vote,69.0%,0.82 times,+0.30,-0.69%,+41.84%
+2,AFL,2023-01-04,2023-03-15,-14.72%,+4,strength + calm + trend + profit growth,none,stop,89.7%,0.75 times,-0.08,+16.93%,+79.73%
+2,MAC,2023-02-10,2023-03-17,-28.73%,+3,strength + calm + dip + trend,profit growth,stop,82.8%,0.84 times,-1.41,+21.47%,-114.24%
+2,JCI,2023-01-04,2023-03-21,-8.48%,+3,strength + calm + trend,none,sell vote,93.1%,0.68 times,+0.22,+14.67%,-6.41%
+2,SPG,2023-02-10,2023-03-27,-13.96%,+3,strength + calm + dip + trend,profit growth,sell vote,79.3%,0.85 times,-1.48,+15.86%,-20.14%
+2,BBY,2023-02-10,2023-04-13,-12.23%,+3,strength + calm + dip + trend,profit growth,sell vote,75.9%,0.58 times,-1.22,+12.55%,-44.49%
+2,CMG,2023-01-13,2023-04-27,34.48%,+3,strength + calm + trend + profit growth,dip,sell vote,79.3%,0.75 times,+2.27,+2.25%,+25.78%
+2,PEP,2023-03-20,2023-04-27,6.41%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.80 times,+0.89,+2.08%,+16.96%
+2,LLY,2023-03-31,2023-05-02,18.79%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.70 times,+0.77,+2.37%,+11.88%
+2,FCX,2023-02-27,2023-05-12,-13.42%,+3,strength + calm + dip + trend,profit growth,sell vote,100.0%,0.47 times,-1.33,+14.95%,-16.51%
+2,SPG,2023-04-21,2023-05-23,-4.81%,+3,strength + calm + trend,none,sell vote,86.2%,0.81 times,+0.43,+2.25%,-4.53%
+2,SLB,2023-01-04,2023-05-24,-8.68%,+3,strength + trend + profit growth,none,sell vote,75.9%,0.96 times,-0.45,+21.76%,+64.91%
+2,BDX,2023-05-23,2023-06-01,-2.78%,+3,strength + calm + trend,none,sell vote,69.0%,0.88 times,-0.01,+2.79%,+1.32%
+2,COST,2023-05-30,2023-06-05,0.35%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.75 times,+0.80,+2.54%,+12.86%
+2,AN,2023-03-22,2023-06-08,10.47%,+3,strength + calm + trend,none,sell vote,89.7%,0.77 times,+0.32,+10.02%,+0.32%
+2,GILD,2023-05-01,2023-06-09,-6.20%,+3,strength + calm + dip + trend,profit growth,sell vote,89.7%,0.82 times,-1.59,+9.32%,-26.23%
+2,GILD,2023-06-16,2023-07-07,-4.73%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.87 times,+0.68,+2.10%,+999% or more
+2,BDX,2023-06-09,2023-07-25,10.42%,+3,strength + calm + trend,none,sell vote,75.9%,0.88 times,+0.37,+2.83%,+1.32%
+2,SLM,2023-07-11,2023-08-02,-2.88%,+3,strength + calm + trend,none,sell vote,75.9%,0.62 times,-0.16,+6.36%,-7.99%
+2,AFL,2023-05-05,2023-08-03,13.63%,+3,dip + trend + profit growth,none,sell vote,55.2%,1.14 times,-1.13,+2.80%,+13.47%
+2,CLX,2023-03-08,2023-08-04,9.66%,+3,calm + trend + profit growth,none,sell vote,65.5%,0.49 times,-0.59,+7.48%,+43.48%
+2,FFIV,2023-06-13,2023-08-08,6.18%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.62 times,+0.86,+2.34%,+44.81%
+2,JCI,2023-06-20,2023-08-11,-8.56%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.89 times,+0.97,+8.44%,+999% or more
+2,HSY,2023-03-07,2023-08-14,-6.29%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.74 times,+0.10,+7.21%,+11.32%
+2,PNW,2023-05-22,2023-08-15,-0.37%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.65 times,-1.32,+5.87%,-95.25%
+2,TROW,2023-08-08,2023-08-15,-2.94%,+3,dip + trend + profit growth,none,sell vote,48.3%,1.13 times,-1.28,+4.60%,+40.28%
+2,MAC,2023-08-11,2023-08-24,-9.50%,+3,strength + calm + trend,none,sell vote,69.0%,0.73 times,-0.11,+11.36%,+2.73%
+2,SPG,2023-08-04,2023-08-25,-6.83%,+3,calm + dip + trend,none,sell vote,48.3%,0.80 times,-1.15,+5.25%,+6.34%
+2,WFC,2023-07-25,2023-09-07,-11.70%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.88 times,+0.93,+9.38%,+31.76%
+2,TROW,2023-08-29,2023-09-11,-0.22%,+3,strength + calm + profit growth,none,sell vote,75.9%,0.56 times,+0.65,-1.56%,+40.28%
+2,PEP,2023-08-02,2023-09-13,-3.95%,+3,dip + trend + profit growth,none,sell vote,34.5%,1.23 times,-1.18,+4.04%,+92.30%
+2,CMG,2023-05-25,2023-09-27,-11.70%,+3,calm + trend + profit growth,none,stop,65.5%,0.51 times,-0.10,+26.28%,+84.24%
+2,EIX,2023-05-04,2023-10-02,-13.37%,+4,strength + calm + trend + profit growth,none,stop,79.3%,0.64 times,-0.56,+10.58%,+168.38%
+2,FFIV,2023-08-31,2023-10-23,-9.95%,+3,strength + calm + trend,none,sell vote,72.4%,0.58 times,+0.97,+11.08%,+7.18%
+2,MAT,2023-09-13,2023-10-24,-6.96%,+3,strength + calm + dip + trend,profit growth,sell vote,89.7%,0.71 times,-1.00,+13.21%,-59.08%
+2,BDX,2023-08-23,2023-11-06,-6.41%,+3,strength + trend + profit growth,none,sell vote,69.0%,0.99 times,-0.49,+10.16%,+13.06%
+2,AFL,2023-08-24,2023-11-06,12.43%,+3,dip + trend + profit growth,none,sell vote,37.9%,1.11 times,-1.11,+6.91%,+17.22%
+2,LLY,2023-09-07,2023-11-06,1.02%,+4,strength + calm + trend + profit growth,none,sell vote,100.0%,0.65 times,+0.22,+39.42%,+85.11%
+2,SLB,2023-09-11,2023-12-06,-17.39%,+3,strength + calm + trend,none,stop,82.8%,0.59 times,+0.65,+16.38%,+7.72%
+2,VRTX,2023-03-22,2023-12-14,32.92%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.61 times,+0.77,+2.89%,+41.84%
+2,SLB,2023-12-07,2024-01-16,0.75%,+3,strength + calm + dip + profit growth,trend,sell vote,89.7%,0.57 times,-1.21,-6.59%,+23.81%
+2,WMB,2023-08-03,2024-01-29,4.79%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.70 times,-0.42,+9.34%,+143.95%
+2,GILD,2023-12-11,2024-01-31,-0.35%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.89 times,+0.62,+2.12%,+21.86%
+2,EIX,2024-01-16,2024-02-01,-6.07%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.80 times,-0.50,+6.00%,+386.49%
+2,CMG,2023-09-28,2024-02-08,48.16%,+4,strength + calm + dip + profit growth,none,sell vote,96.6%,0.64 times,-1.57,+0.07%,+31.49%
+2,FCX,2024-01-17,2024-02-15,-1.88%,+3,calm + dip + profit growth,none,sell vote,37.9%,0.74 times,-1.46,+1.55%,+72.14%
+2,SLM,2024-02-06,2024-02-15,4.88%,+3,strength + calm + dip + trend,profit growth,sell vote,69.0%,0.86 times,-1.00,+24.03%,-60.94%
+2,WFC,2023-11-28,2024-02-16,21.50%,+3,calm + trend + profit growth,none,sell vote,65.5%,0.90 times,+0.04,+4.78%,+60.55%
+2,AFL,2024-03-04,2024-04-23,5.05%,+3,strength + calm + trend,none,sell vote,72.4%,0.79 times,+0.01,+6.17%,+5.45%
+2,FFIV,2023-11-20,2024-05-01,0.88%,+3,strength + trend + profit growth,none,sell vote,69.0%,0.96 times,+0.88,+9.36%,+22.59%
+2,MAC,2024-02-05,2024-05-01,-11.65%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.73 times,-1.01,+32.13%,-999% or more
+2,WMB,2024-02-09,2024-05-08,15.64%,+3,calm + dip + trend,none,sell vote,55.2%,0.75 times,-1.06,+3.28%,+9.00%
+2,JCI,2024-05-02,2024-05-09,7.66%,+3,dip + trend + profit growth,none,sell vote,65.5%,1.15 times,-2.08,+5.73%,+216.95%
+2,VRTX,2024-01-16,2024-05-22,2.29%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.53 times,+0.83,+22.22%,+11.26%
+2,LLY,2024-05-06,2024-05-28,9.59%,+3,strength + trend + profit growth,none,sell vote,79.3%,1.24 times,+0.05,+16.82%,+66.77%
+2,WEC,2024-05-23,2024-06-03,-1.44%,+3,calm + dip + trend + profit growth,strength,sell vote,24.1%,0.87 times,-1.33,+2.11%,+22.66%
+2,VRTX,2024-05-23,2024-06-06,7.54%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.88 times,+0.93,+14.86%,+57.13%
+2,KEY,2024-01-19,2024-07-01,10.25%,+3,strength + calm + dip + trend,profit growth,sell vote,100.0%,0.58 times,-1.41,+19.68%,-44.10%
+2,AIZ,2023-08-31,2024-07-11,19.51%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.57 times,+0.11,+10.45%,+199.43%
+2,JCI,2024-06-21,2024-07-12,3.10%,+3,strength + calm + dip + trend,profit growth,sell vote,79.3%,0.85 times,-1.24,+16.66%,-308.27%
+2,WFC,2024-05-02,2024-07-22,-1.06%,+4,strength + calm + trend + profit growth,none,sell vote,79.3%,0.78 times,-0.60,+25.77%,+39.96%
+2,SLM,2024-02-26,2024-07-26,18.41%,+4,strength + calm + trend + profit growth,none,sell vote,75.9%,0.86 times,-0.70,+23.74%,+23.96%
+2,CMG,2024-03-08,2024-08-02,-2.62%,+4,strength + calm + trend + profit growth,none,sell vote,93.1%,0.83 times,+0.02,+26.48%,+36.66%
+2,AFL,2024-07-02,2024-08-05,11.92%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.76 times,-0.65,+8.92%,+58.16%
+2,HSY,2024-07-31,2024-08-05,1.50%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.70 times,+0.77,+2.20%,+35.81%
+2,TROW,2024-01-29,2024-08-06,-4.12%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.84 times,+0.15,+4.64%,+17.90%
+2,SPG,2024-01-17,2024-08-09,10.80%,+3,strength + calm + trend,none,sell vote,86.2%,0.69 times,+0.65,+27.50%,+9.47%
+2,VRTX,2024-06-20,2024-08-13,-0.78%,+4,strength + dip + trend + profit growth,none,sell vote,69.0%,1.17 times,-1.12,+16.69%,+57.13%
+2,FCX,2024-05-10,2024-08-15,-16.04%,+3,strength + trend + profit growth,none,sell vote,79.3%,1.05 times,+0.99,+26.47%,+10.77%
+2,BBY,2024-07-25,2024-08-30,15.04%,+3,strength + calm + trend,none,sell vote,75.9%,0.87 times,-0.30,+16.96%,+0.82%
+2,AIZ,2024-09-12,2024-10-15,2.20%,+4,calm + dip + trend + profit growth,none,sell vote,34.5%,0.77 times,-1.47,+9.43%,+20.73%
+2,PEP,2024-08-23,2024-10-25,-1.81%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.85 times,+0.80,+4.41%,+12.19%
+2,FFIV,2024-09-23,2024-10-30,9.03%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.88 times,+0.89,+20.06%,+61.93%
+2,AFL,2024-09-04,2024-11-07,-1.73%,+3,strength + calm + trend,none,sell vote,100.0%,0.77 times,+0.53,+26.70%,+7.41%
+2,JCI,2024-09-09,2024-11-07,19.48%,+3,strength + dip + trend,none,sell vote,86.2%,0.92 times,-1.21,+8.12%,-7.05%
+2,KEY,2024-09-16,2024-11-07,21.50%,+3,strength + calm + trend,none,sell vote,72.4%,0.85 times,+0.47,+12.08%,-4.53%
+2,WEC,2024-10-30,2024-11-11,1.24%,+3,strength + calm + dip + trend,profit growth,sell vote,79.3%,0.87 times,-1.86,+13.68%,-27.59%
+2,FCX,2024-10-25,2024-11-12,-6.62%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.79 times,-0.41,+2.94%,+75.10%
+2,PNW,2024-07-25,2024-11-13,10.68%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.67 times,+0.61,+14.89%,+999% or more
+2,LLY,2024-05-30,2024-11-14,-0.50%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.12 times,+0.27,+23.93%,+66.77%
+2,GILD,2024-09-10,2024-11-14,17.47%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.63 times,+0.05,+9.51%,+54.45%
+2,BBY,2024-10-02,2024-11-26,-16.21%,+3,strength + calm + trend,none,stop,93.1%,0.67 times,+0.46,+26.23%,+6.20%
+2,BBY,2024-12-10,2024-12-19,0.63%,+3,strength + dip + trend,none,sell vote,75.9%,1.27 times,-1.05,+2.69%,+3.80%
+2,EIX,2024-08-13,2025-01-08,-15.91%,+3,calm + trend + profit growth,none,stop,44.8%,0.85 times,+0.90,+18.98%,+24.45%
+2,TROW,2024-12-06,2025-01-13,-13.09%,+3,calm + trend + profit growth,none,stop,34.5%,0.70 times,+0.13,+11.37%,+33.05%
+2,WEC,2025-01-07,2025-01-16,3.00%,+3,strength + calm + dip + trend,profit growth,sell vote,69.0%,0.72 times,-1.33,+5.10%,-24.40%
+2,PNW,2024-12-12,2025-01-17,-3.07%,+4,strength + calm + dip + trend,none,sell vote,72.4%,0.80 times,-1.36,+10.47%,-0.81%
+2,KEY,2024-12-19,2025-01-21,0.84%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.77 times,-1.32,+8.37%,-235.31%
+2,ABT,2024-12-03,2025-01-24,5.03%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.77 times,-0.32,+6.04%,+14.62%
+2,GILD,2025-01-10,2025-01-31,7.04%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.88 times,-1.03,+16.09%,-42.52%
+2,JCI,2024-12-06,2025-02-06,4.55%,+3,strength + calm + trend,none,sell vote,69.0%,0.82 times,-0.22,+18.69%,-7.79%
+2,CLX,2024-10-15,2025-03-10,-5.01%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.73 times,+0.19,+11.65%,+87.92%
+2,SPG,2025-03-07,2025-03-11,-4.02%,+3,strength + dip + trend,none,sell vote,69.0%,1.23 times,-1.39,+5.96%,+4.28%
+2,MAC,2024-11-07,2025-03-17,-10.42%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.79 times,-0.47,+16.79%,+999% or more
+2,AIZ,2025-02-24,2025-03-17,4.58%,+4,strength + dip + trend + profit growth,none,sell vote,79.3%,1.04 times,-1.40,+4.44%,+18.32%
+2,COST,2023-07-07,2025-03-18,76.49%,+3,strength + calm + trend,none,sell vote,75.9%,0.56 times,+0.36,+8.81%,-3.77%
+2,WFC,2025-02-25,2025-03-18,-9.00%,+3,strength + calm + dip + trend,profit growth,sell vote,89.7%,0.67 times,-1.06,+21.18%,-11.32%
+2,MAT,2025-03-10,2025-04-03,-19.35%,+3,calm + trend + profit growth,none,stop,51.7%,0.87 times,-0.26,+12.10%,+152.77%
+2,AFL,2025-04-02,2025-04-07,-11.57%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.82 times,+0.87,+8.29%,+16.83%
+2,JCI,2025-02-25,2025-04-14,-6.02%,+3,strength + dip + trend + profit growth,calm,sell vote,69.0%,2.26 times,-1.35,+12.15%,+12.03%
+2,PNW,2025-02-27,2025-04-15,2.87%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.75 times,+0.57,+9.45%,+20.67%
+2,ABT,2025-02-28,2025-07-18,-9.46%,+3,strength + trend + profit growth,none,sell vote,75.9%,1.00 times,+0.70,+20.63%,+134.18%
+2,FCX,2025-07-30,2025-07-31,-10.12%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.85 times,-1.23,+7.34%,-31.76%
+2,AN,2025-05-27,2025-08-12,8.49%,+3,strength + calm + trend,none,sell vote,69.0%,0.86 times,-0.71,+5.12%,-7.68%
+2,JCI,2025-05-20,2025-08-19,8.15%,+4,strength + calm + trend + profit growth,none,sell vote,69.0%,0.74 times,+0.47,+23.96%,+272.56%
+2,SLM,2025-05-20,2025-08-19,-9.43%,+3,strength + calm + trend,none,sell vote,89.7%,0.86 times,+0.24,+30.29%,+5.04%
+2,COST,2025-05-20,2025-09-02,-8.93%,+3,strength + calm + trend,none,sell vote,79.3%,0.78 times,+0.42,+10.18%,+2.58%
+2,FCX,2025-08-12,2025-10-03,-5.20%,+3,strength + trend + profit growth,none,sell vote,86.2%,1.15 times,+0.49,+3.81%,+20.86%
+2,HSY,2025-09-30,2025-10-06,5.55%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.87 times,-1.11,+9.33%,-65.33%
+2,ABT,2025-08-15,2025-10-31,-4.45%,+3,strength + trend + profit growth,none,sell vote,89.7%,0.95 times,-0.61,+3.09%,+36.64%
+2,WMB,2025-05-13,2025-11-05,-0.32%,+3,strength + dip + trend,none,sell vote,93.1%,1.25 times,-1.11,+8.61%,+9.34%
+2,HSY,2025-10-23,2025-11-05,-10.02%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.88 times,-1.19,+8.26%,-65.33%
+2,FFIV,2024-11-29,2025-11-06,-2.35%,+3,strength + trend + profit growth,none,sell vote,100.0%,1.12 times,+0.91,+28.44%,+43.51%
+2,FCX,2025-11-11,2025-11-18,2.05%,+3,strength + calm + trend,none,sell vote,96.6%,0.89 times,-0.08,+2.62%,+0.89%
+2,WEC,2025-02-25,2025-12-17,1.57%,+3,strength + trend + profit growth,none,sell vote,75.9%,1.07 times,+0.75,+16.26%,+14.46%
+2,TROW,2025-10-03,2026-02-05,-4.89%,+3,strength + calm + trend,none,sell vote,79.3%,0.61 times,-0.42,+2.35%,+4.51%
+2,AN,2025-10-13,2026-02-06,-5.33%,+3,strength + calm + dip + trend,profit growth,sell vote,96.6%,0.74 times,-1.51,+11.64%,-33.64%
+2,AFL,2025-12-17,2026-02-11,6.05%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.84 times,+0.59,+3.54%,+999% or more
+2,BDX,2026-02-06,2026-02-13,9.59%,+3,strength + calm + trend,none,sell vote,72.4%,0.90 times,+0.84,+11.21%,-1.58%
+2,WEC,2026-02-06,2026-02-17,3.57%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.80 times,+0.79,+4.02%,+13.24%
+2,MAC,2025-11-07,2026-02-24,17.88%,+3,strength + trend + profit growth,none,sell vote,75.9%,0.93 times,+0.65,+3.03%,+19.25%
+2,WFC,2025-05-12,2026-02-26,17.52%,+3,strength + calm + trend,none,sell vote,89.7%,0.75 times,-0.22,+8.97%,+5.95%
+2,AIZ,2025-09-08,2026-03-18,3.23%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.81 times,-0.71,+4.09%,+24.70%
+2,SPG,2025-09-04,2026-04-01,6.76%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.83 times,+0.69,+8.22%,+13.04%
+2,FCX,2026-03-06,2026-04-06,0.56%,+3,strength + dip + trend,none,sell vote,100.0%,1.20 times,-1.34,+34.08%,-5.61%
+2,BDX,2026-03-04,2026-05-04,-14.28%,+3,strength + dip + trend + profit growth,calm,sell vote,69.0%,1.50 times,-1.21,+16.94%,+26.07%
+2,LLY,2025-10-31,2026-05-18,19.60%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.72 times,+0.46,+7.42%,+90.78%
+2,PEP,2026-04-20,2026-05-27,-8.05%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.05 times,+0.12,+7.44%,+26.88%
+2,VRTX,2026-03-09,2026-06-02,-5.29%,+3,strength + dip + trend + profit growth,calm,sell vote,79.3%,1.60 times,-1.91,+4.46%,+838.09%
+2,COST,2026-02-24,2026-06-05,-0.96%,+3,dip + trend + profit growth,none,sell vote,48.3%,1.13 times,-1.10,+3.88%,+11.29%
+2,EIX,2025-11-17,2026-06-08,29.48%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.71 times,+0.84,+9.99%,+61.24%
+2,GILD,2025-05-09,2026-06-10,31.29%,+3,strength + dip + trend + profit growth,calm,sell vote,100.0%,1.63 times,-1.09,+6.57%,+131.53%
+2,TROW,2026-06-25,2026-06-30,7.55%,+3,calm + dip + trend,none,sell vote,58.6%,0.78 times,-1.33,+6.90%,+1.57%
+2,LLY,2026-06-22,2026-07-01,9.26%,+3,dip + trend + profit growth,none,sell vote,34.5%,0.99 times,-1.04,+14.02%,+168.07%
+2,COST,2026-06-17,2026-07-10,-6.95%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.27 times,+0.64,+3.25%,+15.19%
+2,WEC,2026-07-13,2026-07-20,-1.66%,+3,dip + trend + profit growth,none,sell vote,58.6%,1.26 times,-1.21,+3.44%,+11.11%
+2,SLB,2026-05-04,2026-07-27,-7.53%,+3,strength + calm + trend,none,sell vote,96.6%,0.72 times,+0.27,+38.61%,-5.65%
+2,JCI,2025-11-18,2026-08-06,33.23%,+3,strength + dip + trend + profit growth,calm,sell vote,100.0%,1.60 times,-1.38,+18.23%,+93.02%
+2,VRTX,2026-08-03,2026-08-11,9.17%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.87 times,-0.01,+5.34%,+59.59%
+2,FCX,2026-05-27,2026-08-28,22.80%,+3,strength + trend + profit growth,none,sell vote,96.6%,1.22 times,+0.80,+23.59%,+74.91%
+2,WMB,2026-02-26,2026-08-31,1.55%,+3,strength + trend + profit growth,none,sell vote,69.0%,0.98 times,+0.79,+22.91%,+17.66%
+2,PNW,2026-04-21,2026-09-17,-5.90%,+3,strength + calm + trend,none,sell vote,75.9%,0.71 times,+0.14,+12.44%,+0.90%
+2,JCI,2026-09-02,2026-09-22,3.66%,+3,strength + calm + trend,none,sell vote,89.7%,0.83 times,-0.40,+3.96%,+6.85%
+2,KEY,2025-07-01,2026-09-24,22.43%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.74 times,+0.89,+6.07%,+84.93%
+2,WFC,2026-08-18,2026-09-29,-8.89%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.86 times,+0.01,+4.19%,+16.62%
+2,SPG,2026-06-02,2026-10-01,0.48%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.04 times,-0.28,+9.14%,+18.98%
+2,VRTX,2026-09-22,2026-10-21,-1.90%,+3,strength + calm + trend,none,sell vote,79.3%,0.68 times,-0.40,+8.54%,+6.48%
+2,WMB,2026-09-28,2026-10-23,1.57%,+3,calm + dip + profit growth,none,sell vote,51.7%,0.82 times,-1.06,-1.04%,+51.47%
+2,FFIV,2026-07-20,2026-11-02,-18.20%,+3,strength + dip + trend,none,sell vote,96.6%,1.18 times,-1.01,+32.99%,+1.53%
+2,TROW,2026-08-28,2026-11-05,1.95%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.14 times,+0.04,+10.42%,+25.10%
+2,AFL,2026-08-11,2026-11-09,3.55%,+3,dip + trend + profit growth,none,sell vote,62.1%,1.14 times,-1.45,+7.80%,+37.73%
+2,FCX,2026-09-17,2026-11-10,-15.44%,+4,strength + dip + trend + profit growth,none,sell vote,69.0%,1.08 times,-1.31,+11.98%,+27.46%
+2,MAT,2026-11-11,2026-11-25,-13.68%,+3,strength + trend + profit growth,none,sell vote,82.8%,1.13 times,+0.66,+4.76%,+27.03%
+2,AIZ,2026-04-17,2026-12-24,36.99%,+3,calm + trend + profit growth,none,end of test,48.3%,0.79 times,+0.16,+3.61%,+14.80%
+2,MAC,2026-05-18,2026-12-24,7.48%,+3,strength + trend + profit growth,none,end of test,89.7%,1.02 times,-0.28,+17.39%,+27.48%
+2,BBY,2026-07-09,2026-12-24,20.15%,+3,calm + trend + profit growth,none,end of test,34.5%,0.87 times,+0.43,+14.60%,+36.63%
+2,LLY,2026-07-15,2026-12-24,17.93%,+4,strength + dip + trend + profit growth,none,end of test,72.4%,1.08 times,-1.24,+15.46%,+168.07%
+2,CLX,2026-12-04,2026-12-24,-6.82%,+3,strength + trend + profit growth,none,end of test,69.0%,1.06 times,+0.20,+16.21%,+112.50%
+2,WEC,2026-12-04,2026-12-24,-2.80%,+3,calm + trend + profit growth,none,end of test,37.9%,0.80 times,+0.08,+7.97%,+44.45%
+2,COST,2026-12-04,2026-12-24,-5.43%,+3,calm + trend + profit growth,none,end of test,34.5%,0.89 times,+0.29,+14.75%,+13.92%
+2,BDX,2026-12-11,2026-12-24,2.76%,+3,strength + calm + dip + trend,profit growth,end of test,96.6%,0.85 times,-1.23,+20.48%,-31.76%
+2,SPG,2026-12-22,2026-12-24,0.95%,+3,strength + calm + dip + trend,profit growth,end of test,72.4%,0.89 times,-1.04,+5.65%,-19.55%
+3,DG,2023-01-04,2023-01-18,-6.06%,+3,strength + calm + trend,none,sell vote,75.9%,0.64 times,-0.03,+2.55%,+8.04%
+3,FE,2023-01-24,2023-02-06,-4.57%,+3,strength + calm + dip + trend,profit growth,sell vote,75.9%,0.80 times,-1.12,+2.98%,-27.86%
+3,NSC,2023-01-04,2023-02-07,-0.27%,+3,strength + trend + profit growth,none,sell vote,72.4%,0.91 times,+0.02,+2.74%,+27.22%
+3,NDAQ,2023-01-17,2023-02-15,-7.86%,+3,strength + calm + trend,none,sell vote,86.2%,0.88 times,+0.75,+9.32%,+2.08%
+3,OXY,2023-01-20,2023-03-06,-7.85%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.59 times,+0.46,+2.12%,+231.64%
+3,UNM,2023-01-04,2023-03-23,-4.76%,+4,strength + calm + trend + profit growth,none,sell vote,82.8%,0.76 times,-0.52,+9.53%,+24.98%
+3,MUR,2023-01-04,2023-03-24,-14.81%,+5,strength + calm + dip + trend + profit growth,none,sell vote,79.3%,0.85 times,-1.09,+3.83%,+387.23%
+3,PVH,2023-03-10,2023-03-29,18.02%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.63 times,-1.29,+16.55%,-166.75%
+3,CCL,2023-02-06,2023-04-21,-20.01%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.67 times,+0.75,+13.52%,+35.87%
+3,TXN,2023-01-06,2023-04-28,-2.32%,+3,strength + calm + profit growth,none,sell vote,79.3%,0.85 times,+0.78,+0.23%,+17.87%
+3,UNM,2023-04-20,2023-05-04,5.99%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.75 times,+0.65,+4.71%,+59.45%
+3,PBI,2023-02-10,2023-05-09,-25.39%,+3,strength + calm + dip + trend,profit growth,sell vote,82.8%,0.87 times,-1.31,+14.09%,-39.48%
+3,APD,2023-01-04,2023-05-17,-9.39%,+3,strength + calm + trend,none,sell vote,89.7%,0.64 times,-0.29,+20.72%,+7.48%
+3,DE,2023-01-04,2023-05-19,-14.62%,+4,strength + calm + trend + profit growth,none,stop,86.2%,0.53 times,-0.83,+13.82%,+19.59%
+3,NFLX,2023-01-04,2023-05-31,31.17%,+3,strength + calm + trend,none,sell vote,100.0%,0.80 times,-0.00,+18.65%,-3.51%
+3,GPC,2023-01-04,2023-06-05,-8.66%,+5,strength + calm + dip + trend + profit growth,none,sell vote,96.6%,0.71 times,-1.17,+12.96%,+36.65%
+3,MA,2023-02-16,2023-06-07,3.90%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.47 times,-0.06,+9.56%,+14.31%
+3,LYB,2023-04-26,2023-06-09,0.90%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.87 times,-1.75,+6.39%,-30.76%
+3,STX,2023-06-26,2023-08-02,7.16%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.87 times,-1.48,+4.03%,-225.14%
+3,WDC,2023-06-27,2023-08-24,9.41%,+3,strength + calm + dip + trend,profit growth,sell vote,69.0%,0.74 times,-1.17,+2.13%,-999% or more
+3,PVH,2023-07-03,2023-08-24,-4.91%,+3,strength + calm + trend,none,sell vote,96.6%,0.76 times,+0.90,+15.70%,+2.18%
+3,DE,2023-07-18,2023-08-29,-6.63%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.70 times,+0.97,+5.63%,+36.32%
+3,DE,2023-09-12,2023-09-21,-0.30%,+3,strength + dip + profit growth,none,sell vote,69.0%,1.18 times,-1.30,-1.50%,+58.07%
+3,MKC,2023-07-03,2023-09-27,-15.00%,+3,dip + trend + profit growth,none,stop,62.1%,1.07 times,-2.78,+7.73%,+28.35%
+3,MKC,2023-09-28,2023-10-05,-8.01%,+3,strength + calm + dip + profit growth,trend,sell vote,69.0%,0.75 times,-2.62,-10.18%,+28.35%
+3,DAL,2023-02-14,2023-10-10,-7.24%,+4,strength + calm + trend + profit growth,none,sell vote,79.3%,0.43 times,-0.59,+12.55%,+370.71%
+3,MUR,2023-09-22,2023-10-12,2.55%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.60 times,-1.50,+9.63%,-71.96%
+3,NFLX,2023-07-26,2023-10-20,-4.57%,+3,strength + dip + trend,none,sell vote,96.6%,0.95 times,-1.82,+26.89%,+3.24%
+3,WDC,2023-10-20,2023-10-27,-10.28%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.68 times,-1.17,+8.74%,-213.73%
+3,UNM,2023-06-06,2023-11-02,-1.44%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.89 times,-0.51,+7.73%,+49.04%
+3,MA,2023-07-31,2023-11-03,-2.33%,+3,calm + trend + profit growth,none,sell vote,65.5%,0.70 times,-0.45,+9.00%,+25.05%
+3,CCL,2023-05-05,2023-11-06,32.37%,+3,strength + calm + profit growth,none,sell vote,89.7%,0.55 times,+0.85,-1.90%,+63.35%
+3,MUR,2023-11-09,2023-12-15,-0.58%,+3,strength + calm + dip + trend,profit growth,sell vote,82.8%,0.69 times,-1.16,+5.74%,-51.68%
+3,LH,2023-12-12,2023-12-29,4.24%,+3,strength + calm + dip + trend,profit growth,sell vote,69.0%,0.76 times,-1.02,+7.36%,-48.04%
+3,ACN,2023-06-14,2024-01-17,12.39%,+3,strength + calm + trend,none,sell vote,69.0%,0.81 times,+0.66,+14.10%,-6.81%
+3,KSS,2024-01-18,2024-01-29,14.00%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.87 times,-1.17,+8.98%,-39.18%
+3,NFLX,2023-11-17,2024-01-30,21.27%,+3,strength + calm + trend + profit growth,dip,sell vote,72.4%,0.53 times,+1.19,+21.69%,+19.97%
+3,SYY,2023-12-21,2024-01-31,10.43%,+3,calm + dip + trend,none,sell vote,34.5%,0.78 times,-1.14,+2.90%,+8.12%
+3,FE,2024-01-17,2024-02-14,-0.88%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.89 times,-0.50,+2.17%,+19.76%
+3,DE,2024-01-31,2024-02-14,-3.80%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.54 times,+0.79,+2.17%,+42.56%
+3,NFLX,2024-02-14,2024-02-16,5.03%,+3,strength + trend + profit growth,none,sell vote,75.9%,1.28 times,-0.06,+27.95%,+20.39%
+3,CCL,2023-11-22,2024-02-22,7.03%,+3,strength + trend + profit growth,none,sell vote,86.2%,1.06 times,+0.35,+8.06%,+239.48%
+3,LYB,2023-11-24,2024-02-26,5.19%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.81 times,-0.80,+3.14%,+30.59%
+3,AKAM,2023-09-08,2024-03-01,6.10%,+3,strength + calm + trend,none,sell vote,75.9%,0.51 times,-0.17,+19.11%,-6.55%
+3,NDAQ,2024-01-30,2024-03-20,3.31%,+3,strength + calm + trend,none,sell vote,75.9%,0.80 times,+0.06,+10.88%,+0.00%
+3,ACN,2024-01-29,2024-04-03,-9.44%,+3,strength + calm + trend,none,sell vote,79.3%,0.85 times,+0.89,+18.92%,+0.43%
+3,CCL,2024-03-06,2024-04-11,-8.06%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.87 times,-0.02,+3.08%,+98.79%
+3,KSS,2024-04-05,2024-04-18,-14.23%,+3,dip + trend + profit growth,none,sell vote,58.6%,1.13 times,-1.41,+6.10%,+999% or more
+3,GPC,2024-03-08,2024-04-19,6.67%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.72 times,+0.49,+3.85%,+11.32%
+3,FE,2024-03-21,2024-05-03,2.43%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.88 times,+0.17,+5.08%,+171.43%
+3,ETR,2023-12-04,2024-05-06,9.37%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.75 times,+0.32,+3.92%,+18.94%
+3,NDAQ,2024-04-18,2024-05-21,3.14%,+3,strength + dip + trend,none,sell vote,72.4%,1.19 times,-1.78,+11.36%,-5.87%
+3,SYY,2024-02-29,2024-05-23,-9.81%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.70 times,+0.46,+12.78%,+194.05%
+3,DG,2024-04-17,2024-05-23,-3.96%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.90 times,-1.28,+5.49%,-31.24%
+3,KSS,2024-05-23,2024-05-31,-17.46%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.85 times,-0.03,+5.29%,+999% or more
+3,LYB,2024-05-06,2024-06-04,-4.15%,+3,calm + dip + trend,none,sell vote,48.3%,0.82 times,-1.14,+4.33%,-0.21%
+3,MKC,2024-05-06,2024-06-06,-9.38%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.86 times,-0.09,+6.06%,+19.34%
+3,CCL,2024-05-21,2024-06-18,0.68%,+3,strength + calm + trend + profit growth,dip,sell vote,72.4%,0.85 times,+1.91,+5.00%,+69.12%
+3,PVH,2023-12-22,2024-07-17,-13.20%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.83 times,+0.77,+45.23%,+186.56%
+3,DAL,2024-04-30,2024-07-17,-9.07%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.11 times,+0.82,+23.99%,+110.19%
+3,CCL,2024-07-08,2024-07-17,7.58%,+3,dip + trend + profit growth,none,sell vote,55.2%,1.22 times,-1.18,+11.80%,+122.60%
+3,MA,2023-11-28,2024-07-29,7.53%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.73 times,+0.86,+6.82%,+27.97%
+3,UNM,2024-06-06,2024-08-02,8.03%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.00 times,-0.48,+7.91%,+10.30%
+3,WDC,2024-02-14,2024-08-09,5.28%,+4,strength + dip + trend + profit growth,none,sell vote,89.7%,1.02 times,-1.25,+25.16%,+36.36%
+3,CCL,2024-07-31,2024-08-12,-15.33%,+3,dip + trend + profit growth,none,sell vote,44.8%,0.99 times,-1.52,+8.60%,+122.60%
+3,MA,2024-08-08,2024-08-13,1.10%,+3,strength + dip + trend + profit growth,calm,sell vote,69.0%,2.01 times,-1.13,+2.07%,+14.52%
+3,WDC,2024-09-03,2024-09-10,-3.23%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.86 times,+0.29,+3.31%,+52.61%
+3,UNM,2024-09-03,2024-09-19,2.31%,+3,strength + calm + trend,none,sell vote,82.8%,0.72 times,+0.74,+12.57%,-0.87%
+3,SYY,2024-09-09,2024-09-19,-4.72%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.54 times,+0.46,+4.79%,+10.45%
+3,FLS,2023-03-24,2024-10-08,80.15%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.87 times,+0.40,+3.58%,+49.81%
+3,WDC,2024-09-18,2024-10-10,-2.93%,+3,strength + trend + profit growth,none,sell vote,69.0%,0.95 times,+0.76,+2.30%,+52.61%
+3,ETR,2024-10-11,2024-11-01,18.83%,+3,strength + calm + dip + trend,profit growth,sell vote,93.1%,0.83 times,-1.24,+19.03%,-86.80%
+3,NSC,2024-08-27,2024-11-07,14.25%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.75 times,+0.12,+4.25%,+107.02%
+3,MA,2024-09-05,2024-11-07,8.39%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.88 times,+0.63,+7.62%,+14.52%
+3,FLS,2024-10-24,2024-11-07,11.92%,+3,strength + trend + profit growth,none,sell vote,72.4%,1.20 times,-0.76,+13.79%,+41.82%
+3,ACN,2024-10-28,2024-11-08,-1.09%,+3,calm + dip + trend,none,sell vote,55.2%,0.82 times,-1.39,+8.34%,+5.72%
+3,NFLX,2024-02-23,2024-11-12,37.47%,+4,strength + calm + trend + profit growth,none,sell vote,75.9%,0.85 times,+0.34,+33.38%,+20.39%
+3,PBI,2024-06-03,2024-11-22,42.26%,+3,strength + trend + profit growth,none,sell vote,89.7%,1.07 times,+0.90,+37.59%,+62.71%
+3,FE,2024-09-20,2024-12-16,-6.55%,+3,strength + calm + dip + trend,profit growth,sell vote,72.4%,0.64 times,-1.17,+12.46%,-80.85%
+3,NSC,2024-12-06,2024-12-24,-11.22%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.86 times,-0.97,+9.26%,+129.92%
+3,STX,2024-01-30,2024-12-27,1.73%,+3,strength + trend + profit growth,none,sell vote,96.6%,0.92 times,+0.48,+31.41%,+42.42%
+3,ACN,2024-12-16,2024-12-27,-0.41%,+3,strength + calm + trend,none,sell vote,72.4%,0.84 times,-0.34,+8.00%,+5.72%
+3,APD,2024-08-30,2025-01-15,12.14%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.69 times,+0.23,+8.97%,+16.96%
+3,MKC,2024-08-06,2025-01-21,-3.37%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.84 times,+0.07,+10.71%,+21.10%
+3,PBI,2024-12-24,2025-01-24,13.09%,+3,strength + calm + dip + trend,profit growth,sell vote,96.6%,0.69 times,-1.52,+19.48%,-999% or more
+3,ETR,2025-01-03,2025-02-04,7.48%,+3,strength + calm + trend,none,sell vote,82.8%,0.90 times,-0.21,+24.31%,-3.58%
+3,FLS,2024-12-06,2025-03-03,-14.41%,+4,strength + calm + trend + profit growth,none,stop,75.9%,0.81 times,+0.38,+25.25%,+26.49%
+3,DAL,2024-12-02,2025-03-04,-11.44%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.29 times,+0.15,+32.32%,+14.80%
+3,NSC,2025-01-27,2025-03-12,-9.87%,+3,calm + trend + profit growth,none,sell vote,51.7%,0.78 times,+0.75,+5.98%,+129.92%
+3,NDAQ,2024-12-05,2025-03-13,-9.88%,+3,strength + dip + trend,none,sell vote,79.3%,0.97 times,-1.02,+22.00%,+4.08%
+3,STX,2025-02-21,2025-03-14,-15.50%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.86 times,+0.78,+3.75%,+999% or more
+3,CCL,2024-09-25,2025-03-17,8.36%,+3,calm + trend + profit growth,none,sell vote,58.6%,0.66 times,+0.63,+14.52%,+122.60%
+3,ACN,2024-12-31,2025-03-24,-13.02%,+3,strength + dip + trend + profit growth,calm,sell vote,75.9%,1.54 times,-1.05,+6.40%,+15.48%
+3,MA,2025-02-14,2025-04-04,-12.74%,+3,strength + trend + profit growth,none,stop,69.0%,1.26 times,-0.06,+15.96%,+15.00%
+3,LH,2024-12-06,2025-04-14,-4.95%,+3,strength + dip + trend,none,sell vote,69.0%,1.02 times,-1.04,+9.31%,-7.64%
+3,UNM,2024-12-06,2025-05-02,4.82%,+3,strength + trend + profit growth,none,sell vote,82.8%,1.04 times,-0.35,+36.92%,+219.65%
+3,MA,2025-05-21,2025-06-24,-3.54%,+3,strength + calm + trend,none,sell vote,79.3%,0.80 times,+0.18,+11.75%,+8.93%
+3,TXN,2025-07-14,2025-07-23,-14.21%,+3,strength + calm + trend,none,stop,69.0%,0.55 times,+0.52,+17.71%,+6.70%
+3,LH,2025-07-01,2025-07-25,2.28%,+3,strength + calm + trend,none,sell vote,69.0%,0.74 times,+0.13,+11.18%,-6.67%
+3,TXN,2025-08-21,2025-10-06,-9.50%,+3,calm + trend + profit growth,none,sell vote,65.5%,0.79 times,+0.75,+7.78%,+14.91%
+3,NFLX,2024-11-18,2025-10-30,33.97%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.78 times,+0.82,+25.83%,+40.90%
+3,NDAQ,2025-05-12,2025-10-30,5.40%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.16 times,+0.26,+5.21%,+68.80%
+3,DG,2025-07-03,2025-11-07,-15.83%,+3,strength + calm + trend,none,sell vote,96.6%,0.62 times,+0.38,+36.87%,+7.87%
+3,MA,2025-08-04,2025-11-10,-2.20%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.75 times,-0.48,+3.47%,+13.60%
+3,PVH,2025-10-30,2025-11-11,-3.68%,+3,strength + trend + profit growth,none,sell vote,79.3%,1.17 times,-0.90,+4.69%,+41.90%
+3,PBI,2025-02-25,2025-11-25,-5.57%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.25 times,+0.10,+53.68%,+47.20%
+3,CCL,2025-06-11,2025-11-25,0.12%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.73 times,+0.27,+11.50%,+63.55%
+3,KSS,2025-10-06,2025-12-05,34.54%,+4,strength + calm + trend + profit growth,none,sell vote,89.7%,0.69 times,+0.26,+54.45%,+131.82%
+3,LH,2025-12-11,2026-01-12,-4.13%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.82 times,-0.40,+2.32%,+54.22%
+3,MUR,2025-12-19,2026-01-14,7.16%,+3,strength + calm + dip + trend,profit growth,sell vote,89.7%,0.84 times,-1.14,+22.99%,-102.14%
+3,ETR,2025-05-06,2026-01-15,14.95%,+3,strength + trend + profit growth,none,sell vote,96.6%,1.18 times,-0.02,+16.75%,+373.53%
+3,AKAM,2025-12-16,2026-01-23,11.13%,+4,strength + calm + trend + profit growth,none,sell vote,69.0%,0.89 times,+0.25,+9.81%,+142.06%
+3,NSC,2025-06-11,2026-01-28,14.48%,+3,calm + trend + profit growth,none,sell vote,41.4%,0.65 times,+0.42,+4.37%,+999% or more
+3,PBI,2026-01-12,2026-01-28,-2.88%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.56 times,+0.54,+2.58%,+137.53%
+3,NDAQ,2025-11-20,2026-02-06,-1.04%,+3,calm + dip + profit growth,none,sell vote,58.6%,0.90 times,-1.08,+1.51%,+38.24%
+3,CCL,2026-01-16,2026-02-09,13.48%,+3,strength + dip + trend,none,sell vote,75.9%,1.02 times,-1.10,+9.92%,+6.74%
+3,FE,2025-05-19,2026-02-11,15.26%,+3,strength + trend + profit growth,none,sell vote,69.0%,1.22 times,+0.09,+5.00%,+42.29%
+3,PBI,2026-02-09,2026-02-12,-3.74%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.70 times,+0.92,+2.29%,+137.53%
+3,AKAM,2026-02-23,2026-03-02,3.17%,+3,strength + dip + trend + profit growth,calm,sell vote,72.4%,2.25 times,-1.38,+14.74%,+142.06%
+3,KSS,2026-02-25,2026-03-10,-18.01%,+3,strength + calm + dip + trend,profit growth,sell vote,82.8%,0.70 times,-1.25,+17.75%,-63.64%
+3,EL,2025-11-07,2026-03-16,1.96%,+4,strength + dip + trend + profit growth,none,sell vote,89.7%,1.09 times,-1.71,+13.07%,+130.13%
+3,DG,2026-01-14,2026-03-24,-20.09%,+3,strength + trend + profit growth,none,stop,72.4%,0.99 times,+0.73,+41.18%,+43.82%
+3,TXN,2026-03-03,2026-03-30,-7.13%,+3,strength + calm + trend,none,sell vote,69.0%,0.80 times,-0.91,+12.05%,+4.21%
+3,DAL,2025-10-30,2026-04-10,17.18%,+3,strength + trend + profit growth,none,sell vote,82.8%,1.04 times,-0.39,+8.90%,+11.40%
+3,PBI,2026-04-13,2026-04-22,30.26%,+3,calm + trend + profit growth,none,sell vote,34.5%,0.87 times,+0.63,+6.24%,+171.07%
+3,FE,2026-04-17,2026-05-13,-11.18%,+3,strength + dip + trend,none,sell vote,69.0%,1.06 times,-1.21,+11.43%,+4.29%
+3,ETR,2026-04-22,2026-05-15,-0.39%,+3,strength + dip + trend + profit growth,calm,sell vote,69.0%,1.63 times,-1.15,+16.87%,+67.11%
+3,FLS,2025-12-01,2026-05-19,-6.47%,+3,strength + trend + profit growth,none,sell vote,86.2%,0.99 times,+0.82,+35.07%,+276.11%
+3,DG,2026-04-17,2026-05-21,-17.59%,+3,strength + trend + profit growth,none,sell vote,75.9%,1.28 times,+0.64,+3.06%,+34.40%
+3,NDAQ,2026-06-01,2026-06-03,-5.50%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.80 times,+0.71,+3.02%,+31.39%
+3,APD,2026-05-04,2026-07-01,-2.48%,+3,calm + trend + profit growth,none,sell vote,55.2%,0.70 times,-0.08,+10.91%,+141.05%
+3,LYB,2026-06-23,2026-07-06,-8.83%,+3,strength + calm + dip + trend,profit growth,sell vote,86.2%,0.60 times,-1.48,+4.49%,-29.38%
+3,UNM,2026-05-29,2026-07-31,5.88%,+3,calm + trend + profit growth,none,sell vote,37.9%,0.71 times,-0.57,+9.70%,+22.69%
+3,PVH,2026-08-04,2026-09-04,-16.35%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.86 times,+0.68,+15.87%,+296.43%
+3,WDC,2025-05-30,2026-09-16,713.07%,+3,calm + trend + profit growth,none,total loss limit,37.9%,0.76 times,+0.65,+10.59%,+285.19%
+3,STX,2025-06-16,2026-09-16,517.37%,+3,strength + trend + profit growth,none,total loss limit,69.0%,0.95 times,+0.03,+30.82%,+999% or more
+3,OXY,2026-05-07,2026-09-16,16.60%,+3,strength + dip + trend + profit growth,calm,total loss limit,79.3%,1.38 times,-1.51,+17.19%,+255.45%
+3,PBI,2026-05-21,2026-09-16,13.23%,+3,strength + trend + profit growth,none,total loss limit,72.4%,1.07 times,+0.06,+37.33%,+64.13%
+3,TXN,2026-05-22,2026-09-16,-12.23%,+3,strength + trend + profit growth,none,total loss limit,75.9%,1.06 times,-0.45,+50.71%,+31.04%
+3,LYB,2026-08-04,2026-09-16,10.51%,+4,strength + calm + trend + profit growth,none,total loss limit,72.4%,0.78 times,+0.81,+5.71%,+386.09%
+3,ETR,2026-08-04,2026-09-16,-3.50%,+3,strength + dip + trend,none,total loss limit,69.0%,1.16 times,-1.66,+4.38%,+7.83%
+3,FE,2026-08-05,2026-09-16,-4.69%,+3,dip + trend + profit growth,none,total loss limit,44.8%,1.01 times,-1.04,+2.86%,+12.50%
+3,DAL,2026-09-02,2026-09-16,2.58%,+3,strength + calm + dip + trend,profit growth,total loss limit,86.2%,0.62 times,-1.67,+3.83%,-24.69%
+3,LH,2026-09-02,2026-09-16,-1.91%,+3,calm + trend + profit growth,none,total loss limit,48.3%,0.70 times,-0.81,+19.88%,+25.56%
+3,FLS,2026-09-03,2026-09-16,-8.04%,+3,calm + dip + trend + profit growth,strength,total loss limit,31.0%,0.64 times,-1.00,+2.82%,+21.09%
+3,MUR,2026-09-04,2026-09-16,5.73%,+3,strength + trend + profit growth,none,total loss limit,72.4%,0.91 times,+0.55,+7.38%,+942.08%
+3,NDAQ,2026-10-15,2026-10-23,10.17%,+3,calm + trend + profit growth,none,sell vote,44.8%,0.87 times,+0.01,+2.19%,+12.17%
+3,LH,2026-10-15,2026-10-29,10.47%,+4,strength + calm + trend + profit growth,none,sell vote,72.4%,0.80 times,+0.51,+12.66%,+25.56%
+3,WDC,2026-10-19,2026-10-30,7.07%,+3,strength + calm + dip + profit growth,trend,sell vote,89.7%,0.83 times,-1.56,-19.09%,+398.89%
+3,DAL,2026-10-16,2026-11-02,5.89%,+3,strength + calm + dip + trend,profit growth,sell vote,75.9%,0.76 times,-1.06,+2.99%,-46.65%
+3,DG,2026-10-30,2026-11-05,7.90%,+3,dip + trend + profit growth,none,sell vote,44.8%,1.15 times,-1.32,+4.30%,+33.76%
+3,STX,2026-10-15,2026-11-12,-22.60%,+4,strength + dip + trend + profit growth,none,sell vote,100.0%,0.97 times,-1.18,+6.55%,+116.75%
+3,MUR,2026-10-15,2026-11-17,-9.01%,+3,calm + trend + profit growth,none,sell vote,62.1%,0.70 times,+0.83,+10.04%,+942.08%
+3,PBI,2026-10-15,2026-11-24,-11.72%,+4,strength + calm + trend + profit growth,none,sell vote,96.6%,0.69 times,+0.47,+16.76%,+66.50%
+3,TXN,2026-10-15,2026-11-25,-9.12%,+4,strength + calm + trend + profit growth,none,sell vote,89.7%,0.84 times,-0.66,+11.49%,+52.90%
+3,KSS,2026-10-15,2026-11-27,27.52%,+3,strength + calm + trend,none,sell vote,79.3%,0.73 times,+0.70,+27.29%,-1.31%
+3,OXY,2026-10-16,2026-11-27,-11.13%,+3,calm + trend + profit growth,none,sell vote,48.3%,0.84 times,+0.14,+11.28%,+540.17%
+3,DE,2026-11-13,2026-12-01,-3.56%,+3,strength + calm + trend,none,sell vote,69.0%,0.78 times,+0.51,+11.35%,+6.98%
+3,APD,2026-11-23,2026-12-16,-6.24%,+3,dip + trend + profit growth,none,sell vote,41.4%,1.11 times,-2.22,+2.22%,+234.88%
+3,GPC,2026-10-22,2026-12-24,-4.56%,+3,strength + dip + trend,none,sell vote,82.8%,1.05 times,-1.43,+5.30%,-0.76%
+3,MA,2026-10-21,2026-12-24,10.28%,+3,calm + trend + profit growth,none,end of test,62.1%,0.80 times,+0.98,+16.65%,+18.56%
+3,EL,2026-10-23,2026-12-24,-2.60%,+3,strength + trend + profit growth,none,end of test,82.8%,0.95 times,+0.07,+18.12%,+116.06%
+3,ACN,2026-11-19,2026-12-24,-1.27%,+3,strength + dip + trend,none,end of test,93.1%,1.14 times,-1.30,+21.48%,+8.97%
+3,NDAQ,2026-11-20,2026-12-24,10.61%,+3,dip + trend + profit growth,none,end of test,58.6%,0.95 times,-1.12,+14.29%,+27.66%
+3,LH,2026-12-01,2026-12-24,2.31%,+3,strength + calm + trend,none,end of test,96.6%,0.90 times,+0.27,+25.22%,+0.65%
+3,DG,2026-12-02,2026-12-24,2.99%,+3,strength + trend + profit growth,none,end of test,69.0%,1.22 times,+0.03,+8.69%,+33.76%
+3,CCL,2026-12-07,2026-12-24,5.95%,+3,strength + calm + trend,none,end of test,69.0%,0.86 times,+0.45,+9.03%,+3.67%
+3,KSS,2026-12-09,2026-12-24,-8.72%,+3,strength + dip + trend + profit growth,calm,end of test,100.0%,1.55 times,-1.01,+37.37%,+999% or more
+3,PVH,2026-12-11,2026-12-24,-6.26%,+3,dip + trend + profit growth,none,end of test,58.6%,1.21 times,-1.09,+14.91%,+999% or more

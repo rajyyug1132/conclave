@@ -1,6 +1,7 @@
 // The vote board, and the five votes of one stock on one day.
 import { byId, capital, choice, mark, percent, pips, signed, sum } from "./format.js";
 import { voteChart } from "./charts.js";
+import { loadValues, valueOf } from "./values.js";
 import { decide, isBright, ranking, tileStyle, unpack } from "./votes.js";
 
 const LABELS = { heartbeat: "Filing heartbeat" };
@@ -13,10 +14,42 @@ function tile({ name, votes, total, trade }) {
     aria-pressed="${name === stock}" style="${tileStyle(total)}">${name}<b>${signed(total)}</b>${pips(votes, isBright(total))}</button>`;
 }
 
-function ballot(name, vote) {
+// One vote, its reason, and the measured value with the levels that give +1 and -1.
+function ballot(name, vote, measured) {
+  const value = measured
+    ? `<small class="value"><strong>${measured.value}</strong> ${measured.label}</small>
+       <small>+1: ${measured.plus}. -1: ${measured.minus}.</small>`
+    : "";
   return `<li>${mark(vote)}
-    <span>${LABELS[name] || capital(name)}<small>${capital(reasons[name][vote])}</small></span>
+    <span>${LABELS[name] || capital(name)}<small>${capital(reasons[name][vote])}</small>${value}</span>
     <b>${signed(vote)}</b></li>`;
+}
+
+async function ballots(votes) {
+  const [shown, name, date] = [version, stock, day];
+  const write = (file) =>
+    (byId("ballots").innerHTML = shown.factors
+      .map((factor, k) => ballot(factor, votes[k], file && valueOf(file, name, factor, k, date)))
+      .join(""));
+  write(null);
+  const file = await loadValues(shown.number).catch(() => null);
+  // The user can select another stock while the file loads.
+  if (file && shown === version && name === stock && date === day) write(file);
+}
+
+// What the system did after this decision.
+function result(action, trade) {
+  if (trade) {
+    return `It held this stock from ${trade.bought} to ${trade.sold}, with a result of ${percent(trade.result)}.`;
+  }
+  const date = version.days[day];
+  const next = version.trades.find((t) => t.stock === stock && t.bought === version.days[day + 1]);
+  if (action !== "buy") return "It did not hold this stock on this day.";
+  if (next) return `It bought at the next open, on ${next.bought}. The result was ${percent(next.result)}.`;
+  const reason = version.noBuy(stock, day);
+  return reason
+    ? `It did not buy. ${reason}`
+    : `It did not buy after ${date}: no free place, or a loss limit.`;
 }
 
 function board() {
@@ -31,10 +64,8 @@ function detail() {
   byId("stock").value = stock;
   byId("verdict").textContent = `${signed(total)} votes: ${action}`;
   const rule = `Buy at ${signed(version.buy)} or more, sell at ${signed(version.sell)} or less.`;
-  byId("verdictNote").textContent = trade
-    ? `${rule} It held this stock from ${trade.bought} to ${trade.sold}, with a result of ${percent(trade.result)}.`
-    : `${rule} It did not hold this stock on this day.`;
-  byId("ballots").innerHTML = version.factors.map((name, k) => ballot(name, votes[k])).join("");
+  byId("verdictNote").textContent = `${rule} ${result(action, trade)}`;
+  ballots(votes);
   const first = Math.max(0, day - 59);
   const totals = Array.from({ length: day - first + 1 }, (_, i) =>
     sum(unpack(version.votes[stock], first + i)),

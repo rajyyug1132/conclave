@@ -2,7 +2,7 @@
 
 *A conclave is a vote in a locked room. Here, five factors vote on each stock, and the test years stayed locked until the rules were frozen.*
 
-A trading decision system for large US stocks. Each day, five factors vote **+1, 0 or -1**. The total decides: **buy, sell or stay out**. Every decision shows its reasons.
+A trading decision system for large US stocks. Each day, five factors vote **+1, 0 or -1**. The total decides: **buy, sell or stay out**. Every decision shows the five measured values and the reasons.
 
 **Live demo:** https://conclave-votes.vercel.app
 
@@ -14,17 +14,17 @@ Dumroo Hackathon 2026, Problem 1. Historical data only, no real money.
 
 Version 1 looked good on the years that we used to build it, and then **failed** its sealed test. We learned why, built version 2, froze it, and tested it **one time on 87 stocks that we had never used**, in three groups.
 
-| 2023 to 2026 | | Profit per year | Worst drop | Worst month | Sharpe | Money in stocks |
-|---|---|---|---|---|---|---|
-| Group 1 | **Version 2** | **9.1%** | **7.1%** | **3.7%** | **1.10** | 57% |
-| | Buy and hold | 18.1% | 18.6% | 6.0% | 1.22 | 100% |
-| | Version 1 | 6.8% | 11.6% | 7.0% | 0.57 | 81% |
-| Group 2 | **Version 2** | **6.0%** | **9.2%** | **4.6%** | **0.73** | 64% |
-| | Buy and hold | 14.4% | 15.8% | 5.7% | 1.05 | 100% |
-| | Version 1 | -0.4% | 16.5% | 6.7% | 0.03 | 80% |
-| Group 3 | **Version 2** | **12.8%** | **21.3%** | **6.4%** | **0.84** | 55% |
-| | Buy and hold | 25.7% | 35.2% | 8.8% | 1.08 | 100% |
-| | Version 1 | 1.6% | 16.3% | 7.5% | 0.19 | 73% |
+| 2023 to 2026 | | Profit per year | Volatility | Worst drop | Worst month | Sharpe | Money in stocks |
+|---|---|---|---|---|---|---|---|
+| Group 1 | **Version 2** | **9.1%** | **8.2%** | **7.1%** | **3.7%** | **1.10** | 57% |
+| | Buy and hold | 18.1% | 14.8% | 18.6% | 6.0% | 1.22 | 100% |
+| | Version 1 | 6.8% | 13.0% | 11.6% | 7.0% | 0.57 | 81% |
+| Group 2 | **Version 2** | **6.0%** | **8.4%** | **9.2%** | **4.6%** | **0.73** | 64% |
+| | Buy and hold | 14.4% | 13.9% | 15.8% | 5.7% | 1.05 | 100% |
+| | Version 1 | -0.4% | 12.3% | 16.5% | 6.7% | 0.03 | 80% |
+| Group 3 | **Version 2** | **12.8%** | **15.8%** | **21.3%** | **6.4%** | **0.84** | 55% |
+| | Buy and hold | 25.7% | 24.2% | 35.2% | 8.8% | 1.08 | 100% |
+| | Version 1 | 1.6% | 13.4% | 16.3% | 7.5% | 0.19 | 73% |
 
 **Why it earns less than buy and hold.** The risk rules keep each position small: one trade can lose about 1% of the account, so a position is 5% to 6% of the money. About 40% of the money stayed in cash. The cash missed a strong market, and it also missed the falls. We gave up profit, and we got a smaller worst drop and a smaller worst month in all three groups.
 
@@ -35,10 +35,11 @@ Version 1 looked good on the years that we used to build it, and then **failed**
 | Part | Where |
 |---|---|
 | Decision system and factors | [How version 2 decides](#how-version-2-decides), `fivevotes/factors.py`, `fivevotes/v2.py`, and the "Decisions" page of the demo |
-| Backtest | [BACKTEST.md](BACKTEST.md) has each year, each month and each target. `trades_v2.csv` has all 509 trades with their votes |
-| Code | [Files](#files), and 14 tests in `tests/` that need no download |
+| Backtest | [BACKTEST.md](BACKTEST.md): the comparison, luck tests, costs, each limit that acted, each year and month. `trades_v2.csv`: all 509 trades with their five values and votes |
+| Code | [Files](#files), and 18 tests in `tests/` that need no download |
 | Risk rules | [Risk limits](#risk-limits), with the worst result for each limit |
 | Limits, and the AI log | [ONE_PAGE.md](ONE_PAGE.md) |
+| Choices that we made alone | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
 
 ## How version 2 decides
 
@@ -53,18 +54,19 @@ Version 1 looked good on the years that we used to build it, and then **failed**
 All other cases are 0. All votes have the same weight. The system decides after the close and trades at the next open.
 
 - **Buy** at +3 or more. **Sell** at 0 or less. For example, three votes for and one against is +2, and that is not enough to buy.
+- **See why.** `python -m fivevotes explain COF 2026-12-11` prints the five values, the levels and the votes. The "Decisions" page shows the same for each stock and day. If a stock had a buy vote and was not bought, the page says why.
 - An SEC report counts from the day after it became public, so we never use it too early.
 
 ## Risk limits
 
 | Rule | Limit | Worst result: group 1, 2, 3 | What it did |
 |---|---|---|---|
-| Loss on one trade | 1% of the account | 1.02%, 1.03%, 1.04% | sets the position size and the stop |
+| Loss on one trade | 1% of the account | 1.02%, 1.03%, 1.04% | the stop acted 5, 9 and 6 times |
 | Loss in one month | 5% | 3.7%, 4.6%, 6.4% | stopped new buys 0, 3 and 4 times |
 | Total drop | 20% | 7.1%, 9.2%, 21.3% | sold all 0, 0 and 1 time, then waited 21 trading days |
 | Size | 12 stocks, 10% in each | 12 stocks | |
 
-The system acts after a limit is reached, so a loss can go a little past it. That is why the worst drop of group 3 is 21.3% and not 20%. The monthly limit counts from the end of the last month, so it can stop new buys in a month that ends with a smaller loss. No borrowing and no short selling. Each buy and each sell costs 0.1%.
+The system acts after a limit is reached, so a loss can go a little past it. That is why the worst drop of group 3 is 21.3% and not 20%. The monthly limit counts from the end of the last month, so it can stop new buys in a month that ends with a smaller loss. No borrowing and no short selling. Each buy and each sell costs 0.1%, for commission and slippage together. [BACKTEST.md](BACKTEST.md) has each day when a limit or a stop acted.
 
 ## Run it
 
@@ -72,14 +74,21 @@ Python 3.12 or newer. We used 3.13.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest                             # 14 tests, no download
+python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 9 minutes)
+```
+
+Or one step at a time:
+
+```bash
+python -m pytest                             # 18 tests, no download
 python -m http.server -d web                 # the demo page, with the saved numbers
 
 python -m fivevotes fetch                    # Yahoo Finance prices and SEC EDGAR filing dates, about 1.5 minutes
 python -m fivevotes test                     # version 1 and its comparisons, 2014 to 2022
-python -m fivevotes explain BA 2020-02-28    # why did version 1 decide this?
+python -m fivevotes explain BA 2020-02-28    # why did the system decide this?
 python -m fivevotes open                     # repeat the sealed test of version 1, about 3 minutes
 python -m fivevotes v2-factors               # the score of each of the ten factors
+python -m fivevotes extra-factors            # the score of volume and market regime
 python -m fivevotes v2-open                  # the saved result of version 2
 python -m fivevotes v2-repeat                # download the 87 stocks, run version 2 again, about 3 minutes
 python -m fivevotes report                   # write all reports and the page data again, after v2-repeat
@@ -95,7 +104,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 |---|---|---|---|---|---|---|---|---|---|
 | **+1.5** | **+1.3** | **+1.1** | **+0.9** | +0.4 | **+0.1** | 0.0 | -0.2 | -0.9 | -1.3 |
 
-**Kept:** the five in bold. Year high is left out, because its votes are too similar to those of trend. **No factor reaches 2, so the evidence is weak.** Our filing heartbeat did not pass.
+**Kept:** the five in bold. Year high is left out, because its votes are too similar to those of trend. **No factor reaches 2, so the evidence is weak.** Our filing heartbeat did not pass. Later we also tested **volume** (-0.3) and **market regime** (-2.1), with a plan that we wrote first ([ASSUMPTIONS.md](ASSUMPTIONS.md)). By our rule, neither of them would be chosen.
 
 **2. Let the votes decide the sales.** In version 1, a moving stop made more than 90% of the sales. In version 2, the stop does not move and is far away, and the votes made 84% to 92% of the sales.
 
@@ -106,6 +115,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 **What we do not claim**
 
 - **The votes are not proven.** Version 2 has a better Sharpe than only 24% to 46% of 500 runs with votes on random dates. Proof needs 95%.
+- **Other cut-offs are better in groups 2 and 3.** We do not switch to them, because we would choose with knowledge of the answer.
 - **The smaller falls do not come from good timing.** In groups 1, 2 and 3, 22%, 56% and 99.8% of the random runs had a smaller worst drop than version 2. Buy and hold with the same share of the money in stocks had similar drops (11.0%, 10.3%, 20.7%), more profit, and a smaller worst month.
 - In 2014 to 2022, version 2 beats version 1 in two of the three new groups, and on the old stocks version 1 was better.
 - This test is less blind than the first one, because we already knew how 2023 to 2026 went for the old stocks.
@@ -128,7 +138,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 
 | Runs with votes on random dates that version 1 beats | Trend | Strength | Dip | Calm | Heartbeat | All five | All five, worst drop |
 |---|---|---|---|---|---|---|---|
-| 2014 to 2022 | 50% | 73% | 83% | 80% | 85% | 74% | 99% |
+| 2014 to 2022 | 50% | 73% | 83% | 81% | 85% | 74% | 99% |
 | 2023 to 2026 | 27% | 10% | 18% | 27% | 19% | 4% | 27% |
 
 - **Nine cut-offs,** fixed before the first run. First period: 4.9% to 7.7% per year. Sealed period: 2.5% to 10.2%. None of them beats buy and hold.
@@ -140,7 +150,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 - **The seal.** The rules and the predictions were frozen first (`SEAL.json`, `SEAL_V2.json`). If a frozen file changes, the program refuses to run the sealed test, and `tests/test_seal.py` fails.
 - **`fivevotes/v2.py` is intentionally frozen** to preserve the integrity of the sealed backtest. The same is true for `settings.py`, `factors.py`, `backtest.py` and `experiments.py`. So we do not change their style either.
 - **The time of the seal.** We published each seal on Vercel before the download: 15:09:07 UTC for version 1 (first sealed run at 15:10:26) and 15:42:34 UTC for version 2 (download from 15:42:39), on 27 December 2026. Those two pages need our login, so you cannot check the time yourself. We can show it in the live call.
-- **No future data.** A test cuts the data at random days, and the votes must stay the same.
+- **No future data.** A test cuts the data at random days, and the votes must stay the same. All 509 buys happened at the open of the trading day after the decision, and the report stops if one did not.
 - **The log.** `runs.log` has the runs that we used to build, choose and report the rules. It does not have the shuffled runs, the runs that only draw the page, and repeats in a clean copy.
 - **Small changes between downloads.** Yahoo rounds the prices a little differently each time. In one repeat, the first period of version 1 moved from 7.8% to 7.7%, and the design "votes decide sales" moved from 7.5% to 6.7%. The three groups of version 2 stayed the same.
 
@@ -155,8 +165,13 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 | `experiments.py` | fair comparisons, random dates, and the numbers |
 | `seal.py` | the sealed test of version 1 |
 | `v2.py` | version 2: ten factors, the choice, the new stocks, the test |
+| `values.py` | the measured value behind each vote |
+| `analysis.py` | costs, turnover, volatility, limits, and why a buy vote did not buy |
+| `extra.py` | volume and market regime, tested alone |
+| `chart.py` | the chart in `BACKTEST.md` |
 | `report.py` | runs all tests and writes `BACKTEST.md` and `BACKTEST.json` |
 | `page.py` | writes the data of the demo page and `trades_v2.csv` |
+| `__main__.py` | the commands |
 | `web/` | the demo page: plain HTML, CSS and JavaScript, one file in `web/js` for each page |
 
 The code folder is still called `fivevotes`, the first name of the project, so that the frozen code stays as it was. Check the style with `ruff check .` (the rules are in `pyproject.toml`).

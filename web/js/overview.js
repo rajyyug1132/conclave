@@ -100,7 +100,7 @@ export function overview(data, version, openDecision) {
     groups.map((_, i) => capital(`group ${i + 1}`)),
     (i) => {
       figures(results[i]);
-      priceOfRisk(results[i], groups[i].reached);
+      priceOfRisk(results[i], groups[i]);
       riskLimits(limits, results[i].v2, groups[i].reached);
       lineChart(
         byId("growth"),

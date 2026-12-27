@@ -129,9 +129,15 @@ th:last-child, td:last-child { padding-right: 0; }
 
 #verdict { font-size: 1.75rem; font-weight: 650; line-height: 1.2; }
 #verdictNote { margin: 6px 0 14px; color: var(--soft); }
+#limitsNote + h3 { margin-top: 20px; }
+#events { margin-top: 6px; font-size: 0.9375rem; }
+#events li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 0; border-top: 1px solid var(--line); }
+#events span { color: var(--soft); }
 #ballots { margin-bottom: 18px; }
 #ballots li { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
 #ballots small { display: block; font-size: 0.875rem; color: var(--soft); }
+#ballots .value { margin-top: 3px; color: var(--text); }
+#ballots .value strong { font-weight: 650; }
 #ballots b { font-weight: 650; }
 
 .trades .pips { justify-content: flex-end; }

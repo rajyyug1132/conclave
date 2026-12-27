@@ -1,21 +1,26 @@
 """Commands: python -m fivevotes [command]
 
+all                do every step: download, sealed tests again, reports, tests (about 9 minutes)
 fetch              download prices and SEC filing dates of the 29 old stocks
 test               run version 1 on 2014 to 2022, with all four designs
-explain STOCK DAY  show the five votes of version 1, for example: explain BA 2020-02-28
+explain STOCK DAY  show the five values and votes, for example: explain COF 2026-12-11
 open               run the sealed test of version 1 again
 v2-factors         show the score of each of the ten factors alone, 2014 to 2022
+extra-factors      the same score for volume and market regime, which we do not use
 v2-open            show the saved result of version 2
 v2-repeat          download the 87 new stocks and run version 2 again
 report             write BACKTEST.md, BACKTEST.json, trades_v2.csv and web/data.json
 freeze, v2-freeze  used one time, before each sealed test
 """
 
+import subprocess
 import sys
 
-from . import data, page, report, seal, v2
+from . import data, extra, page, report, seal, v2
 from .experiments import Lab, curve_numbers, numbers
-from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD
+from .factors import NAMES, all_votes
+from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD, STOCKS
+from .values import MEASURES, measure, written
 
 
 def show(name: str, n: dict) -> None:
@@ -38,12 +43,53 @@ def test() -> None:
 
 
 def explain(stock: str, day: str) -> None:
-    market = data.load().cut(day)  # the system knows nothing after this day
-    lab = Lab(market, OPEN_PERIOD, MAIN)
-    votes = [int(vote) for vote in lab.votes[:, -1, market.close.columns.get_loc(stock)]]
-    print(f"{stock} after the close on {market.close.index[-1]:%d %b %Y}: ", end="")
-    print(page.decision(sum(votes)))
-    print(page.reason(votes))
+    """The five values and votes of one stock. The system knows nothing after this day."""
+    if stock in STOCKS:
+        names, rules, facts = NAMES, MAIN, None
+        market = data.load().cut(day)
+        votes = all_votes(market, rules)
+    else:
+        names, rules = v2.CHOSEN, v2.MAIN_V2
+        market, facts = v2.load(data.DATA / f"new{group_of(stock)}")
+        market, facts = market.cut(day), facts[facts.date <= day]
+        votes = v2.candidates(market, facts, rules)
+    values = measure(market, rules, facts)
+    votes = {name: int(votes[name][stock].iloc[-1]) for name in names}
+    total = sum(votes.values())
+    print(f"{stock} after the close on {market.close.index[-1]:%d %b %Y}")
+    print(f"{total:+d} votes: {page.decision(total, rules)}")
+    for name, vote in votes.items():
+        rule, value = MEASURES[name], written(name, values[name][stock].iloc[-1])
+        print(f"{vote:+d}  {name:14s} {value:>11s}  {rule.label}")
+        print(f"{'':31s}+1: {rule.plus}. -1: {rule.minus}")
+    print(f"Buy at {rules.buy_at:+d} or more, sell at {rules.sell_at} or less.")
+
+
+def group_of(stock: str) -> int:
+    for number, stocks in enumerate(v2.open_new()["groups"], 1):
+        if stock in stocks:
+            return number
+    raise SystemExit(f"{stock} is not one of our 116 stocks.")
+
+
+def extra_factors() -> None:
+    """Volume and market regime, see ASSUMPTIONS.md. This changes no rule."""
+    extra.fetch()
+    for name, score in extra.scores().items():
+        print(f"{name:16s} {score:+.2f}")
+
+
+def everything() -> None:
+    """All steps, from the download to the reports."""
+    steps = [["fetch"], ["open"], ["v2-factors"], ["extra-factors"], ["v2-repeat"], ["report"]]
+    for step in steps:
+        print(f"\n== {step[0]} ==", flush=True)
+        main(step)
+    print("\n== tests ==", flush=True)
+    code = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=report.ROOT).returncode
+    if code:
+        raise SystemExit("A test failed.")
+    print("\nAll steps are complete. Read BACKTEST.md first.")
 
 
 def v2_factors() -> None:
@@ -82,6 +128,8 @@ def v2_repeat() -> None:
 
 def main(args: list[str]) -> None:
     match args:
+        case ["all"]:
+            everything()
         case ["fetch"]:
             data.fetch(SEALED_PERIOD[1] if seal.RESULT.exists() else OPEN_PERIOD[1])
         case ["test"]:
@@ -92,6 +140,8 @@ def main(args: list[str]) -> None:
             show("sealed period", seal.open_seal()["main"])
         case ["v2-factors"]:
             v2_factors()
+        case ["extra-factors"]:
+            extra_factors()
         case ["v2-open"]:
             v2_open()
         case ["v2-repeat"]:
