@@ -1,0 +1,14 @@
+{
+  "frozen_at": "2026-12-27T15:08:53+00:00",
+  "settings": "841b248035f0",
+  "code": "f85c11425188aaa4",
+  "period": [
+    "2023-01-03",
+    "2026-12-24"
+  ],
+  "prediction": [
+    "The worst drop is smaller than the worst drop of buy-and-hold.",
+    "The worst drop is smaller than in 90% of the runs with shuffled votes.",
+    "The profit per year is lower than the profit of buy-and-hold."
+  ]
+}
