@@ -38,19 +38,19 @@ class Lab:
         """Mute some factors. The buy level stays at the same share of the votes: 3 of 5."""
         keep = [i for i, n in enumerate(NAMES) if n not in muted]
         s = replace(self.settings, buy_at=max(1, ceil(self.settings.buy_at / len(NAMES) * len(keep))))
-        return self.test(s, self.votes[keep], note=f"without {'+'.join(muted) or 'nothing'}")
+        return self.test(s, self.votes[keep])
 
-    def shuffled(self, factors, runs: int, seed: int = 7) -> np.ndarray:
+    def shuffled(self, factors, runs: int, seed: int = 7, measure=None) -> np.ndarray:
         """Move the votes of some factors to other dates. They keep their pattern but lose their timing."""
-        rng, ratios = np.random.default_rng(seed), []
+        rng, found = np.random.default_rng(seed), []
         length = self.window.stop - self.window.start
         for _ in range(runs):
             votes = self.votes.copy()
             for f in factors:
                 k = NAMES.index(f)
                 votes[k, self.window] = np.roll(votes[k, self.window], rng.integers(60, length - 60), axis=0)
-            ratios.append(sharpe(self.test(votes=votes).equity))
-        return np.array(ratios)
+            found.append((measure or sharpe)(self.test(votes=votes).equity))
+        return np.array(found)
 
     def buy_and_hold(self, share: float = 1.0) -> pd.Series:
         """Equal money in every stock on day one. With share < 1, the rest stays in cash every day."""

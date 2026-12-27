@@ -1,0 +1,99 @@
+"""Collect all numbers for the report and the demo page."""
+from dataclasses import replace
+from itertools import product
+from pathlib import Path
+import json
+
+import numpy as np
+import pandas as pd
+
+from . import data
+from .experiments import Lab, curve_numbers, numbers, sharpe
+from .factors import NAMES
+from .settings import DESIGNS, MAIN, OPEN_PERIOD, VERSIONS
+
+WEB = Path(__file__).resolve().parent.parent / "web"
+REASONS = {
+    "trend": {1: "price is above its 200-day average", 0: "price is near its 200-day average", -1: "price is below its 200-day average"},
+    "strength": {1: "6-month return is in the top third", 0: "6-month return is in the middle", -1: "6-month return is in the bottom third"},
+    "dip": {1: "price fell more than normal this week", 0: "this week's move is normal", -1: "price rose more than normal this week"},
+    "calm": {1: "price moves are smaller than normal", 0: "price moves are normal", -1: "price moves are larger than normal"},
+    "heartbeat": {1: "no unplanned SEC report for 30 days", 0: "a normal number of SEC reports", -1: "more unplanned SEC reports than normal"},
+}
+
+
+def reason(votes) -> str:
+    """The votes in words, strongest side first, for example: +4: price is above ... Against: ..."""
+    side = lambda v: ", ".join(REASONS[n][v] for n, x in zip(NAMES, votes) if x == v)
+    return f"{sum(votes):+d} votes. For: {side(1) or 'none'}. Against: {side(-1) or 'none'}."
+
+
+def decision(total: int) -> str:
+    return "BUY" if total >= MAIN.buy_at else "SELL" if total <= MAIN.sell_at else "STAY OUT"
+
+
+def _plain(x):
+    if isinstance(x, dict):
+        return {k: _plain(v) for k, v in x.items()}
+    if isinstance(x, (np.floating, float)):
+        return round(float(x), 5)
+    return int(x) if isinstance(x, np.integer) else x
+
+
+def study(period, note: str, shuffles: int = 500) -> dict:
+    """All tests for one period: main run, comparisons, nine cut-offs, four designs, costs and shuffled votes."""
+    market = data.load()
+    lab = Lab(market, period)
+    main = lab.test(note=f"{note} main")
+    invested = numbers(main)["invested"]
+    years = lambda e: {str(d.year): v for d, v in (e.resample("YE").last() / e.resample("YE").last().shift(1).fillna(1) - 1).items()}
+    months = main.equity.resample("ME").last()
+    random = [lab.shuffled(NAMES, shuffles, seed=11, measure=m) for m in (sharpe, lambda e: curve_numbers(e)["drawdown"])]
+    out = dict(
+        period=list(period), main=numbers(main), hold=curve_numbers(lab.buy_and_hold()),
+        hold_same_share=curve_numbers(lab.buy_and_hold(invested)),
+        years=years(main.equity), hold_years=years(lab.buy_and_hold()),
+        months={f"{d:%Y-%m}": v for d, v in (months / months.shift(1).fillna(1) - 1).items()},
+        versions={f"{b:+d}/{s:+d}": numbers(lab.test(replace(MAIN, buy_at=b, sell_at=s), note=f"{note} cut-offs {b:+d}/{s:+d}")) for b, s in VERSIONS},
+        designs={k: numbers(Lab(market, period, s).test(note=f"{note} design {k}")) for k, s in DESIGNS.items()},
+        costs={f"{c:.2%}": numbers(lab.test(replace(MAIN, cost_per_side=c), note=f"{note} cost {c:.2%}")) for c in (0.0005, 0.001, 0.002)},
+        shuffle={n: float((sharpe(main.equity) > lab.shuffled([n], shuffles)).mean()) for n in NAMES}
+        | dict(all_five=float((sharpe(main.equity) > random[0]).mean()),
+               all_five_drop=float((curve_numbers(main.equity)["drawdown"] > random[1]).mean())),
+        sold_by=pd.DataFrame(main.trades).why.value_counts().to_dict(), limit_events=len(main.events))
+    return _plain(out)
+
+
+def page_data(period) -> dict:
+    """Curves, trades and votes for the demo page. Curves have one point per week to keep the file small."""
+    lab = Lab(data.load(), period)
+    index = lab.market.close.index[lab.window]
+    weekly = np.unique(np.append(np.arange(0, len(index), 5), len(index) - 1))
+    curve = lambda e: [round(float(v), 4) for v in e.to_numpy()[weekly]]
+    main = lab.test()
+    votes = lab.votes[:, lab.window]
+    row = {d: i for i, d in enumerate(lab.market.close.index)}
+    names = list(lab.market.close.columns)
+    switches = {}
+    for keep in product("01", repeat=5):
+        muted = [n for n, k in zip(NAMES, keep) if k == "0"]
+        if len(muted) < 5:
+            r = lab.without(*muted)
+            switches["".join(keep)] = dict(curve=curve(r.equity), **{k: _plain(v) for k, v in curve_numbers(r.equity).items() if k in ("yearly", "drawdown", "sharpe")})
+    return dict(
+        days=[f"{d:%Y-%m-%d}" for d in index[weekly]], hold=curve(lab.buy_and_hold()), switches=switches,
+        all_days=[f"{d:%Y-%m-%d}" for d in index],
+        votes={n: "".join(chr(35 + int(sum((votes[k, t, i] + 1) * 3 ** k for k in range(4)))) + "012"[votes[4, t, i] + 1] for t in range(len(index))) for i, n in enumerate(names)},
+        trades=[dict(stock=t["stock"], bought=f"{t['bought']:%Y-%m-%d}", sold=f"{t['sold']:%Y-%m-%d}", buy=round(t["buy_price"], 2), sell=round(t["sell_price"], 2),
+                     result=round(t["result"], 4), why=t["why"], votes=[int(lab.votes[k, row[t["signal"]], names.index(t["stock"])]) for k in range(5)]) for t in main.trades])
+
+
+def build() -> None:
+    from .seal import RESULT, SEAL
+    WEB.mkdir(exist_ok=True)
+    read = lambda f: json.loads(f.read_text()) if f.exists() else None
+    out = dict(names=NAMES, reasons=REASONS, open=study(OPEN_PERIOD, note="report"), open_page=page_data(OPEN_PERIOD), seal=read(SEAL), sealed=read(RESULT))
+    if out["sealed"]:
+        out["sealed_page"] = page_data(out["sealed"]["period"])
+    (WEB / "data.json").write_text(json.dumps(out, separators=(",", ":")))
+    (WEB.parent / "BACKTEST.json").write_text(json.dumps(dict(open=out["open"], sealed=out["sealed"]), indent=1) + "\n")
