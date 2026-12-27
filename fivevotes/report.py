@@ -19,6 +19,7 @@ REASONS = {
     "dip": {1: "price fell more than normal this week", 0: "this week's move is normal", -1: "price rose more than normal this week"},
     "calm": {1: "price moves are smaller than normal", 0: "price moves are normal", -1: "price moves are larger than normal"},
     "heartbeat": {1: "no unplanned SEC report for 30 days", 0: "a normal number of SEC reports", -1: "more unplanned SEC reports than normal"},
+    "profit growth": {1: "profit grew more than 10% in one year", 0: "profit changed by less than 10%, or there is no report", -1: "profit fell more than 10% in one year"},
 }
 
 
@@ -64,6 +65,11 @@ def study(period, note: str, shuffles: int = 500) -> dict:
     return _plain(out)
 
 
+def pack(votes) -> str:
+    """The five votes of each day as two characters, for a small file."""
+    return "".join(chr(35 + int(sum((day[k] + 1) * 3 ** k for k in range(4)))) + "012"[int(day[4]) + 1] for day in votes.T)
+
+
 def page_data(period) -> dict:
     """Curves, trades and votes for the demo page. Curves have one point per week to keep the file small."""
     lab = Lab(data.load(), period)
@@ -83,7 +89,7 @@ def page_data(period) -> dict:
     return dict(
         days=[f"{d:%Y-%m-%d}" for d in index[weekly]], hold=curve(lab.buy_and_hold()), switches=switches,
         all_days=[f"{d:%Y-%m-%d}" for d in index],
-        votes={n: "".join(chr(35 + int(sum((votes[k, t, i] + 1) * 3 ** k for k in range(4)))) + "012"[votes[4, t, i] + 1] for t in range(len(index))) for i, n in enumerate(names)},
+        votes={n: pack(votes[:, :, i]) for i, n in enumerate(names)},
         trades=[dict(stock=t["stock"], bought=f"{t['bought']:%Y-%m-%d}", sold=f"{t['sold']:%Y-%m-%d}", buy=round(t["buy_price"], 2), sell=round(t["sell_price"], 2),
                      result=round(t["result"], 4), why=t["why"], votes=[int(lab.votes[k, row[t["signal"]], names.index(t["stock"])]) for k in range(5)]) for t in main.trades])
 
@@ -121,20 +127,24 @@ def v2_text(r: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def v2_trades() -> None:
-    """trades_v2.csv: every trade of version 2 on the new stocks in 2023 to 2026, with the reason."""
+def v2_page() -> dict:
+    """Every vote and trade of version 2 on the new stocks in 2023 to 2026. Also writes trades_v2.csv."""
     from . import v2
     from .settings import SEALED_PERIOD
-    rows = []
+    rows, page = [], dict(names=v2.CHOSEN, votes={}, trades=[])
     for g in range(1, v2.GROUPS + 1):
         market, facts = v2.load(data.DATA / f"new{g}")
         lab = v2.Lab2(market, facts, v2.CHOSEN, SEALED_PERIOD, v2.MAIN_V2)
         names, days = list(market.close.columns), market.close.index
+        page["all_days"] = [f"{d:%Y-%m-%d}" for d in days[lab.window]]
+        page["votes"] |= {n: pack(lab.votes[:, lab.window, i]) for i, n in enumerate(names)}
         for t in lab.test().trades:
             votes = lab.votes[:, days.get_loc(t["signal"]), names.index(t["stock"])]
             side = lambda v: " + ".join(n for n, x in zip(v2.CHOSEN, votes) if x == v) or "none"
             rows.append(dict(group=g, stock=t["stock"], bought=t["bought"].date(), sold=t["sold"].date(), result=f"{t['result']:.2%}", votes=f"{votes.sum():+d}", votes_for=side(1), votes_against=side(-1), sold_because=t["why"]))
+            page["trades"].append(dict(stock=t["stock"], bought=f"{t['bought']:%Y-%m-%d}", sold=f"{t['sold']:%Y-%m-%d}", result=round(t["result"], 4), why=t["why"]))
     pd.DataFrame(rows).to_csv(WEB.parent / "trades_v2.csv", index=False)
+    return page
 
 
 def build() -> None:
@@ -145,9 +155,9 @@ def build() -> None:
     out = dict(names=NAMES, reasons=REASONS, open=study(OPEN_PERIOD, note="report"), open_page=page_data(OPEN_PERIOD), seal=read(SEAL), sealed=read(RESULT), v2=read(RESULT_V2))
     if out["sealed"]:
         out["sealed_page"] = page_data(out["sealed"]["period"])
+    if out["v2"]:
+        out["v2_page"] = v2_page()
     (WEB / "data.json").write_text(json.dumps(out, separators=(",", ":")))
     (WEB.parent / "BACKTEST.json").write_text(json.dumps(dict(open=out["open"], sealed=out["sealed"]), indent=1) + "\n")
     periods = {"Built on: 2014 to 2022": out["open"]} | ({"Sealed test: 2023 to 2026": out["sealed"]} if out["sealed"] else {})
     (WEB.parent / "BACKTEST.md").write_text(text_report(periods) + (v2_text(out["v2"]) if out["v2"] else ""))
-    if out["v2"]:
-        v2_trades()
