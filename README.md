@@ -113,7 +113,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 
 **Kept:** the five in bold. Year high is left out, because its votes are too similar to those of trend. **No factor reaches 2, so the evidence is weak.** Our filing heartbeat did not pass. Later we also tested **volume** (-0.3) and **market regime** (-2.1), with a plan that we wrote first ([ASSUMPTIONS.md](ASSUMPTIONS.md)). By our rule, neither of them would be chosen.
 
-**The five votes are not fully separate.** Trend and strength have a correlation of 0.57, just below our limit of 0.6, and trend voted for 97% of the buys. Profit growth had a score of only +0.1. The rule took it because it needed five.
+**The five votes are not fully separate.** Trend and strength have a correlation of 0.55 on the old stocks, just below our limit of 0.6, and 0.57 on the new stocks. Trend voted for 97% of the buys. Profit growth had a score of only +0.1. The rule took it because it needed five.
 
 **2. Let the votes decide the sales.** In version 1, a moving stop made more than 90% of the sales. In version 2, the stop does not move and is far away, and the votes made 84% to 92% of the sales.
 

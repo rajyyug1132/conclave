@@ -26,7 +26,7 @@ We found these after the freeze. We do not correct them, because a correction wo
 | A position can grow | The 10% limit acts only at the buy. WDC grew to 32% of the account in group 3 |
 | Two trades made group 3 | WDC and STX made 92% of its profit. Without these two stocks: 1.7% per year, against 13.4% for buy and hold |
 | Version 2 knew the years | Its fixed stop was a rejected design of version 1, and we had seen that design make 13.0% in the sealed years |
-| The votes are related | Trend and strength have a correlation of 0.57. Trend voted for 97% of the buys |
+| The votes are related | Trend and strength have a correlation of 0.55 on the old stocks and 0.57 on the new stocks. Trend voted for 97% of the buys |
 | The random test is not a perfect copy | It moves each factor by a different time, so fewer days reach +3, and the random runs have 42% to 50% of the money in stocks against our 55% to 64%. So we also moved all five factors together, to all 879 possible dates: version 2 beats 56%, 19% and 34% of these runs. The answer is the same: no proof |
 
 **The Sharpe with a real risk-free rate.** With Treasury bills (about 4.5%) as the risk-free rate, the distance to buy and hold is larger:
