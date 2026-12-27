@@ -23,18 +23,21 @@ function figures(result) {
 function checks(results) {
   const count = (test) => results.filter(test).length;
   const luck = results.map((r) => r.beats_random * 100);
+  const smaller = (r) => r.v2.drawdown > r.hold.drawdown && r.v2.worst_month > r.hold.worst_month;
+  const cash = 1 - results.reduce((all, r) => all + r.v2.invested, 0) / results.length;
   const rows = [
     [count((r) => r.v2.yearly > r.v1.yearly), "More profit than version 1"],
     [
-      count((r) => r.v2.drawdown > r.hold.drawdown && r.v2.worst_month > r.hold.worst_month),
+      count(smaller),
       "Smaller worst drop and worst month than buy and hold",
+      `${count(smaller)} of 3 groups, mainly because about ${percent(cash, 0)} of the money was in cash.`,
     ],
     [count((r) => r.v2.yearly > r.hold.yearly), "More profit than buy and hold"],
     [count((r) => r.v2.sharpe > r.hold.sharpe), "Better Sharpe (profit for the risk) than buy and hold"],
     [
       count((r) => r.beats_random >= 0.95),
       "Better than votes on random dates",
-      `It beats ${Math.min(...luck).toFixed(0)}% to ${Math.max(...luck).toFixed(0)}% of 500 random runs. Proof needs 95%.`,
+      `It beats ${Math.min(...luck).toFixed(0)}% to ${Math.max(...luck).toFixed(0)}% of 500 random runs. Below 50%, the typical random run was better. Proof needs 95%.`,
     ],
   ];
   byId("checks").innerHTML = rows
@@ -90,8 +93,10 @@ function smallBoard(version, openDecision) {
 
 export function overview(data, version, openDecision) {
   const results = data.v2.new_2023_2026;
-  const { groups, days, limits } = data.v2_page;
+  const { groups, days, limits, together } = data.v2_page;
   checks(results);
+  byId("together").textContent =
+    `All groups together: ${percent(together.v2.yearly)} per year against ${percent(together.hold.yearly)}.`;
   groupTable(results);
   factorTable(version, data.reasons);
   smallBoard(version, openDecision);

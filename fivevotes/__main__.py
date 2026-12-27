@@ -1,6 +1,6 @@
 """Commands: python -m fivevotes [command]
 
-all                do every step: download, sealed tests again, reports, tests (about 10 minutes)
+all                do every step: download, sealed tests again, reports, tests (about 11 minutes)
 fetch              download prices and SEC filing dates of the 29 old stocks
 test               run version 1 on 2014 to 2022, with all four designs
 explain STOCK DAY  show the five values and votes, for example: explain COF 2026-12-11
@@ -9,6 +9,7 @@ v2-factors         show the score of each of the ten factors alone, 2014 to 2022
 extra-factors      the same score for volume and market regime, which we do not use
 v2-open            show the saved result of version 2
 v2-repeat          download the 87 new stocks and run version 2 again
+audit              the known weak points of version 2 in numbers, about 1 minute
 report             write BACKTEST.md, BACKTEST.json, trades_v2.csv and web/data.json
 freeze, v2-freeze  used one time, before each sealed test
 """
@@ -16,7 +17,7 @@ freeze, v2-freeze  used one time, before each sealed test
 import subprocess
 import sys
 
-from . import data, extra, page, report, seal, v2
+from . import audit, data, extra, page, report, seal, v2
 from .experiments import Lab, curve_numbers, numbers
 from .factors import NAMES, all_votes
 from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD, STOCKS
@@ -81,7 +82,15 @@ def extra_factors() -> None:
 
 def everything() -> None:
     """All steps, from the download to the reports."""
-    steps = [["fetch"], ["open"], ["v2-factors"], ["extra-factors"], ["v2-repeat"], ["report"]]
+    steps = [
+        ["fetch"],
+        ["open"],
+        ["v2-factors"],
+        ["extra-factors"],
+        ["v2-repeat"],
+        ["audit"],
+        ["report"],
+    ]
     for step in steps:
         print(f"\n== {step[0]} ==", flush=True)
         main(step)
@@ -117,13 +126,20 @@ def v2_repeat() -> None:
     if not v2.RESULT.exists():
         raise SystemExit("Run v2-open first.")
     saved = v2.open_new()
-    if v2.fetch_new(SEALED_PERIOD[1])["groups"] != saved["groups"]:
-        raise SystemExit("The download gave other stocks than the saved result.")
+    print("Downloading about 100 stocks. This takes some minutes.", flush=True)
+    found = v2.fetch_new(SEALED_PERIOD[1])
+    if found["groups"] != saved["groups"]:
+        print("Skipped now, but not in the saved result:")
+        for name in found["skipped"].keys() - saved["skipped"].keys():
+            print(f"  {name}: {found['skipped'][name]}")
+        raise SystemExit("The download gave other stocks. If a site refused a request, try again.")
     for group, old in enumerate(saved["new_2023_2026"], 1):
         market, facts = v2.load(data.DATA / f"new{group}")
         new = v2.Lab2(market, facts, v2.CHOSEN, SEALED_PERIOD, v2.MAIN_V2).test()
         show(f"group {group}: saved", old["v2"])
         show(f"group {group}: repeated", numbers(new))
+        if abs(numbers(new)["yearly"] - old["v2"]["yearly"]) > 0.005:
+            raise SystemExit("The repeated result is DIFFERENT from the saved result.")
 
 
 def main(args: list[str]) -> None:
@@ -146,6 +162,8 @@ def main(args: list[str]) -> None:
             v2_open()
         case ["v2-repeat"]:
             v2_repeat()
+        case ["audit"]:
+            audit.show()
         case ["report"]:
             report.build()
         case ["freeze"]:
@@ -157,4 +175,10 @@ def main(args: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    try:
+        main(sys.argv[1:])
+    except FileNotFoundError as error:
+        raise SystemExit(
+            f"Missing file: {error.filename}. First download the data: "
+            "python -m fivevotes fetch, then python -m fivevotes v2-repeat"
+        ) from None

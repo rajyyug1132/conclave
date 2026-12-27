@@ -117,3 +117,25 @@ def test_month_loss_limit_stops_new_buys_until_the_next_month():
     )  # decided on 3 Feb, bought next day
     free = _run_all_in(m, days, score, month_loss_limit=1, total_loss_limit=1)
     assert free.trades[1]["bought"] == days[4]  # without the limit, it buys at once
+
+
+def test_total_loss_limit_starts_again_after_the_wait():
+    """A known weak point, see ASSUMPTIONS.md: the limit is not a floor for the full loss."""
+    prices = [100 * 0.97**i for i in range(80)]
+    m, days = _one_stock([(p, p, p, p) for p in prices])
+    s = Settings(
+        max_position=1.0, risk_per_trade=1.0, stop_in_atr=50, month_loss_limit=1, wait_days=5
+    )
+    ones = np.ones((80, 1))
+    result = run(m, 5 * ones, ones, ones, s, (days[0], days[-1]))
+    assert len(result.events) > 1
+    assert result.equity.iloc[-1] < 1 - 2 * s.total_loss_limit
+
+
+def test_the_size_limit_acts_only_at_the_buy():
+    """A known weak point: a stock that rises can become larger than the limit."""
+    m, days = _one_stock([(p, p, p, p) for p in (100, 100, 200, 400)])
+    s, ones = Settings(max_position=0.10, risk_per_trade=1.0, stop_moves_up=False), np.ones((4, 1))
+    result = run(m, 5 * ones, ones, ones, s, (days[0], days[-1]))
+    assert result.invested.iloc[1] == pytest.approx(0.10, abs=0.001)
+    assert result.invested.iloc[3] > 0.25

@@ -36,8 +36,8 @@ def _get(url: str) -> dict:  # v2.py is frozen and uses this name
     for attempt in range(4):
         try:
             return json.load(urllib.request.urlopen(request, timeout=30))
-        except OSError:
-            if attempt == 3:
+        except OSError as error:
+            if attempt == 3 or getattr(error, "code", None) == 404:  # 404: it does not exist
                 raise
             time.sleep(2**attempt)
 

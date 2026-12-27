@@ -7,7 +7,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from . import analysis, data, v2
+from . import analysis, audit, data, v2
 from .analysis import Group
 from .experiments import Lab, curve_numbers
 from .factors import NAMES
@@ -206,6 +206,9 @@ def version2(groups: list[Group]) -> dict:
         "sell": rules.sell_at,
         "limits": {name: getattr(rules, name) for name in LIMITS},
         "groups": [],
+        "together": {
+            key: plain(curve_numbers(audit.together(groups, key))) for key in ("v2", "hold")
+        },
         "no_buy_reasons": analysis.NO_BUY,
         "no_buys": [],
         "votes": {},

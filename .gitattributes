@@ -1,0 +1,2 @@
+# Git on Windows changes line endings. That would break the fingerprints of the two seals.
+* -text

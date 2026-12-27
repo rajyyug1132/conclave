@@ -24,9 +24,13 @@ Made by `python -m fivevotes report`. All results are after costs. No real money
 
 **What this does not mean.** Version 2 has a better Sharpe than buy and hold in 0 of 3 groups, so it did not pay better for the risk that it took. Buy and hold with the same money in stocks had a smaller worst month in all three groups. So the smaller falls come from small positions, and not from good timing: 21.8% to 99.8% of the runs with votes on random dates had a smaller worst drop than version 2.
 
+**All three groups together,** with equal money in each: version 2 made 9.4% per year with a worst drop of 8.8%. Buy and hold made 19.7% with 18.7%.
+
+**Read the numbers with care.** The Sharpe uses a risk-free rate of 0, and cash earns nothing. All stocks still existed in December 2026, so failed companies are missing. In group 3, two trades (WDC and STX) made 92% of the profit. The three groups have the same years, so they are not three separate proofs. [ASSUMPTIONS.md](ASSUMPTIONS.md) has all known weak points.
+
 ## Is it luck?
 
-**Random dates.** We moved the votes to other dates, 500 times. The table shows the share of these runs that version 2 beats. Proof needs 95%.
+**Random dates.** We moved the votes to other dates, 500 times. The table shows the share of these runs that version 2 beats. Below 50% means that the typical random run was better than our system. Proof needs 95%.
 
 |  | Group 1 | Group 2 | Group 3 |
 | --- | --- | --- | --- |
@@ -58,6 +62,8 @@ Profit per year of version 2 if each buy and each sell costs this share of its v
 The system buys 2.4, 2.6, 2.3 times the account in one year, so costs do not decide the result. All buys happened at the open of the trading day after the decision.
 
 ## When the limits acted
+
+The month limit stops new buys, but it does not sell. The total limit sells all, waits 21 trading days, and then counts from the new value. So the full loss can pass 20%.
 
 | Group | Day | Limit |
 | --- | --- | --- |

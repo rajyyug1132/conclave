@@ -29,7 +29,7 @@ export function riskLimits(limits, result, reached) {
       "Stocks at one time",
       `${limits.max_positions}`,
       `${reached.stocks}`,
-      `At most ${whole(limits.max_position)} in each`,
+      `At most ${whole(limits.max_position)} in each at the buy`,
     ],
   ];
   const head = "<tr><th>Rule</th><th>Limit</th><th>Worst in test</th><th>Action</th></tr>";
@@ -38,7 +38,7 @@ export function riskLimits(limits, result, reached) {
   const events = reached.events.map(([day, text]) => `<li><span>${day}</span>${capital(text)}</li>`);
   byId("events").innerHTML = events.join("") || "<li>No monthly or total limit acted in this group.</li>";
   byId("limitsNote").textContent =
-    "Percentages are of the account. The system acts after a limit is reached, so a loss can go past it. We never borrow, and we never sell short.";
+    "Percentages are of the account. The system acts after a limit is reached, so a loss can go past it. The month limit does not sell. After a sale of all stocks, the total limit starts again from the new value. We never borrow, and we never sell short.";
 }
 
 // Version 2 against buy and hold, and against buy and hold with the same share of the money in stocks.

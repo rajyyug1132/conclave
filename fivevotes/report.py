@@ -6,7 +6,7 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from . import analysis, chart, data, v2
+from . import analysis, audit, chart, data, v2
 from .analysis import Group
 from .experiments import Lab, curve_numbers, numbers, sharpe
 from .factors import NAMES
@@ -187,6 +187,8 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
     saved = result["new_2023_2026"]
     invested = between([n["v2"]["invested"] for n in saved], 0)
     luckier = between([1 - n["beats_random_drop"] for n in saved], 1)
+    names, part = audit.best_two(groups[2])
+    ours, theirs = (curve_numbers(audit.together(groups, key)) for key in ("v2", "hold"))
     better = sum(n["v2"]["sharpe"] > n["hold"]["sharpe"] for n in saved)
     head = ["Group", "", "Profit per year", "Volatility", "Worst drop", "Worst month"]
     head += ["Sharpe", "Winners**", "In stocks"]
@@ -215,6 +217,16 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
         "with the same money in stocks had a smaller worst month in all three groups. So the "
         f"smaller falls come from small positions, and not from good timing: {luckier} of the "
         "runs with votes on random dates had a smaller worst drop than version 2.",
+        "",
+        "**All three groups together,** with equal money in each: version 2 made "
+        f"{ours['yearly']:.1%} per year with a worst drop of {-ours['drawdown']:.1%}. Buy and hold "
+        f"made {theirs['yearly']:.1%} with {-theirs['drawdown']:.1%}.",
+        "",
+        "**Read the numbers with care.** The Sharpe uses a risk-free rate of 0, and cash earns "
+        "nothing. All stocks still existed in December 2026, so failed companies are missing. In "
+        f"group 3, two trades ({' and '.join(names)}) made {part:.0%} of the profit. The three "
+        "groups have the same years, so they are not three separate proofs. "
+        "[ASSUMPTIONS.md](ASSUMPTIONS.md) has all known weak points.",
     ]
 
 
@@ -227,7 +239,8 @@ def luck_text(result: dict) -> list[str]:
         "## Is it luck?",
         "",
         "**Random dates.** We moved the votes to other dates, 500 times. The table shows the share "
-        "of these runs that version 2 beats. Proof needs 95%.",
+        "of these runs that version 2 beats. Below 50% means that the typical random run was "
+        "better than our system. Proof needs 95%.",
         "",
         *table(
             ["", "Group 1", "Group 2", "Group 3"],
@@ -282,6 +295,9 @@ def friction_text(groups: list[Group]) -> list[str]:
         "result. All buys happened at the open of the trading day after the decision.",
         "",
         "## When the limits acted",
+        "",
+        "The month limit stops new buys, but it does not sell. The total limit sells all, waits "
+        "21 trading days, and then counts from the new value. So the full loss can pass 20%.",
         "",
     ]
     if not all(analysis.next_day_only(group) for group in groups):
