@@ -90,7 +90,7 @@ def page_data(period) -> dict:
 
 def text_report(periods: dict) -> str:
     """BACKTEST.md: profit by year and month, win rate, worst drop, and the results against the targets."""
-    lines = ["# Backtest report", "", "Made by `python -m fivevotes report`. Costs are included. All numbers are also in `BACKTEST.json`."]
+    lines = ["# Backtest report, version 1", "", "Made by `python -m fivevotes report`. Costs are included. All numbers are also in `BACKTEST.json`."]
     for title, p in periods.items():
         m, months = p["main"], p["months"]
         met = lambda ok: "met" if ok else "**missed**"
@@ -106,14 +106,48 @@ def text_report(periods: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def v2_text(r: dict) -> str:
+    """The part of BACKTEST.md for version 2."""
+    row = lambda name, n: f"| {name} | {n['yearly']:.1%} | {-n['drawdown']:.1%} | {n['sharpe']:.2f} |"
+    lines = ["", "# Version 2", "", "Three groups of 29 new stocks. The rules were frozen before the download."]
+    for title, key in (("2023 to 2026, the main result", "new_2023_2026"), ("2014 to 2022", "new_2014_2022")):
+        for g, x in enumerate(r[key], 1):
+            m = x["v2"]
+            lines += ["", f"## Group {g}, {title}", "", "| | Profit per year | Worst drop | Sharpe |", "|---|---|---|---|", row("**Version 2**", m), row("Version 1", x["v1"]),
+                      row("Buy and hold", x["hold"]), row("Buy and hold, same money invested", x["hold_same_share"]), "",
+                      f"{m['trades']} trades, {m['win_rate']:.0%} won. The 1% monthly target was reached in {m['month_hits']:.0%} of the months. Worst trade {-m['worst_trade']:.2%} of the account. "
+                      f"Better Sharpe than {x['beats_random']:.0%} of 500 runs with random dates.", "", "| Year | " + " | ".join(x["years"]) + " |", "|---|" + "---|" * len(x["years"]),
+                      "| Version 2 | " + " | ".join(f"{v:.1%}" for v in x["years"].values()) + " |"]
+    return "\n".join(lines) + "\n"
+
+
+def v2_trades() -> None:
+    """trades_v2.csv: every trade of version 2 on the new stocks in 2023 to 2026, with the reason."""
+    from . import v2
+    from .settings import SEALED_PERIOD
+    rows = []
+    for g in range(1, v2.GROUPS + 1):
+        market, facts = v2.load(data.DATA / f"new{g}")
+        lab = v2.Lab2(market, facts, v2.CHOSEN, SEALED_PERIOD, v2.MAIN_V2)
+        names, days = list(market.close.columns), market.close.index
+        for t in lab.test().trades:
+            votes = lab.votes[:, days.get_loc(t["signal"]), names.index(t["stock"])]
+            side = lambda v: " + ".join(n for n, x in zip(v2.CHOSEN, votes) if x == v) or "none"
+            rows.append(dict(group=g, stock=t["stock"], bought=t["bought"].date(), sold=t["sold"].date(), result=f"{t['result']:.2%}", votes=f"{votes.sum():+d}", votes_for=side(1), votes_against=side(-1), sold_because=t["why"]))
+    pd.DataFrame(rows).to_csv(WEB.parent / "trades_v2.csv", index=False)
+
+
 def build() -> None:
     from .seal import RESULT, SEAL
+    from .v2 import RESULT as RESULT_V2
     WEB.mkdir(exist_ok=True)
     read = lambda f: json.loads(f.read_text()) if f.exists() else None
-    out = dict(names=NAMES, reasons=REASONS, open=study(OPEN_PERIOD, note="report"), open_page=page_data(OPEN_PERIOD), seal=read(SEAL), sealed=read(RESULT))
+    out = dict(names=NAMES, reasons=REASONS, open=study(OPEN_PERIOD, note="report"), open_page=page_data(OPEN_PERIOD), seal=read(SEAL), sealed=read(RESULT), v2=read(RESULT_V2))
     if out["sealed"]:
         out["sealed_page"] = page_data(out["sealed"]["period"])
     (WEB / "data.json").write_text(json.dumps(out, separators=(",", ":")))
     (WEB.parent / "BACKTEST.json").write_text(json.dumps(dict(open=out["open"], sealed=out["sealed"]), indent=1) + "\n")
     periods = {"Built on: 2014 to 2022": out["open"]} | ({"Sealed test: 2023 to 2026": out["sealed"]} if out["sealed"] else {})
-    (WEB.parent / "BACKTEST.md").write_text(text_report(periods))
+    (WEB.parent / "BACKTEST.md").write_text(text_report(periods) + (v2_text(out["v2"]) if out["v2"] else ""))
+    if out["v2"]:
+        v2_trades()
