@@ -37,13 +37,15 @@ class Settings:
     calm_normal_days: int = 250
     calm_low: float = 0.9
     calm_high: float = 1.3
-    # 5 Filing heartbeat: surprise 8-K reports against the normal rate of that company.
+    # 5 Filing heartbeat: unplanned 8-K reports against the normal rate of that company.
+    filing_serious_only: bool = False  # True: count only the serious types, and only warn (-1 or 0)
     filing_days: int = 30
     filing_normal_days: int = 730
     filing_size: float = 1.5
     # Position size and stop.
     risk_per_trade: float = 0.01
     stop_in_atr: float = 3.0
+    stop_moves_up: bool = True  # False: the stop stays at the first level, so the votes decide most sales
     atr_days: int = 20
     max_position: float = 0.15
     max_positions: int = 8
@@ -58,6 +60,21 @@ class Settings:
         return hashlib.sha256(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()[:12]
 
 
-MAIN = Settings()
-# Fixed before the first run. The main version stays the main version, whatever the results are.
-VERSIONS = [Settings(buy_at=b, sell_at=s) for b in (2, 3, 4) for s in (0, -1, -2)]
+# 8-K item codes. Planned: earnings and annual votes. Serious: a contract ends, bankruptcy, debt comes due early,
+# restructuring, write-down, delisting notice, new auditor, old accounts not reliable, a leader leaves or arrives.
+PLANNED_ITEMS = {"2.02", "5.07"}
+SERIOUS_ITEMS = {"1.02", "1.03", "2.04", "2.05", "2.06", "3.01", "4.01", "4.02", "5.02"}
+
+# Design 1 was tested first. Its results showed two weak spots: 65% of the filings it counts are routine, and
+# 519 of 559 sales came from the stop and not from the votes. Designs 2 to 4 correct one or both.
+# Choice rule, written before designs 2 to 4 were run: take the highest Sharpe on the open period.
+# If two designs are less than 0.05 apart, take the one with more corrections. Report all four.
+DESIGNS = {
+    "1 first design": Settings(),
+    "2 serious filings": Settings(filing_serious_only=True),
+    "3 votes decide sales": Settings(stop_moves_up=False),
+    "4 both": Settings(filing_serious_only=True, stop_moves_up=False),
+}
+MAIN = DESIGNS["1 first design"]
+# Fixed before the first run. The cut-offs +3 and -1 stay the main ones, whatever the results are.
+VERSIONS = [(b, s) for b in (2, 3, 4) for s in (0, -1, -2)]

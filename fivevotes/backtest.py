@@ -55,15 +55,16 @@ def run(m: Market, score: np.ndarray, rank: np.ndarray, atr: np.ndarray, s: Sett
         # 2. During the day: a stop fills at the stop price, or at the open if the price jumped past it.
         for i in [i for i, p in held.items() if l[t, i] <= p["stop"]]:
             close_position(i, t, min(o[t, i], held[i]["stop"]), "stop")
-        # 3. Close: count the money and move the stops up, never down.
+        # 3. Close: count the money. A moving stop goes up, never down.
         stock_value = sum(p["shares"] * c[t, i] for i, p in held.items())
         if t > first and days[t].month != days[t - 1].month:
             month_start, month_blocked = equity, False
         equity = cash + stock_value
         curve.append(equity)
         invested.append(stock_value / equity)
-        for i, p in held.items():
-            p["stop"] = max(p["stop"], c[t, i] - s.stop_in_atr * atr[t, i])
+        if s.stop_moves_up:
+            for i, p in held.items():
+                p["stop"] = max(p["stop"], c[t, i] - s.stop_in_atr * atr[t, i])
         # 4. Limits.
         if not month_blocked and equity / month_start - 1 <= -s.month_loss_limit:
             month_blocked = True

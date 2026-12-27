@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from .data import Market
-from .settings import Settings
+from .settings import PLANNED_ITEMS, SERIOUS_ITEMS, Settings
 
 NAMES = ["trend", "strength", "dip", "calm", "heartbeat"]
 
@@ -42,12 +42,16 @@ def calm(m: Market, s: Settings) -> pd.DataFrame:
 
 def heartbeat(m: Market, s: Settings) -> pd.DataFrame:
     """A report counts from the day after its filing date, so we never act before the public could read it."""
+    codes = m.filings["items"].str.split(",").map(set)
+    counted = codes.map(lambda c: bool(c & SERIOUS_ITEMS) if s.filing_serious_only else not c & PLANNED_ITEMS)
     days = pd.date_range("2011-06-01", m.close.index[-1])
-    daily = m.filings.groupby(["date", "ticker"]).size().unstack().reindex(index=days, columns=m.close.columns).fillna(0)
+    daily = m.filings[counted].groupby(["date", "ticker"]).size().unstack().reindex(index=days, columns=m.close.columns).fillna(0)
     recent = daily.rolling(s.filing_days).sum().shift(1)
     normal = daily.rolling(s.filing_normal_days).mean().shift(1 + s.filing_days) * s.filing_days
     limit = normal + s.filing_size * np.sqrt(normal)
     recent, limit = recent.where(normal.notna()).reindex(m.close.index), limit.reindex(m.close.index)
+    if s.filing_serious_only:  # one serious report is enough if the company rarely has them; silence is not a reason to buy
+        return _votes(recent, False, (recent >= 1) & (recent >= limit))
     return _votes(recent, recent == 0, (recent >= 2) & (recent >= limit))
 
 

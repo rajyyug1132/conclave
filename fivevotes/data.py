@@ -12,7 +12,6 @@ from .settings import STOCKS
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 FIRST_PRICE_DAY = "2012-01-01"
-SCHEDULED_ITEMS = {"2.02", "5.07"}  # earnings and annual votes: everybody expects these reports
 
 
 @dataclass
@@ -21,7 +20,7 @@ class Market:
     high: pd.DataFrame
     low: pd.DataFrame
     close: pd.DataFrame
-    filings: pd.DataFrame  # one row per surprise 8-K: ticker, date
+    filings: pd.DataFrame  # one row per 8-K report: ticker, date, items
 
     def cut(self, last_day) -> "Market":
         """The market as it was known at the end of last_day."""
@@ -62,7 +61,7 @@ def fetch_filings(ticker: str, last_day: str) -> list[dict]:
                 time.sleep(0.15)  # the SEC permits 10 requests each second
         for page in pages:
             for form, day, items in zip(page["form"], page["filingDate"], page["items"]):
-                if form == "8-K" and "2011-06-01" <= day <= last_day and not SCHEDULED_ITEMS & set(items.split(",")):
+                if form == "8-K" and "2011-06-01" <= day <= last_day:
                     rows.append({"ticker": ticker, "date": day, "company": main["name"], "items": items})
     return rows
 
@@ -80,5 +79,5 @@ def fetch(last_day: str) -> None:
 
 def load() -> Market:
     prices = pd.read_csv(DATA / "prices.csv", header=[0, 1], index_col=0, parse_dates=True)
-    filings = pd.read_csv(DATA / "filings.csv", parse_dates=["date"])
+    filings = pd.read_csv(DATA / "filings.csv", parse_dates=["date"], dtype={"items": str}, keep_default_na=False)
     return Market(*(prices.xs(f, axis=1, level=1)[list(STOCKS)] for f in ("open", "high", "low", "close")), filings)

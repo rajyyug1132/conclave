@@ -7,7 +7,7 @@ from fivevotes.backtest import run
 from fivevotes.data import Market
 from fivevotes.experiments import Lab
 from fivevotes.factors import all_votes
-from fivevotes.settings import Settings, STOCKS
+from fivevotes.settings import DESIGNS, STOCKS, Settings
 
 PERIOD = ("2014-01-02", "2017-12-29")
 
@@ -19,15 +19,17 @@ def market() -> Market:
     close = pd.DataFrame(100 * np.exp(np.cumsum(rng.normal(0.0003, 0.015, (len(days), len(names))), axis=0)), days, names)
     opened = close.shift(1).fillna(100) * (1 + rng.normal(0, 0.004, close.shape))
     top, bottom = np.maximum(opened, close), np.minimum(opened, close)
-    filings = pd.DataFrame({"ticker": rng.choice(names, 2500), "date": rng.choice(pd.bdate_range("2011-06-01", "2017-12-29"), 2500)})
+    filings = pd.DataFrame({"ticker": rng.choice(names, 2500), "date": rng.choice(pd.bdate_range("2011-06-01", "2017-12-29"), 2500),
+                            "items": rng.choice(["2.02,9.01", "8.01,9.01", "5.02", "5.07", "2.06"], 2500)})
     return Market(opened, top * 1.004, bottom * 0.996, close, filings)
 
 
-def test_time_travel(market):
+@pytest.mark.parametrize("settings", DESIGNS.values(), ids=DESIGNS)
+def test_time_travel(market, settings):
     """Votes on a day must be the same if the future does not exist yet."""
-    full = all_votes(market, Settings())
+    full = all_votes(market, settings)
     for day in np.random.default_rng(2).choice(market.close.index[600:], 15, replace=False):
-        for name, table in all_votes(market.cut(day), Settings()).items():
+        for name, table in all_votes(market.cut(day), settings).items():
             assert table.iloc[-1].equals(full[name].loc[day]), (name, day)
 
 
@@ -48,7 +50,7 @@ def test_never_borrows_and_respects_sizes(market):
 def _one_stock(prices):
     days = pd.bdate_range("2020-01-01", periods=len(prices))
     o, h, l, c = (pd.DataFrame({"A": [p[k] for p in prices]}, days, dtype=float) for k in range(4))
-    return Market(o, h, l, c, pd.DataFrame(columns=["ticker", "date"])), days
+    return Market(o, h, l, c, pd.DataFrame(columns=["ticker", "date", "items"])), days
 
 
 def test_trade_at_next_open_with_cost_and_gap_stop():

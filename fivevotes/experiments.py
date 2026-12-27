@@ -10,7 +10,7 @@ import pandas as pd
 from .backtest import Result, average_true_range, run
 from .data import Market
 from .factors import NAMES, all_votes, strength_rank
-from .settings import MAIN, VERSIONS, Settings
+from .settings import MAIN, Settings
 
 LOG = Path(__file__).resolve().parent.parent / "runs.log"
 
