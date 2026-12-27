@@ -60,7 +60,7 @@ function goTo(date) {
 
 // On a small screen, the reasons are below the board.
 function scrollToReasons() {
-  if (matchMedia("(max-width: 1080px)").matches) byId("detail").scrollIntoView();
+  if (matchMedia("(max-width: 1180px)").matches) byId("detail").scrollIntoView();
 }
 
 // Open one stock on one day from another page.

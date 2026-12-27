@@ -61,7 +61,7 @@ footer { margin-top: 20px; font-size: 0.8125rem; color: var(--soft); }
 
 /* Controls */
 .more, .button { align-self: start; }
-.choice { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--card); }
+.choice { flex-shrink: 0; display: inline-flex; padding: 4px; border-radius: 12px; background: var(--card); }
 .choice button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: none; color: var(--soft); font-weight: 550; white-space: nowrap; transition: background 0.15s; }
 .choice button:hover { color: var(--text); }
 .choice button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
@@ -181,7 +181,7 @@ th:last-child, td:last-child { padding-right: 0; }
 #sealAfter { display: grid; gap: 16px; outline: 0; }
 #sealedText { margin-bottom: 16px; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .split, .thirds { grid-template-columns: minmax(0, 1fr); }
   #detail { position: static; }
 }
@@ -198,7 +198,8 @@ th:last-child, td:last-child { padding-right: 0; }
   .figures div:nth-child(3) { border-left: 0; }
   .figures div:nth-child(n + 3) { border-top: 1px solid #1c6248; }
   .figures dd { font-size: 1.625rem; }
-  .choice, .choice button { flex: 1; }
+  .choice { flex: 1 1 100%; }
+  .choice button { flex: 1; }
   .choice button { padding: 0 8px; }
   .chart.tall { flex-basis: 290px; }
   #detail { scroll-margin-top: 14px; }
@@ -214,5 +215,9 @@ th:last-child, td:last-child { padding-right: 0; }
   #groups th:first-child, #groups td:first-child { padding-left: 0; }
   #board { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   #envelope { min-height: 230px; }
+}
+@media (max-width: 350px) {
+  table { font-size: 0.8125rem; }
+  th { font-size: 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
