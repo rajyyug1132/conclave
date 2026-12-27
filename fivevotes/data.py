@@ -50,9 +50,9 @@ def fetch_prices(ticker: str, last_day: str) -> pd.DataFrame:
     return table.mul(ratio, axis=0)
 
 
-def fetch_filings(ticker: str, last_day: str) -> list[dict]:
+def fetch_filings(ticker: str, last_day: str, companies: list[int] | None = None) -> list[dict]:
     rows = []
-    for company in STOCKS[ticker]:
+    for company in companies or STOCKS[ticker]:
         main = _get(f"https://data.sec.gov/submissions/CIK{company:010d}.json")
         pages = [main["filings"]["recent"]]
         for page in main["filings"]["files"]:
@@ -77,7 +77,8 @@ def fetch(last_day: str) -> None:
     pd.DataFrame(filings).drop_duplicates().to_csv(DATA / "filings.csv", index=False)
 
 
-def load() -> Market:
-    prices = pd.read_csv(DATA / "prices.csv", header=[0, 1], index_col=0, parse_dates=True)
-    filings = pd.read_csv(DATA / "filings.csv", parse_dates=["date"], dtype={"items": str}, keep_default_na=False)
-    return Market(*(prices.xs(f, axis=1, level=1)[list(STOCKS)] for f in ("open", "high", "low", "close")), filings)
+def load(folder: Path | None = None) -> Market:
+    folder = folder or DATA
+    prices = pd.read_csv(folder / "prices.csv", header=[0, 1], index_col=0, parse_dates=True)
+    filings = pd.read_csv(folder / "filings.csv", parse_dates=["date"], dtype={"items": str}, keep_default_na=False)
+    return Market(*(prices.xs(f, axis=1, level=1) for f in ("open", "high", "low", "close")), filings)
