@@ -74,7 +74,7 @@ Python 3.12 or newer. We used 3.13.
 
 ```bash
 pip install -r requirements.txt
-python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 9 minutes)
+python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 10 minutes)
 ```
 
 Or one step at a time:

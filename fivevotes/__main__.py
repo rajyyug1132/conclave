@@ -1,6 +1,6 @@
 """Commands: python -m fivevotes [command]
 
-all                do every step: download, sealed tests again, reports, tests (about 9 minutes)
+all                do every step: download, sealed tests again, reports, tests (about 10 minutes)
 fetch              download prices and SEC filing dates of the 29 old stocks
 test               run version 1 on 2014 to 2022, with all four designs
 explain STOCK DAY  show the five values and votes, for example: explain COF 2026-12-11
