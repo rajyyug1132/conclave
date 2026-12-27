@@ -88,6 +88,24 @@ def page_data(period) -> dict:
                      result=round(t["result"], 4), why=t["why"], votes=[int(lab.votes[k, row[t["signal"]], names.index(t["stock"])]) for k in range(5)]) for t in main.trades])
 
 
+def text_report(periods: dict) -> str:
+    """BACKTEST.md: profit by year and month, win rate, worst drop, and the results against the targets."""
+    lines = ["# Backtest report", "", "Made by `python -m fivevotes report`. Costs are included. All numbers are also in `BACKTEST.json`."]
+    for title, p in periods.items():
+        m, months = p["main"], p["months"]
+        met = lambda ok: "met" if ok else "**missed**"
+        lines += ["", f"## {title}", "", "| Target or limit | Rule | Result | |", "|---|---|---|---|",
+                  f"| Monthly profit | {MAIN.month_target:.0%} | reached in {m['month_hits']:.0%} of {m['months']} months; average month {np.mean(list(months.values())):.2%} | {met(np.mean(list(months.values())) >= MAIN.month_target)} |",
+                  f"| Loss on one trade | {MAIN.risk_per_trade:.0%} of the account | worst {-m['worst_trade']:.2%} | {met(-m['worst_trade'] <= MAIN.risk_per_trade)} |",
+                  f"| Loss in one month | no new buys after {MAIN.month_loss_limit:.0%} | worst month {-m['worst_month']:.1%}; the rule stopped new buys {p['limit_events']} times | |",
+                  f"| Total loss | sell all at {MAIN.total_loss_limit:.0%} | worst drop {-m['drawdown']:.1%} | {met(-m['drawdown'] <= MAIN.total_loss_limit)} |",
+                  "", f"{m['trades']} trades, {m['win_rate']:.0%} won. Average win {m['average_win']:.1%}, average loss {m['average_loss']:.1%}, average time {m['days_held']:.0f} days.",
+                  "", "| Year | Five Votes | Buy and hold | " + " | ".join("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()) + " |", "|" + "---|" * 15]
+        for y, v in p["years"].items():
+            lines.append(f"| {y} | **{v:.1%}** | {p['hold_years'][y]:.1%} | " + " | ".join(f"{months[f'{y}-{k:02d}']:.1%}" for k in range(1, 13)) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def build() -> None:
     from .seal import RESULT, SEAL
     WEB.mkdir(exist_ok=True)
@@ -97,3 +115,5 @@ def build() -> None:
         out["sealed_page"] = page_data(out["sealed"]["period"])
     (WEB / "data.json").write_text(json.dumps(out, separators=(",", ":")))
     (WEB.parent / "BACKTEST.json").write_text(json.dumps(dict(open=out["open"], sealed=out["sealed"]), indent=1) + "\n")
+    periods = {"Built on: 2014 to 2022": out["open"]} | ({"Sealed test: 2023 to 2026": out["sealed"]} if out["sealed"] else {})
+    (WEB.parent / "BACKTEST.md").write_text(text_report(periods))

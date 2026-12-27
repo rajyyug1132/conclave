@@ -47,7 +47,7 @@ The filing heartbeat uses only the **date** of each report, and it counts from t
 | Months at the 1% target | 50% | 55% | 44% | 60% |
 | Worst trade, share of the account | -1.76% | | -1.32% | |
 
-**The system failed its real test.** On the first period it seemed to protect money. On the unseen period it made much less profit than buy and hold, with almost the same worst drop. We would not trade it. `BACKTEST.json` has all numbers, with the profit of each month and year.
+**The system failed its real test.** On the first period it seemed to protect money. On the unseen period it made much less profit than buy and hold, with almost the same worst drop. We would not trade it. **[BACKTEST.md](BACKTEST.md)** shows the profit of each month and year, and the result against each target.
 
 ## How we tried to prove ourselves wrong
 
