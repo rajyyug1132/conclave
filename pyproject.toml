@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 100
+# These files are under the two seals. One changed character would break the fingerprint.
+extend-exclude = [
+    "fivevotes/settings.py",
+    "fivevotes/factors.py",
+    "fivevotes/backtest.py",
+    "fivevotes/experiments.py",
+    "fivevotes/v2.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4"]
