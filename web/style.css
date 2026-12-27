@@ -143,7 +143,7 @@ th:last-child, td:last-child { padding-right: 0; }
 #smallBoard button { min-height: 32px; padding: 0; border: 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600; transition: transform 0.15s; }
 #smallBoard button:hover { transform: translateY(-2px); }
 .bar .more { min-height: 40px; margin: 0; }
-.limits td { padding-top: 20px; padding-bottom: 20px; }
+.limits td { padding-top: 18px; padding-bottom: 18px; white-space: normal; }
 .limits td:nth-child(3) { font-weight: 650; }
 
 /* Version 1 */

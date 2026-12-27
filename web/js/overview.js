@@ -79,7 +79,7 @@ function riskLimits(limits, result, reached) {
   const rows = [
     [
       "Loss on one trade",
-      `${whole(limits.risk_per_trade)} of the account`,
+      whole(limits.risk_per_trade),
       percent(-result.worst_trade, 2),
       "Position size and stop",
     ],
@@ -106,7 +106,7 @@ function riskLimits(limits, result, reached) {
   byId("limits").innerHTML =
     head + rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("");
   byId("limitsNote").textContent =
-    "The system acts after a limit is reached, so a loss can go past it. We never borrow, and we never sell short.";
+    "Percentages are of the account. The system acts after a limit is reached, so a loss can go past it. We never borrow, and we never sell short.";
 }
 
 export function overview(data, version, openDecision) {
