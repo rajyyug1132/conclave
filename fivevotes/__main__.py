@@ -4,6 +4,7 @@ fetch              download prices and SEC filing dates of the 29 old stocks
 test               run version 1 on 2014 to 2022, with all four designs
 explain STOCK DAY  show the five votes of version 1, for example: explain BA 2020-02-28
 open               run the sealed test of version 1 again
+v2-factors         show the score of each of the ten factors alone, 2014 to 2022
 v2-open            show the saved result of version 2
 v2-repeat          download the 87 new stocks and run version 2 again
 report             write BACKTEST.md, BACKTEST.json, trades_v2.csv and web/data.json
@@ -45,6 +46,19 @@ def explain(stock: str, day: str) -> None:
     print(page.reason(votes))
 
 
+def v2_factors() -> None:
+    """How the five factors of version 2 were chosen. The data stops at the end of 2022."""
+    v2.fetch_old_facts()
+    market, facts = v2.load(data.DATA)
+    last_day = OPEN_PERIOD[1]
+    market, facts = market.cut(last_day), facts[facts.date <= last_day]
+    votes = v2.candidates(market, facts)
+    scores = {name: v2.t_value(v2.alone(market, vote, OPEN_PERIOD)) for name, vote in votes.items()}
+    chosen = v2.choose(votes, scores, OPEN_PERIOD)
+    for name in sorted(scores, key=scores.get, reverse=True):
+        print(f"{name:16s} {scores[name]:+.2f}{'   kept' if name in chosen else ''}")
+
+
 def v2_open() -> None:
     for group, result in enumerate(v2.open_new()["new_2023_2026"], 1):
         show(f"group {group}: version 2", result["v2"])
@@ -76,6 +90,8 @@ def main(args: list[str]) -> None:
             explain(stock.upper(), day)
         case ["open"]:
             show("sealed period", seal.open_seal()["main"])
+        case ["v2-factors"]:
+            v2_factors()
         case ["v2-open"]:
             v2_open()
         case ["v2-repeat"]:

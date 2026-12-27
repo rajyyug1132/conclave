@@ -35,7 +35,7 @@ export function sealedTest(data) {
       frozen,
       `Rules frozen. Fingerprints: <code>${settings}</code> (settings) and <code>${code}</code> (code)`,
     ],
-    ["2026-12-27T15:09", "Seal published on Vercel, as proof of the time"],
+    ["2026-12-27T15:09", "Seal published on Vercel. The time stamp is in our account"],
     [data.sealed.opened_at, "Prices downloaded, and the test run one time"],
   ];
   byId("sealSteps").innerHTML = steps

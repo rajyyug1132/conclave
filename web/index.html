@@ -27,8 +27,8 @@
     <section class="page" id="overview" hidden>
       <header class="top">
         <div>
-          <h1>Version 2 on 87 stocks that it had never seen</h1>
-          <p>Every day, five factors vote on each stock: buy, sell or stay out. We froze the rules first, then tested 2023 to 2026 one time.</p>
+          <h1>Five factors vote on each stock: buy, sell or stay out</h1>
+          <p>This is version 2 of the system. We froze its rules, and then tested it one time on 87 US stocks that it had never seen, 2023 to 2026. It fell less than buy and hold, and it also earned less.</p>
         </div>
         <div class="choice" id="group" role="group" aria-label="Group of new stocks"></div>
       </header>
@@ -41,10 +41,15 @@
         <article class="card">
           <h2>What did the test prove?</h2>
           <ul class="checks" id="checks"></ul>
-          <p class="note">Version 2 is better than version 1. It is not proof that the votes can predict prices, so we would not trade it.</p>
+          <p class="note">The votes are not proven to predict prices, so we would not trade this system.</p>
         </article>
       </div>
       <div class="split">
+        <article class="card">
+          <h2>How it decides</h2>
+          <div class="scroll"><table class="words" id="factors"></table></div>
+          <p class="note" id="factorsNote"></p>
+        </article>
         <article class="card">
           <div class="bar">
             <h2 id="smallBoardTitle"></h2>
@@ -53,10 +58,17 @@
           <div id="smallBoard"></div>
           <p class="note">Mint means more votes for, and red means more votes against. Select a stock to see its reasons.</p>
         </article>
+      </div>
+      <div class="split">
         <article class="card">
           <h2>Risk limits</h2>
           <div class="scroll"><table class="limits" id="limits"></table></div>
           <p class="note" id="limitsNote"></p>
+        </article>
+        <article class="card">
+          <h2>The price of lower risk</h2>
+          <div class="scroll"><table class="limits" id="price"></table></div>
+          <p class="note" id="priceNote"></p>
         </article>
       </div>
       <div class="split">

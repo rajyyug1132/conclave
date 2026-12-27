@@ -1,5 +1,6 @@
 [tool.ruff]
 line-length = 100
+target-version = "py312"
 # These files are under the two seals. One changed character would break the fingerprint.
 extend-exclude = [
     "fivevotes/settings.py",

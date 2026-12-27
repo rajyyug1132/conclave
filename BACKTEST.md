@@ -1,49 +1,30 @@
-# Backtest report, version 1
+# Backtest report
 
-Made by `python -m fivevotes report`. Costs are included. All numbers are also in `BACKTEST.json`.
+Made by `python -m fivevotes report`. Costs are included. No real money.
 
-## Built on: 2014 to 2022
+## Main result: version 2 on 87 new stocks, 2023 to 2026
 
-| Target or limit | Rule | Result |  |
-| --- | --- | --- | --- |
-| Monthly profit | 1% | reached in 50% of 108 months; average month 0.68% | **missed** |
-| Loss on one trade | 1% of the account | worst 1.76% | **missed** |
-| Loss in one month | no new buys after 3% | worst month 6.3%; the rule stopped new buys 27 times |  |
-| Total loss | sell all at 15% | worst drop 13.3% | met |
+| Group |  | Profit per year | Worst drop | Worst month | Sharpe | In stocks |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Version 2** | 9.1% | 7.1% | 3.7% | 1.10 | 57% |
+| 1 | Buy and hold | 18.1% | 18.6% | 6.0% | 1.22 | 100% |
+| 1 | Same money* | 10.3% | 11.0% | 3.5% | 1.22 | 57% |
+| 2 | **Version 2** | 6.0% | 9.2% | 4.6% | 0.73 | 64% |
+| 2 | Buy and hold | 14.4% | 15.8% | 5.7% | 1.05 | 100% |
+| 2 | Same money* | 9.2% | 10.3% | 3.7% | 1.05 | 64% |
+| 3 | **Version 2** | 12.8% | 21.3% | 6.4% | 0.84 | 55% |
+| 3 | Buy and hold | 25.7% | 35.2% | 8.8% | 1.08 | 100% |
+| 3 | Same money* | 14.3% | 20.7% | 4.9% | 1.08 | 55% |
 
-560 trades, 42% won. Average win 7.4%, average loss -3.5%, average time 35 days.
+*Buy and hold with the same share of the money in stocks as version 2. The rest is cash.
 
-| Year | Version 1 | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2014 | **3.2%** | 12.1% | -4.4% | 8.5% | -0.4% | -0.7% | 1.4% | 1.7% | -1.8% | 4.4% | -0.9% | -4.5% | 2.0% | -1.4% |
-| 2015 | **-1.4%** | 3.8% | -3.7% | 3.7% | -0.6% | -2.4% | 2.4% | 0.6% | 2.7% | -5.5% | -0.2% | 5.2% | -3.4% | 0.3% |
-| 2016 | **2.1%** | 14.2% | -5.4% | -0.3% | 6.0% | -1.4% | -0.1% | 3.0% | 0.2% | -2.5% | 0.8% | -3.3% | 4.3% | 1.3% |
-| 2017 | **30.6%** | 24.8% | 2.4% | 4.1% | -3.1% | 1.8% | -2.7% | 3.1% | 4.8% | 1.3% | 0.7% | 7.4% | 4.9% | 2.7% |
-| 2018 | **4.3%** | 1.0% | 5.7% | -5.7% | -1.8% | 1.1% | 1.2% | 1.3% | 1.7% | 3.3% | 3.9% | -3.1% | 2.2% | -4.8% |
-| 2019 | **17.3%** | 25.9% | 2.5% | 5.1% | 1.0% | 3.8% | -2.7% | 6.0% | 1.9% | -5.3% | 1.0% | -0.8% | 1.9% | 2.2% |
-| 2020 | **10.1%** | 8.2% | 0.5% | -6.3% | -1.2% | 0.0% | 1.0% | -1.7% | 0.7% | 6.0% | 0.4% | -2.7% | 9.5% | 4.3% |
-| 2021 | **10.2%** | 24.6% | -4.2% | 6.0% | 3.1% | 1.2% | 3.1% | -2.7% | -5.3% | 1.2% | -4.6% | 7.7% | 0.6% | 4.6% |
-| 2022 | **-3.1%** | -7.2% | -2.2% | 1.6% | 3.3% | -1.3% | 2.8% | -2.8% | -0.4% | -3.7% | -4.4% | 4.3% | 2.8% | -2.7% |
+**What we gave up, and what we got.** Version 2 made less profit than buy and hold. Its worst drop and its worst month were smaller, in all three groups. The main reason is the size of the positions. One trade can lose about 1% of the account, and the stop is far away, so each position is small. Only 55% to 64% of the money was in stocks. The cash missed a strong market, and it also missed the falls.
 
-## Sealed test: 2023 to 2026
+**What this does not mean.** Version 2 has a better Sharpe than buy and hold in 0 of 3 groups, so it did not pay better for the risk that it took. Buy and hold with the same money in stocks had a smaller worst month in all three groups. So the smaller falls come from small positions, and not from good timing: 21.8% to 99.8% of the runs with votes on random dates had a smaller worst drop than version 2.
 
-| Target or limit | Rule | Result |  |
-| --- | --- | --- | --- |
-| Monthly profit | 1% | reached in 44% of 48 months; average month 0.49% | **missed** |
-| Loss on one trade | 1% of the account | worst 1.32% | **missed** |
-| Loss in one month | no new buys after 3% | worst month 6.2%; the rule stopped new buys 15 times |  |
-| Total loss | sell all at 15% | worst drop 14.7% | met |
+The code does not calculate volatility or Sortino, so we do not state them.
 
-306 trades, 43% won. Average win 7.3%, average loss -4.6%, average time 31 days.
-
-| Year | Version 1 | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2023 | **2.2%** | 12.9% | -1.7% | -3.0% | -2.4% | -0.1% | -2.5% | 4.9% | 1.9% | -0.5% | -3.8% | -0.4% | 6.5% | 4.2% |
-| 2024 | **19.3%** | 18.3% | 3.2% | 6.6% | 5.1% | -2.4% | 3.4% | -2.0% | 7.4% | 3.2% | 0.1% | -4.1% | 4.4% | -6.2% |
-| 2025 | **5.0%** | 28.1% | 9.5% | 1.4% | -5.9% | -6.1% | 1.6% | -2.0% | -0.6% | 1.1% | 3.1% | -0.4% | 5.0% | -1.0% |
-| 2026 | **-4.4%** | 14.6% | 3.9% | 4.6% | -3.2% | -2.4% | 0.3% | 0.2% | -0.2% | 1.1% | -5.6% | 2.0% | -0.0% | -4.6% |
-
-# Version 2
+# Version 2: each group
 
 Three groups of 29 new stocks. The rules were frozen before the download.
 
@@ -136,3 +117,48 @@ Three groups of 29 new stocks. The rules were frozen before the download.
 | Year | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Version 2 | 4.3% | -10.5% | 7.1% | 24.9% | -1.5% | 14.6% | -2.6% | 18.4% | -10.2% |
+
+# Version 1: the first system
+
+It failed its sealed test. All its numbers are also in `BACKTEST.json`.
+
+## Built on: 2014 to 2022
+
+| Target or limit | Rule | Result |  |
+| --- | --- | --- | --- |
+| Monthly profit | 1% | reached in 50% of 108 months; average month 0.68% | **missed** |
+| Loss on one trade | 1% of the account | worst 1.76% | **missed** |
+| Loss in one month | no new buys after 3% | worst month 6.3%; the rule stopped new buys 27 times |  |
+| Total loss | sell all at 15% | worst drop 13.3% | met |
+
+560 trades, 42% won. Average win 7.4%, average loss -3.5%, average time 35 days.
+
+| Year | Version 1 | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2014 | **3.2%** | 12.1% | -4.4% | 8.5% | -0.4% | -0.7% | 1.4% | 1.7% | -1.8% | 4.4% | -0.9% | -4.5% | 2.0% | -1.4% |
+| 2015 | **-1.4%** | 3.8% | -3.7% | 3.7% | -0.6% | -2.4% | 2.4% | 0.6% | 2.7% | -5.5% | -0.2% | 5.2% | -3.4% | 0.3% |
+| 2016 | **2.1%** | 14.2% | -5.4% | -0.3% | 6.0% | -1.4% | -0.1% | 3.0% | 0.2% | -2.5% | 0.8% | -3.3% | 4.3% | 1.3% |
+| 2017 | **30.6%** | 24.8% | 2.4% | 4.1% | -3.1% | 1.8% | -2.7% | 3.1% | 4.8% | 1.3% | 0.7% | 7.4% | 4.9% | 2.7% |
+| 2018 | **4.3%** | 1.0% | 5.7% | -5.7% | -1.8% | 1.1% | 1.2% | 1.3% | 1.7% | 3.3% | 3.9% | -3.1% | 2.2% | -4.8% |
+| 2019 | **17.3%** | 25.9% | 2.5% | 5.1% | 1.0% | 3.8% | -2.7% | 6.0% | 1.9% | -5.3% | 1.0% | -0.8% | 1.9% | 2.2% |
+| 2020 | **10.1%** | 8.2% | 0.5% | -6.3% | -1.2% | 0.0% | 1.0% | -1.7% | 0.7% | 6.0% | 0.4% | -2.7% | 9.5% | 4.3% |
+| 2021 | **10.2%** | 24.6% | -4.2% | 6.0% | 3.1% | 1.2% | 3.1% | -2.7% | -5.3% | 1.2% | -4.6% | 7.7% | 0.6% | 4.6% |
+| 2022 | **-3.1%** | -7.2% | -2.2% | 1.6% | 3.3% | -1.3% | 2.8% | -2.8% | -0.4% | -3.7% | -4.4% | 4.3% | 2.8% | -2.7% |
+
+## Sealed test: 2023 to 2026
+
+| Target or limit | Rule | Result |  |
+| --- | --- | --- | --- |
+| Monthly profit | 1% | reached in 44% of 48 months; average month 0.49% | **missed** |
+| Loss on one trade | 1% of the account | worst 1.32% | **missed** |
+| Loss in one month | no new buys after 3% | worst month 6.2%; the rule stopped new buys 15 times |  |
+| Total loss | sell all at 15% | worst drop 14.7% | met |
+
+306 trades, 43% won. Average win 7.3%, average loss -4.6%, average time 31 days.
+
+| Year | Version 1 | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2023 | **2.2%** | 12.9% | -1.7% | -3.0% | -2.4% | -0.1% | -2.5% | 4.9% | 1.9% | -0.5% | -3.8% | -0.4% | 6.5% | 4.2% |
+| 2024 | **19.3%** | 18.3% | 3.2% | 6.6% | 5.1% | -2.4% | 3.4% | -2.0% | 7.4% | 3.2% | 0.1% | -4.1% | 4.4% | -6.2% |
+| 2025 | **5.0%** | 28.1% | 9.5% | 1.4% | -5.9% | -6.1% | 1.6% | -2.0% | -0.6% | 1.1% | 3.1% | -0.4% | 5.0% | -1.0% |
+| 2026 | **-4.4%** | 14.6% | 3.9% | 4.6% | -3.2% | -2.4% | 0.3% | 0.2% | -0.2% | 1.1% | -5.6% | 2.0% | -0.0% | -4.6% |

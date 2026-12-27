@@ -79,7 +79,7 @@ def test_trade_at_next_open_with_cost_and_gap_stop():
         ]
     )
     score = np.array([[3], [0], [0], [0], [0]])
-    s = Settings(max_position=0.15, risk_per_trade=0.01, stop_in_atr=3)
+    s = Settings(buy_at=3, max_position=0.15, risk_per_trade=0.01, stop_in_atr=3)
     result = run(m, score, np.ones((5, 1)), np.full((5, 1), 2.0), s, (days[0], days[-1]))
     (trade,) = result.trades
     assert (

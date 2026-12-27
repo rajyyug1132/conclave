@@ -143,8 +143,11 @@ th:last-child, td:last-child { padding-right: 0; }
 #smallBoard button { min-height: 32px; padding: 0; border: 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600; transition: transform 0.15s; }
 #smallBoard button:hover { transform: translateY(-2px); }
 .bar .more { min-height: 40px; margin: 0; }
-.limits td { padding-top: 18px; padding-bottom: 18px; white-space: normal; }
-.limits td:nth-child(3) { font-weight: 650; }
+.limits td { padding-top: 14px; padding-bottom: 14px; white-space: normal; }
+#limits td:nth-child(3) { font-weight: 650; }
+.words td, .words th { white-space: normal; text-align: left; vertical-align: top; }
+.words td { padding-top: 14px; padding-bottom: 14px; }
+.words td:first-child { font-weight: 600; }
 
 /* Version 1 */
 .switch { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }

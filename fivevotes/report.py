@@ -150,13 +150,65 @@ def month_rows(result: dict) -> list[list[str]]:
     return rows
 
 
+def between(values: list[float], digits: int = 1) -> str:
+    return f"{min(values):.{digits}%} to {max(values):.{digits}%}"
+
+
+def summary_text(result: dict) -> list[str]:
+    """The main result of version 2, and what the lower risk cost."""
+    groups = result["new_2023_2026"]
+    names = {"**Version 2**": "v2", "Buy and hold": "hold", "Same money*": "hold_same_share"}
+    rows = [
+        [
+            str(number),
+            name,
+            f"{group[key]['yearly']:.1%}",
+            f"{-group[key]['drawdown']:.1%}",
+            f"{-group[key]['worst_month']:.1%}",
+            f"{group[key]['sharpe']:.2f}",
+            "100%" if key == "hold" else f"{group['v2']['invested']:.0%}",
+        ]
+        for number, group in enumerate(groups, 1)
+        for name, key in names.items()
+    ]
+    head = ["Group", "", "Profit per year", "Worst drop", "Worst month", "Sharpe", "In stocks"]
+    invested = between([group["v2"]["invested"] for group in groups], 0)
+    luckier = between([1 - group["beats_random_drop"] for group in groups], 1)
+    better = sum(group["v2"]["sharpe"] > group["hold"]["sharpe"] for group in groups)
+    return [
+        "# Backtest report",
+        "",
+        "Made by `python -m fivevotes report`. Costs are included. No real money.",
+        "",
+        "## Main result: version 2 on 87 new stocks, 2023 to 2026",
+        "",
+        *table(head, rows),
+        "",
+        "*Buy and hold with the same share of the money in stocks as version 2. The rest is cash.",
+        "",
+        "**What we gave up, and what we got.** Version 2 made less profit than buy and hold. Its "
+        "worst drop and its worst month were smaller, in all three groups. The main reason is the "
+        "size of the positions. One trade can lose about 1% of the account, and the stop is far "
+        f"away, so each position is small. Only {invested} of the money was in stocks. The cash "
+        "missed a strong market, and it also missed the falls.",
+        "",
+        "**What this does not mean.** Version 2 has a better Sharpe than buy and hold in "
+        f"{better} of 3 groups, so it did not pay better for the risk that it took. Buy and hold "
+        "with the same money in stocks had a smaller worst month in all three groups. So the "
+        f"smaller falls come from small positions, and not from good timing: {luckier} of the "
+        "runs with votes on random dates had a smaller worst drop than version 2.",
+        "",
+        "The code does not calculate volatility or Sortino, so we do not state them.",
+    ]
+
+
 def version1_text(periods: dict) -> list[str]:
     """Profit by year and month, win rate, worst drop, and the results against the targets."""
     lines = [
-        "# Backtest report, version 1",
         "",
-        "Made by `python -m fivevotes report`. Costs are included. "
-        "All numbers are also in `BACKTEST.json`.",
+        "# Version 1: the first system",
+        "",
+        "It failed its sealed test. All its numbers are also in `BACKTEST.json`.",
     ]
     for title, result in periods.items():
         main = result["main"]
@@ -181,7 +233,7 @@ def version2_text(result: dict) -> list[str]:
 
     lines = [
         "",
-        "# Version 2",
+        "# Version 2: each group",
         "",
         "Three groups of 29 new stocks. The rules were frozen before the download.",
     ]
@@ -224,7 +276,8 @@ def build() -> None:
     periods = {"Built on: 2014 to 2022": built}
     if sealed:
         periods["Sealed test: 2023 to 2026"] = sealed
-    text = version1_text(periods) + (version2_text(second) if second else [])
+    text = summary_text(second) + version2_text(second) if second else []
+    text += version1_text(periods)
     (ROOT / "BACKTEST.md").write_text("\n".join(text) + "\n")
     numbers_only = {"open": built, "sealed": sealed}
     (ROOT / "BACKTEST.json").write_text(json.dumps(numbers_only, indent=1) + "\n")

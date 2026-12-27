@@ -1,3 +1,5 @@
 data/
 __pycache__/
 .pytest_cache/
+LIVE_DEFENSE.md
+.ruff_cache/

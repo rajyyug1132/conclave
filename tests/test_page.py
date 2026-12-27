@@ -1,6 +1,7 @@
 import numpy as np
 
 from fivevotes.page import decision, pack, reason
+from fivevotes.settings import MAIN
 
 
 def test_packed_votes_can_be_read_again():
@@ -16,7 +17,9 @@ def test_packed_votes_can_be_read_again():
 
 
 def test_decision_follows_the_total():
-    assert [decision(n) for n in (-1, 0, 2, 3)] == ["SELL", "STAY OUT", "STAY OUT", "BUY"]
+    buy, sell = MAIN.buy_at, MAIN.sell_at
+    assert [decision(n) for n in (buy, buy - 1)] == ["BUY", "STAY OUT"]
+    assert [decision(n) for n in (sell + 1, sell)] == ["STAY OUT", "SELL"]
 
 
 def test_reason_names_both_sides():

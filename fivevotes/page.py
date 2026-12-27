@@ -162,16 +162,19 @@ def version1(period) -> dict:
 # ---- Version 2 ----
 
 
-def limits_reached(result: Result) -> dict:
-    """How often each limit stopped the system, and the most stocks that it held on one day."""
+def risk_used(result: Result) -> dict:
+    """How often each limit stopped the system, and how much of the money it used."""
     held = [
         sum(t["bought"] <= day < t["sold"] for t in result.trades) for day in result.equity.index
     ]
+    sizes = [t["account"] / t["result"] for t in result.trades]  # share of the account at the buy
     texts = [text for _, text in result.events]
     return {
         "month": sum("month" in text for text in texts),
         "total": sum("total" in text for text in texts),
         "stocks": max(held),
+        "average_stocks": round(float(np.mean(held)), 1),
+        "average_size": round(float(np.mean(sizes)), 3),
     }
 
 
@@ -229,7 +232,7 @@ def version2() -> dict:
             {name: curve(equity) for name, equity in equities.items()}
             | {
                 "stocks": list(market.close.columns),
-                "reached": limits_reached(result),
+                "reached": risk_used(result),
                 "years": {name: plain(year_returns(e)) for name, e in equities.items()},
             }
         )

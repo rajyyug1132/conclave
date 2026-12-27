@@ -2,6 +2,7 @@
 import { byId, capital, choice, COLORS, mark, percent, signed } from "./format.js";
 import { barChart, lineChart } from "./charts.js";
 import { START } from "./decisions.js";
+import { priceOfRisk, riskLimits } from "./risk.js";
 import { ranking, tileStyle } from "./votes.js";
 
 const NAMES = { v2: "Version 2", v1: "Version 1", hold: "Buy and hold" };
@@ -11,8 +12,8 @@ function figures(result) {
   const rows = [
     ["Profit per year", percent(v2.yearly), `Buy and hold ${percent(hold.yearly)}`],
     ["Worst drop", percent(-v2.drawdown), `Buy and hold ${percent(-hold.drawdown)}`],
+    ["Worst month", percent(-v2.worst_month), `Buy and hold ${percent(-hold.worst_month)}`],
     ["Sharpe", v2.sharpe.toFixed(2), `Buy and hold ${hold.sharpe.toFixed(2)}`],
-    ["Trades won", percent(v2.win_rate, 0), `${v2.trades} trades`],
   ];
   byId("figures").innerHTML = rows
     .map(([name, value, note]) => `<div><dt>${name}</dt><dd>${value}<small>${note}</small></dd></div>`)
@@ -24,8 +25,12 @@ function checks(results) {
   const luck = results.map((r) => r.beats_random * 100);
   const rows = [
     [count((r) => r.v2.yearly > r.v1.yearly), "More profit than version 1"],
-    [count((r) => r.v2.drawdown > r.hold.drawdown), "Smaller worst drop than buy and hold"],
+    [
+      count((r) => r.v2.drawdown > r.hold.drawdown && r.v2.worst_month > r.hold.worst_month),
+      "Smaller worst drop and worst month than buy and hold",
+    ],
     [count((r) => r.v2.yearly > r.hold.yearly), "More profit than buy and hold"],
+    [count((r) => r.v2.sharpe > r.hold.sharpe), "Better Sharpe (profit for the risk) than buy and hold"],
     [
       count((r) => r.beats_random >= 0.95),
       "Better than votes on random dates",
@@ -57,6 +62,17 @@ function groupTable(results) {
       .join("");
 }
 
+// The five factors, and what gives a vote for or against.
+function factorTable(version, reasons) {
+  const rows = version.factors.map(
+    (name) => `<tr><td>${capital(name)}</td><td>${reasons[name][1]}</td><td>${reasons[name][-1]}</td></tr>`,
+  );
+  byId("factors").innerHTML = "<tr><th>Factor</th><th>+1 if</th><th>-1 if</th></tr>" + rows.join("");
+  byId("factorsNote").textContent =
+    `All other cases are 0. Add the five votes. At ${signed(version.buy)} or more, buy at the next open. ` +
+    `At ${signed(version.sell)} or less, sell. Each vote has the same weight.`;
+}
+
 function smallBoard(version, openDecision) {
   const day = version.days.indexOf(START.date);
   byId("smallBoardTitle").textContent = `Votes on ${START.date}`;
@@ -72,54 +88,19 @@ function smallBoard(version, openDecision) {
   });
 }
 
-// Each rule, its limit, and the worst result in this group.
-function riskLimits(limits, result, reached) {
-  const whole = (value) => percent(value, 0);
-  const times = (n) => (n === 1 ? "1 time" : `${n} times`);
-  const rows = [
-    [
-      "Loss on one trade",
-      whole(limits.risk_per_trade),
-      percent(-result.worst_trade, 2),
-      "Position size and stop",
-    ],
-    [
-      "Loss in one month",
-      whole(limits.month_loss_limit),
-      percent(-result.worst_month),
-      `No new buys: ${times(reached.month)}`,
-    ],
-    [
-      "Total drop",
-      whole(limits.total_loss_limit),
-      percent(-result.drawdown),
-      `Sell all: ${times(reached.total)}`,
-    ],
-    [
-      "Stocks at one time",
-      `${limits.max_positions}`,
-      `${reached.stocks}`,
-      `At most ${whole(limits.max_position)} in each`,
-    ],
-  ];
-  const head = "<tr><th>Rule</th><th>Limit</th><th>Worst in test</th><th>Action</th></tr>";
-  byId("limits").innerHTML =
-    head + rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("");
-  byId("limitsNote").textContent =
-    "Percentages are of the account. The system acts after a limit is reached, so a loss can go past it. We never borrow, and we never sell short.";
-}
-
 export function overview(data, version, openDecision) {
   const results = data.v2.new_2023_2026;
   const { groups, days, limits } = data.v2_page;
   checks(results);
   groupTable(results);
+  factorTable(version, data.reasons);
   smallBoard(version, openDecision);
   choice(
     byId("group"),
     groups.map((_, i) => capital(`group ${i + 1}`)),
     (i) => {
       figures(results[i]);
+      priceOfRisk(results[i], groups[i].reached);
       riskLimits(limits, results[i].v2, groups[i].reached);
       lineChart(
         byId("growth"),
