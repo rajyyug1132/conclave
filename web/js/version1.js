@@ -19,7 +19,7 @@ function switches(data) {
     const run = page.switches[on.map(Number).join("")]; // report.py ran the backtest for each combination
     lineChart(byId("switchChart"), page.days, [
       { name: "Buy and hold", color: COLORS.hold, values: page.hold },
-      { name: "Five votes", color: COLORS.v1, values: run.curve, width: 3, fill: true },
+      { name: "Version 1", color: COLORS.v1, values: run.curve, width: 3, fill: true },
     ]);
     const rows = [
       ["Profit per year", percent(run.yearly), percent(open.hold.yearly)],

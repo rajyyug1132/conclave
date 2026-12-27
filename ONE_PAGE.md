@@ -1,6 +1,6 @@
-# Five Votes on one page
+# Conclave on one page
 
-Live demo: https://five-votes.vercel.app
+Live demo: https://conclave-votes.vercel.app
 
 **Design.** Five simple factors vote on 29 large US stocks. The total decides: buy, sell or stay out. Votes are equal, with no fitted weights. We decide after the close, trade at the next open, and pay 0.1% for each trade.
 
@@ -19,4 +19,4 @@ Live demo: https://five-votes.vercel.app
 **AI log**
 - *What we used AI for:* An AI assistant wrote most of the code, the tests, the page and the first text. It also proposed the factors and the cut-offs.
 - *What it got wrong:* It joined five factors without a test of each one alone. It picked the cut-offs by hand, with no plan to report other versions. It said that the filing factor counts earnings reports, but the code already excluded them. It proposed three corrections to version 1, and all had a worse Sharpe. It then advised us to present version 1 as a system that protects money, and the sealed test showed that this was wrong.
-- *What Yyug changed or rejected:* He chose this problem against the advice of the AI, which preferred the clinical one. He chose the US market. He asked for a plan before any code, told the AI to fix the cut-offs, and asked for a sandbox test first. He asked for the weakest spot. After the failed test, he asked if this was the best result, and then ordered version 2.
+- *What Yyug changed or rejected:* He chose this problem against the advice of the AI, which preferred the clinical one. He chose the US market. He asked for a plan before any code, told the AI to fix the cut-offs, and asked for a sandbox test first. He asked for the weakest spot. After the failed test, he asked if this was the best result, and then ordered version 2. He gave the pictures for the design of the page. He rejected the first name, "Five Votes", and chose Conclave.

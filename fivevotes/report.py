@@ -117,7 +117,7 @@ def text_report(periods: dict) -> str:
                   f"| Loss in one month | no new buys after {MAIN.month_loss_limit:.0%} | worst month {-m['worst_month']:.1%}; the rule stopped new buys {p['limit_events']} times | |",
                   f"| Total loss | sell all at {MAIN.total_loss_limit:.0%} | worst drop {-m['drawdown']:.1%} | {met(-m['drawdown'] <= MAIN.total_loss_limit)} |",
                   "", f"{m['trades']} trades, {m['win_rate']:.0%} won. Average win {m['average_win']:.1%}, average loss {m['average_loss']:.1%}, average time {m['days_held']:.0f} days.",
-                  "", "| Year | Five Votes | Buy and hold | " + " | ".join("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()) + " |", "|" + "---|" * 15]
+                  "", "| Year | Version 1 | Buy and hold | " + " | ".join("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()) + " |", "|" + "---|" * 15]
         for y, v in p["years"].items():
             lines.append(f"| {y} | **{v:.1%}** | {p['hold_years'][y]:.1%} | " + " | ".join(f"{months[f'{y}-{k:02d}']:.1%}" for k in range(1, 13)) + " |")
     return "\n".join(lines) + "\n"

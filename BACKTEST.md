@@ -13,7 +13,7 @@ Made by `python -m fivevotes report`. Costs are included. All numbers are also i
 
 560 trades, 42% won. Average win 7.4%, average loss -3.5%, average time 35 days.
 
-| Year | Five Votes | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+| Year | Version 1 | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2014 | **3.2%** | 12.1% | -4.4% | 8.5% | -0.4% | -0.7% | 1.4% | 1.7% | -1.8% | 4.4% | -0.9% | -4.5% | 2.0% | -1.4% |
 | 2015 | **-1.4%** | 3.8% | -3.7% | 3.7% | -0.6% | -2.4% | 2.4% | 0.6% | 2.7% | -5.5% | -0.2% | 5.2% | -3.4% | 0.3% |
@@ -36,7 +36,7 @@ Made by `python -m fivevotes report`. Costs are included. All numbers are also i
 
 306 trades, 43% won. Average win 7.3%, average loss -4.6%, average time 31 days.
 
-| Year | Five Votes | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+| Year | Version 1 | Buy and hold | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2023 | **2.2%** | 12.9% | -1.7% | -3.0% | -2.4% | -0.1% | -2.5% | 4.9% | 1.9% | -0.5% | -3.8% | -0.4% | 6.5% | 4.2% |
 | 2024 | **19.3%** | 18.3% | 3.2% | 6.6% | 5.1% | -2.4% | 3.4% | -2.0% | 7.4% | 3.2% | 0.1% | -4.1% | 4.4% | -6.2% |

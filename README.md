@@ -1,8 +1,10 @@
-# Five Votes
+# Conclave
+
+*A conclave is a vote in a locked room. Here, five factors vote on each stock, and the test years stayed locked until the rules were frozen.*
 
 A trading decision system for large US stocks. Each day, five factors vote **+1, 0 or -1**. The total decides: **buy, sell or stay out**. Every decision shows its reasons.
 
-**Live demo:** https://five-votes.vercel.app
+**Live demo:** https://conclave-votes.vercel.app
 
 Dumroo Hackathon 2026, Problem 1. Historical data only, no real money.
 
@@ -53,7 +55,7 @@ The filing heartbeat uses only the **date** of each report, and it counts from t
 
 | | Built on: 2014 to 2022 | | **Sealed test: 2023 to 2026** | |
 |---|---|---|---|---|
-| | Five Votes | Buy and hold | **Five Votes** | **Buy and hold** |
+| | Version 1 | Buy and hold | **Version 1** | **Buy and hold** |
 | Profit per year | 7.7% | 11.4% | **5.2%** | **18.5%** |
 | Worst drop | -13.3% | -34.2% | **-14.7%** | **-14.8%** |
 | Sharpe | 0.71 | 0.71 | **0.46** | **1.35** |
@@ -109,5 +111,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2. The
 - 122 of the 470 possible names have no SEC id in the list that we used, and 11 drawn names had no full data. Many of those companies were bought or failed. Our groups contain only survivors, which helps all systems in the table.
 
 ## Files
+
+The code folder is still called `fivevotes`, the first name of the project, so that the frozen code stays as it was.
 
 `settings.py` all rules | `data.py` download | `factors.py` the five votes | `backtest.py` the simulation | `experiments.py` fair comparisons | `seal.py` the sealed test | `v2.py` version 2 | `report.py` numbers for the page | `web/` the demo page (plain HTML, CSS and JavaScript, one file in `web/js` for each page)

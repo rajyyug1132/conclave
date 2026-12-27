@@ -17,7 +17,7 @@ def test() -> None:
     market = data.load()
     lab = Lab(market, OPEN_PERIOD)
     main = numbers(lab.test(note="command line"))
-    print(line("five votes", main), line("buy and hold", curve_numbers(lab.buy_and_hold())),
+    print(line("version 1", main), line("buy and hold", curve_numbers(lab.buy_and_hold())),
           line("hold, same share", curve_numbers(lab.buy_and_hold(main["invested"]))), sep="\n")
     for name, settings in DESIGNS.items():
         print(line(name, numbers(Lab(market, OPEN_PERIOD, settings).test())))
