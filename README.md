@@ -21,9 +21,12 @@ pip install -r requirements.txt
 python -m fivevotes fetch                    # about 1 minute, Yahoo Finance prices and SEC EDGAR filing dates
 python -m fivevotes test                     # the backtest and the comparisons
 python -m fivevotes explain BA 2020-02-28    # why did it decide this?
-python -m fivevotes v2-open                  # the result of version 2 on the new stocks
+python -m fivevotes open                     # repeat the sealed test of version 1, some minutes
+python -m fivevotes v2-open                  # the saved result of version 2 on the new stocks
+python -m fivevotes v2-repeat                # download the 87 new stocks and run version 2 again
 python -m pytest                             # needs no download
-python -m fivevotes report && python -m http.server -d web    # the demo page, about 5 minutes
+python -m http.server -d web                 # the demo page, with the saved numbers
+python -m fivevotes report                   # calculate all numbers of the page again, after v2-repeat
 ```
 
 ## Version 1: the five factors
@@ -76,7 +79,7 @@ The filing heartbeat uses only the **date** of each report, and it counts from t
 - **No future data.** A test cuts the data at random days. The votes must stay the same.
 - **Every run is in `runs.log`,** except the shuffled runs.
 
-A new download can change the numbers a little, because Yahoo rounds the prices differently each time. In our case, 3 of about 328,000 votes changed. The first period moved from 7.8% to 7.7%, but one other cut-off moved from 6.6% to 5.4%. Small changes in the data can change which stocks the system holds.
+A new download can change the numbers a little, because Yahoo rounds the prices differently each time. In our case, 3 of about 328,000 votes changed. The first period moved from 7.8% to 7.7%, but one other cut-off moved from 6.6% to 5.4%. In a later repeat, the design "votes decide sales" moved from 7.5% to 6.7%. The three groups of version 2 stayed the same. Small changes in the data can change which stocks the system holds.
 
 ## Version 2
 
@@ -107,4 +110,4 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2. The
 
 ## Files
 
-`settings.py` all rules | `data.py` download | `factors.py` the five votes | `backtest.py` the simulation | `experiments.py` fair comparisons | `seal.py` the sealed test | `v2.py` version 2 | `report.py` numbers for the page | `web/` the demo page
+`settings.py` all rules | `data.py` download | `factors.py` the five votes | `backtest.py` the simulation | `experiments.py` fair comparisons | `seal.py` the sealed test | `v2.py` version 2 | `report.py` numbers for the page | `web/` the demo page (plain HTML, CSS and JavaScript, one file in `web/js` for each page)

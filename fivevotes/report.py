@@ -41,19 +41,23 @@ def _plain(x):
     return int(x) if isinstance(x, np.integer) else x
 
 
+def year_returns(equity: pd.Series) -> dict:
+    last = equity.resample("YE").last()
+    return {str(d.year): float(v) for d, v in (last / last.shift(1).fillna(1) - 1).items()}
+
+
 def study(period, note: str, shuffles: int = 500) -> dict:
     """All tests for one period: main run, comparisons, nine cut-offs, four designs, costs and shuffled votes."""
     market = data.load()
     lab = Lab(market, period)
     main = lab.test(note=f"{note} main")
     invested = numbers(main)["invested"]
-    years = lambda e: {str(d.year): v for d, v in (e.resample("YE").last() / e.resample("YE").last().shift(1).fillna(1) - 1).items()}
     months = main.equity.resample("ME").last()
     random = [lab.shuffled(NAMES, shuffles, seed=11, measure=m) for m in (sharpe, lambda e: curve_numbers(e)["drawdown"])]
     out = dict(
         period=list(period), main=numbers(main), hold=curve_numbers(lab.buy_and_hold()),
         hold_same_share=curve_numbers(lab.buy_and_hold(invested)),
-        years=years(main.equity), hold_years=years(lab.buy_and_hold()),
+        years=year_returns(main.equity), hold_years=year_returns(lab.buy_and_hold()),
         months={f"{d:%Y-%m}": v for d, v in (months / months.shift(1).fillna(1) - 1).items()},
         versions={f"{b:+d}/{s:+d}": numbers(lab.test(replace(MAIN, buy_at=b, sell_at=s), note=f"{note} cut-offs {b:+d}/{s:+d}")) for b, s in VERSIONS},
         designs={k: numbers(Lab(market, period, s).test(note=f"{note} design {k}")) for k, s in DESIGNS.items()},
@@ -70,12 +74,19 @@ def pack(votes) -> str:
     return "".join(chr(35 + int(sum((day[k] + 1) * 3 ** k for k in range(4)))) + "012"[int(day[4]) + 1] for day in votes.T)
 
 
+def weekly(count: int) -> np.ndarray:
+    """One point per week and the last day, to keep the file small."""
+    return np.unique(np.append(np.arange(0, count, 5), count - 1))
+
+
+def curve(equity: pd.Series) -> list[float]:
+    return [round(float(v), 4) for v in equity.to_numpy()[weekly(len(equity))]]
+
+
 def page_data(period) -> dict:
-    """Curves, trades and votes for the demo page. Curves have one point per week to keep the file small."""
+    """Curves, trades and votes of version 1 for the demo page."""
     lab = Lab(data.load(), period)
     index = lab.market.close.index[lab.window]
-    weekly = np.unique(np.append(np.arange(0, len(index), 5), len(index) - 1))
-    curve = lambda e: [round(float(v), 4) for v in e.to_numpy()[weekly]]
     main = lab.test()
     votes = lab.votes[:, lab.window]
     row = {d: i for i, d in enumerate(lab.market.close.index)}
@@ -87,7 +98,7 @@ def page_data(period) -> dict:
             r = lab.without(*muted)
             switches["".join(keep)] = dict(curve=curve(r.equity), **{k: _plain(v) for k, v in curve_numbers(r.equity).items() if k in ("yearly", "drawdown", "sharpe")})
     return dict(
-        days=[f"{d:%Y-%m-%d}" for d in index[weekly]], hold=curve(lab.buy_and_hold()), switches=switches,
+        days=[f"{d:%Y-%m-%d}" for d in index[weekly(len(index))]], hold=curve(lab.buy_and_hold()), switches=switches,
         all_days=[f"{d:%Y-%m-%d}" for d in index],
         votes={n: pack(votes[:, :, i]) for i, n in enumerate(names)},
         trades=[dict(stock=t["stock"], bought=f"{t['bought']:%Y-%m-%d}", sold=f"{t['sold']:%Y-%m-%d}", buy=round(t["buy_price"], 2), sell=round(t["sell_price"], 2),
@@ -128,21 +139,25 @@ def v2_text(r: dict) -> str:
 
 
 def v2_page() -> dict:
-    """Every vote and trade of version 2 on the new stocks in 2023 to 2026. Also writes trades_v2.csv."""
+    """Curves, votes and trades of version 2 on the new stocks in 2023 to 2026. Also writes trades_v2.csv."""
     from . import v2
     from .settings import SEALED_PERIOD
-    rows, page = [], dict(names=v2.CHOSEN, votes={}, trades=[])
+    rows, page = [], dict(names=v2.CHOSEN, buy=v2.MAIN_V2.buy_at, sell=v2.MAIN_V2.sell_at, groups=[], votes={}, trades=[])
     for g in range(1, v2.GROUPS + 1):
         market, facts = v2.load(data.DATA / f"new{g}")
         lab = v2.Lab2(market, facts, v2.CHOSEN, SEALED_PERIOD, v2.MAIN_V2)
         names, days = list(market.close.columns), market.close.index
         page["all_days"] = [f"{d:%Y-%m-%d}" for d in days[lab.window]]
+        page["days"] = [page["all_days"][i] for i in weekly(len(page["all_days"]))]
+        result = lab.test()
+        runs = dict(v2=result.equity, v1=Lab(market, SEALED_PERIOD, MAIN).test().equity, hold=lab.buy_and_hold())
+        page["groups"].append({k: curve(e) for k, e in runs.items()} | dict(stocks=names, years={k: _plain(year_returns(e)) for k, e in runs.items()}))
         page["votes"] |= {n: pack(lab.votes[:, lab.window, i]) for i, n in enumerate(names)}
-        for t in lab.test().trades:
+        for t in result.trades:
             votes = lab.votes[:, days.get_loc(t["signal"]), names.index(t["stock"])]
             side = lambda v: " + ".join(n for n, x in zip(v2.CHOSEN, votes) if x == v) or "none"
             rows.append(dict(group=g, stock=t["stock"], bought=t["bought"].date(), sold=t["sold"].date(), result=f"{t['result']:.2%}", votes=f"{votes.sum():+d}", votes_for=side(1), votes_against=side(-1), sold_because=t["why"]))
-            page["trades"].append(dict(stock=t["stock"], bought=f"{t['bought']:%Y-%m-%d}", sold=f"{t['sold']:%Y-%m-%d}", result=round(t["result"], 4), why=t["why"]))
+            page["trades"].append(dict(stock=t["stock"], bought=f"{t['bought']:%Y-%m-%d}", sold=f"{t['sold']:%Y-%m-%d}", result=round(t["result"], 4), why=t["why"], votes=[int(v) for v in votes]))
     pd.DataFrame(rows).to_csv(WEB.parent / "trades_v2.csv", index=False)
     return page
 
@@ -152,7 +167,7 @@ def build() -> None:
     from .v2 import RESULT as RESULT_V2
     WEB.mkdir(exist_ok=True)
     read = lambda f: json.loads(f.read_text()) if f.exists() else None
-    out = dict(names=NAMES, reasons=REASONS, open=study(OPEN_PERIOD, note="report"), open_page=page_data(OPEN_PERIOD), seal=read(SEAL), sealed=read(RESULT), v2=read(RESULT_V2))
+    out = dict(names=NAMES, reasons=REASONS, buy=MAIN.buy_at, sell=MAIN.sell_at, open=study(OPEN_PERIOD, note="report"), open_page=page_data(OPEN_PERIOD), seal=read(SEAL), sealed=read(RESULT), v2=read(RESULT_V2))
     if out["sealed"]:
         out["sealed_page"] = page_data(out["sealed"]["period"])
     if out["v2"]:
