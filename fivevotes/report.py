@@ -138,11 +138,17 @@ def v2_text(r: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def limits_reached(result) -> dict:
+    """How often each limit stopped the system, and the most stocks that it held on one day."""
+    held = [sum(t["bought"] <= day < t["sold"] for t in result.trades) for day in result.equity.index]
+    return dict(month=sum("month" in text for _, text in result.events), total=sum("total" in text for _, text in result.events), stocks=max(held))
+
+
 def v2_page() -> dict:
     """Curves, votes and trades of version 2 on the new stocks in 2023 to 2026. Also writes trades_v2.csv."""
     from . import v2
     from .settings import SEALED_PERIOD
-    rows, page = [], dict(names=v2.CHOSEN, buy=v2.MAIN_V2.buy_at, sell=v2.MAIN_V2.sell_at, groups=[], votes={}, trades=[])
+    rows, page = [], dict(names=v2.CHOSEN, buy=v2.MAIN_V2.buy_at, sell=v2.MAIN_V2.sell_at, limits={k: getattr(v2.MAIN_V2, k) for k in ("risk_per_trade", "month_loss_limit", "total_loss_limit", "max_positions", "max_position")}, groups=[], votes={}, trades=[])
     for g in range(1, v2.GROUPS + 1):
         market, facts = v2.load(data.DATA / f"new{g}")
         lab = v2.Lab2(market, facts, v2.CHOSEN, SEALED_PERIOD, v2.MAIN_V2)
@@ -151,7 +157,7 @@ def v2_page() -> dict:
         page["days"] = [page["all_days"][i] for i in weekly(len(page["all_days"]))]
         result = lab.test()
         runs = dict(v2=result.equity, v1=Lab(market, SEALED_PERIOD, MAIN).test().equity, hold=lab.buy_and_hold())
-        page["groups"].append({k: curve(e) for k, e in runs.items()} | dict(stocks=names, years={k: _plain(year_returns(e)) for k, e in runs.items()}))
+        page["groups"].append({k: curve(e) for k, e in runs.items()} | dict(stocks=names, reached=limits_reached(result), years={k: _plain(year_returns(e)) for k, e in runs.items()}))
         page["votes"] |= {n: pack(lab.votes[:, lab.window, i]) for i, n in enumerate(names)}
         for t in result.trades:
             votes = lab.votes[:, days.get_loc(t["signal"]), names.index(t["stock"])]

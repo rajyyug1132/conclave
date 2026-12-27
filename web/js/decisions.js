@@ -1,31 +1,16 @@
 // The vote board, and the five votes of one stock on one day.
 import { byId, capital, choice, mark, percent, pips, signed, sum } from "./format.js";
 import { voteChart } from "./charts.js";
-import { decide, unpack } from "./votes.js";
+import { decide, isBright, ranking, tileStyle, unpack } from "./votes.js";
 
 const LABELS = { heartbeat: "Filing heartbeat" };
-const TILE_COLORS = [
-  "#bd4a39",
-  "#a34838",
-  "#7f4035",
-  "#5f3730",
-  "#3c352f",
-  "#24382f",
-  "#24503d",
-  "#2c7a5a",
-  "#4bb088",
-  "#5ccb9b",
-  "#6fe3b0",
-];
-
+export const START = { stock: "COF", date: "2026-12-11" };
 let version, reasons, day, stock, selectVersion;
 
 function tile({ name, votes, total, trade }) {
-  const dark = total >= 3; // dark text on a bright tile
   const label = `${name}, ${signed(total)} votes${trade ? ", in a portfolio" : ""}`;
-  const colors = `background: ${TILE_COLORS[total + 5]}; color: ${dark ? "#08291c" : "#fff"}`;
   return `<button class="tile ${trade ? "held" : ""}" data-stock="${name}" aria-label="${label}"
-    aria-pressed="${name === stock}" style="${colors}">${name}<b>${signed(total)}</b>${pips(votes, dark)}</button>`;
+    aria-pressed="${name === stock}" style="${tileStyle(total)}">${name}<b>${signed(total)}</b>${pips(votes, isBright(total))}</button>`;
 }
 
 function ballot(name, vote) {
@@ -35,8 +20,7 @@ function ballot(name, vote) {
 }
 
 function board() {
-  const rows = Object.keys(version.votes).map((name) => ({ name, ...decide(version, name, day) }));
-  rows.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const rows = ranking(version, day);
   byId("boardTitle").textContent =
     `${rows.filter((r) => r.action === "buy").length} of ${rows.length} stocks have a buy vote`;
   byId("board").innerHTML = rows.map(tile).join("");
@@ -74,12 +58,18 @@ function goTo(date) {
   show();
 }
 
-// Open the decision behind a trade: the votes after the close of the day before.
-export function openDecision(index, name, bought) {
+// On a small screen, the reasons are below the board.
+function scrollToReasons() {
+  if (matchMedia("(max-width: 1080px)").matches) byId("detail").scrollIntoView();
+}
+
+// Open one stock on one day from another page.
+export function openDecision(index, name, chosenDay) {
   selectVersion(index);
   stock = name;
-  day = version.days.indexOf(bought) - 1;
+  day = chosenDay;
   show();
+  addEventListener("hashchange", scrollToReasons, { once: true });
   location.hash = "decisions";
 }
 
@@ -103,7 +93,7 @@ export function decisions(data, all) {
     if (!chosen) return;
     stock = chosen.dataset.stock;
     show();
-    byId("detail").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    scrollToReasons();
   });
   selectVersion = choice(
     byId("decisionVersion"),
@@ -116,8 +106,8 @@ export function decisions(data, all) {
         .join("");
       byId("day").min = version.days[0];
       byId("day").max = version.days.at(-1);
-      stock = i === 0 ? "COF" : "BA";
-      goTo(i === 0 ? "2026-12-11" : "2020-02-28");
+      stock = i === 0 ? START.stock : "BA";
+      goTo(i === 0 ? START.date : "2020-02-28");
     },
   );
 }

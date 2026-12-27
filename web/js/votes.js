@@ -2,6 +2,24 @@
 // the first holds votes 1 to 4 in base 3, the second holds vote 5.
 import { sum } from "./format.js";
 
+// From -5 (red) to +5 (mint). Bright tiles need dark text.
+const TILE_COLORS = [
+  "#bd4a39",
+  "#a34838",
+  "#7f4035",
+  "#5f3730",
+  "#3c352f",
+  "#24382f",
+  "#24503d",
+  "#2c7a5a",
+  "#4bb088",
+  "#5ccb9b",
+  "#6fe3b0",
+];
+export const isBright = (total) => total >= 3;
+export const tileStyle = (total) =>
+  `background: ${TILE_COLORS[total + 5]}; color: ${isBright(total) ? "#08291c" : "#fff"}`;
+
 export function unpack(text, day) {
   let code = text.charCodeAt(day * 2) - 35;
   const votes = [];
@@ -47,4 +65,10 @@ export function decide(version, stock, day) {
   const trade = version.trades.find((t) => t.stock === stock && t.bought <= date && t.sold > date);
   const action = total >= version.buy ? "buy" : total <= version.sell ? "sell" : trade ? "keep" : "stay out";
   return { votes, total, trade, action };
+}
+
+// All stocks on one day, with the most votes first.
+export function ranking(version, day) {
+  const rows = Object.keys(version.votes).map((name) => ({ name, ...decide(version, name, day) }));
+  return rows.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
 }

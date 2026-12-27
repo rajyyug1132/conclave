@@ -95,7 +95,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2. The
 
 **Profit growth** is the new factor from an unusual source, the numbers inside SEC reports. It compares the profit with one year before, inside the same report, from the day after the report became public. More than 10% up is +1, and more than 10% down is -1.
 
-**2. Let the votes decide the sales.** Buy at +3, sell at 0. The stop does not move and is far away. Now more than 80% of the sales come from the votes. At most 12 stocks, 10% in each. No new buys after a 5% loss in a month, and sell all after a 20% total loss.
+**2. Let the votes decide the sales.** Buy at +3, sell at 0. The stop does not move and is far away. Now more than 80% of the sales come from the votes. At most 12 stocks, 10% in each. No new buys after a 5% loss in a month, and sell all after a 20% total loss. In the test, the monthly limit was reached 0, 3 and 4 times in the three groups, and the total limit one time, in group 3. The system acts after a limit is reached, so the worst drop there was 21.3%, and the worst single trade lost 1.04% and not 1%.
 
 **3. Test on new stocks.** We drew 87 names by a fixed random number from the S&P 500 members of January 2014. The rules were frozen and public before the download (`SEAL_V2.json`).
 

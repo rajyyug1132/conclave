@@ -27,7 +27,7 @@ async function start() {
   if (!response.ok) throw new Error(response.status);
   const data = await response.json();
   const all = versions(data);
-  overview(data);
+  overview(data, all[0], openDecision);
   decisions(data, all);
   tradeList(all, openDecision);
   version1(data);

@@ -139,6 +139,13 @@ th:last-child, td:last-child { padding-right: 0; }
 .link:hover { color: var(--mint); }
 #version1 .strong { color: var(--steel); }
 
+#smallBoard { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; }
+#smallBoard button { min-height: 32px; padding: 0; border: 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600; transition: transform 0.15s; }
+#smallBoard button:hover { transform: translateY(-2px); }
+.bar .more { min-height: 40px; margin: 0; }
+.limits td { padding-top: 20px; padding-bottom: 20px; }
+.limits td:nth-child(3) { font-weight: 650; }
+
 /* Version 1 */
 .switch { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .switch:first-child { border-top: 0; }
@@ -176,6 +183,7 @@ th:last-child, td:last-child { padding-right: 0; }
 
 @media (max-width: 1080px) {
   .split, .thirds { grid-template-columns: minmax(0, 1fr); }
+  #detail { position: static; }
 }
 @media (max-width: 760px) {
   body { display: block; padding-bottom: 68px; }
@@ -193,12 +201,18 @@ th:last-child, td:last-child { padding-right: 0; }
   .choice, .choice button { flex: 1; }
   .choice button { padding: 0 8px; }
   .chart.tall { flex-basis: 290px; }
-  #detail { order: -1; position: static; }
+  #detail { scroll-margin-top: 14px; }
+  .tile { min-height: 46px; }
+  .tile .pips { display: none; }
+  .tile b { margin: 0; }
+  .limits td { white-space: normal; padding-top: 11px; padding-bottom: 11px; }
+  .limits th, .limits td { padding-left: 5px; padding-right: 5px; }
+  .limits th:first-child, .limits td:first-child { padding-left: 0; }
   body { background: var(--ground); }
   th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
   #groups th, #groups td { padding-left: 5px; padding-right: 5px; }
   #groups th:first-child, #groups td:first-child { padding-left: 0; }
-  #board { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+  #board { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   #envelope { min-height: 230px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

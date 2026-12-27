@@ -1,6 +1,8 @@
 // First page: version 2 on the new stocks.
-import { byId, capital, choice, COLORS, mark, percent } from "./format.js";
+import { byId, capital, choice, COLORS, mark, percent, signed } from "./format.js";
 import { barChart, lineChart } from "./charts.js";
+import { START } from "./decisions.js";
+import { ranking, tileStyle } from "./votes.js";
 
 const NAMES = { v2: "Version 2", v1: "Version 1", hold: "Buy and hold" };
 
@@ -55,16 +57,70 @@ function groupTable(results) {
       .join("");
 }
 
-export function overview(data) {
+function smallBoard(version, openDecision) {
+  const day = version.days.indexOf(START.date);
+  byId("smallBoardTitle").textContent = `Votes on ${START.date}`;
+  byId("smallBoard").innerHTML = ranking(version, day)
+    .map(
+      ({ name, total }) =>
+        `<button data-stock="${name}" aria-label="${name}, ${signed(total)} votes" style="${tileStyle(total)}">${name}</button>`,
+    )
+    .join("");
+  byId("smallBoard").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (button) openDecision(0, button.dataset.stock, day);
+  });
+}
+
+// Each rule, its limit, and the worst result in this group.
+function riskLimits(limits, result, reached) {
+  const whole = (value) => percent(value, 0);
+  const times = (n) => (n === 1 ? "1 time" : `${n} times`);
+  const rows = [
+    [
+      "Loss on one trade",
+      `${whole(limits.risk_per_trade)} of the account`,
+      percent(-result.worst_trade, 2),
+      "Position size and stop",
+    ],
+    [
+      "Loss in one month",
+      whole(limits.month_loss_limit),
+      percent(-result.worst_month),
+      `No new buys: ${times(reached.month)}`,
+    ],
+    [
+      "Total drop",
+      whole(limits.total_loss_limit),
+      percent(-result.drawdown),
+      `Sell all: ${times(reached.total)}`,
+    ],
+    [
+      "Stocks at one time",
+      `${limits.max_positions}`,
+      `${reached.stocks}`,
+      `At most ${whole(limits.max_position)} in each`,
+    ],
+  ];
+  const head = "<tr><th>Rule</th><th>Limit</th><th>Worst in test</th><th>Action</th></tr>";
+  byId("limits").innerHTML =
+    head + rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("");
+  byId("limitsNote").textContent =
+    "The system acts after a limit is reached, so a loss can go past it. We never borrow, and we never sell short.";
+}
+
+export function overview(data, version, openDecision) {
   const results = data.v2.new_2023_2026;
-  const { groups, days } = data.v2_page;
+  const { groups, days, limits } = data.v2_page;
   checks(results);
   groupTable(results);
+  smallBoard(version, openDecision);
   choice(
     byId("group"),
     groups.map((_, i) => capital(`group ${i + 1}`)),
     (i) => {
       figures(results[i]);
+      riskLimits(limits, results[i].v2, groups[i].reached);
       lineChart(
         byId("growth"),
         days,

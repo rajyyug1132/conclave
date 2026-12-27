@@ -38,7 +38,9 @@ function summary() {
 export function tradeList(all, openDecision) {
   byId("tradeTable").addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    if (button) openDecision(index, button.dataset.stock, button.dataset.bought);
+    if (!button) return;
+    const { stock, bought } = button.dataset;
+    openDecision(index, stock, all[index].days.indexOf(bought) - 1); // the votes of the day before
   });
   byId("tradeSort").addEventListener("change", () => {
     count = 25;
