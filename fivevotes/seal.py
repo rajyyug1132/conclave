@@ -45,7 +45,7 @@ def open_seal() -> dict:
     result = study(SEALED_PERIOD, note="SEALED")
     if RESULT.exists():
         first = json.loads(RESULT.read_text())
-        same = abs(first["main"]["total"] - result["main"]["total"]) < 0.002
+        same = abs(first["main"]["total"] - result["main"]["total"]) < 0.02  # Yahoo rounds each download a little differently
         print(f"The seal was opened at {first['opened_at']}. This is a repeat, and the result is {'the same' if same else 'DIFFERENT'}.")
         return first
     result = {"opened_at": now(), **result}
