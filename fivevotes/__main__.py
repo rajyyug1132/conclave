@@ -1,9 +1,9 @@
-"""Commands: python -m fivevotes [fetch | test | explain STOCK DAY | freeze | open | report]"""
+"""Commands: python -m fivevotes [fetch | test | explain STOCK DAY | freeze | open | report | v2-freeze | v2-open]"""
 import sys
 
 import pandas as pd
 
-from . import data, report, seal
+from . import data, report, seal, v2
 from .experiments import Lab, curve_numbers, numbers
 from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD
 
@@ -38,6 +38,10 @@ def main(args: list[str]) -> None:
         case ["freeze"]: seal.freeze()
         case ["open"]: print(line("sealed period", seal.open_seal()["main"]))
         case ["report"]: report.build()
+        case ["v2-freeze"]: v2.freeze()
+        case ["v2-open"]:
+            for g, r in enumerate(v2.open_new()["new_2023_2026"], 1):
+                print(line(f"group {g}: version 2", r["v2"]), line(f"group {g}: version 1", r["v1"]), line(f"group {g}: buy and hold", r["hold"]), sep="\n")
         case _: raise SystemExit(__doc__)
 
 

@@ -1,0 +1,30 @@
+{
+  "frozen_at": "2026-12-27T15:42:20+00:00",
+  "rules": "250e5ce1a84b8a11",
+  "factors": [
+    "strength",
+    "calm",
+    "dip",
+    "trend",
+    "profit growth"
+  ],
+  "buy_at": 3,
+  "sell_at": 0,
+  "first_drawn": [
+    "WY",
+    "PM",
+    "MDT",
+    "URBN",
+    "GNW",
+    "WYNN",
+    "F",
+    "A",
+    "DVN",
+    "HCP"
+  ],
+  "prediction": [
+    "In 2023 to 2026, version 2 makes less profit per year than buy and hold in at least 2 of the 3 groups.",
+    "In 2023 to 2026, the worst drop of version 2 is smaller than the worst drop of buy and hold in at least 2 of the 3 groups.",
+    "In 2023 to 2026, version 2 has a better Sharpe than version 1 in at least 2 of the 3 groups."
+  ]
+}
