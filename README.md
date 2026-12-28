@@ -118,6 +118,8 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 
 **The five votes are not fully separate.** Trend and strength have a correlation of 0.55 on the old stocks, just below our limit of 0.6, and 0.57 on the new stocks. Trend voted for 97% of the buys. Profit growth had a score of only +0.1. The rule took it because it needed five.
 
+**Where did the gain come from?** Mainly from the new rules, and not from the new factor. In 2023 to 2026, the factors of version 1 with the rules of version 2 had a better Sharpe than version 2 in two of three groups ([BACKTEST.md](BACKTEST.md)).
+
 **2. Let the votes decide the sales.** In version 1, a moving stop made more than 90% of the sales. In version 2, the stop does not move and is far away, and the votes made 84% to 92% of the sales.
 
 **3. Test on new stocks.** We drew 87 names by a fixed random number from the S&P 500 members of January 2014 (the list of 23 December 2013). The rules were frozen before the download (`SEAL_V2.json`).

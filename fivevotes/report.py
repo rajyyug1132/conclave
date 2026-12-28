@@ -335,8 +335,8 @@ def origin_text() -> list[str]:
         *table(head, rows),
         "",
         "**Answer: the gain came mainly from the rules and not from the new factor.** In 2023 to "
-        f"2026, the old factors with the new rules had a better Sharpe than version 2 in {better} of "
-        "3 groups. We calculated this table after the tests, so it is not a test of its own.",
+        "2026, the old factors with the new rules had a better Sharpe than version 2 in "
+        f"{better} of 3 groups. We calculated this table after the tests, so it is not a test of its own.",
     ]
 
 
