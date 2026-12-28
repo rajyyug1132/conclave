@@ -48,7 +48,7 @@ We made three versions. Version 3 is the last one. We froze its rules, pushed th
 - **Only companies that still exist are in the test.** Lehman Brothers and Washington Mutual, for example, are missing. So 2008 looks better than it was, for all rows.
 - **One of our five predictions was wrong.** We expected almost the same Sharpe as with the rules of version 2.
 
-**What went right.** In the crash, version 3 lost 10% to 13%, and buy and hold lost 50% to 65%. A part of this comes only from the cash: buy and hold with the same share of the money in stocks lost 23% to 32%. The rest comes from the days when the system stayed out. On 10 October 2008, no stock had a buy vote, and the three accounts held 2 stocks in total. But we cannot prove that this is skill: version 3 has a smaller worst drop than 85% of the runs with moved votes, and proof needs 95%.
+**What went right.** In the crash, version 3 lost 10% to 13%, and buy and hold lost 50% to 65%. A part of this comes only from the cash: buy and hold with the same share of the money in stocks lost 23% to 32%. The rest comes from when the system held stocks, and which ones. On 10 October 2008, no stock had a buy vote, and the three accounts held 2 stocks in total. But we cannot prove that this is skill: version 3 has a smaller worst drop than 85% of the runs with moved votes, and proof needs 95%.
 
 **All three versions, each tested one time after the freeze**
 

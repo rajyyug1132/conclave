@@ -8,7 +8,14 @@
   <meta name="theme-color" content="#0c1713">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="js/app.js"></script>
+  <script>
+    // If one of the files does not load, try one more time, and then tell the user.
+    function loadAgain() {
+      if (location.search !== "?again") location.search = "again";
+      else document.getElementById("status").textContent = "The page did not load completely. Load it again.";
+    }
+  </script>
+  <script type="module" src="js/app.js" onerror="loadAgain()"></script>
 </head>
 <body>
   <nav class="rail" aria-label="Pages">
