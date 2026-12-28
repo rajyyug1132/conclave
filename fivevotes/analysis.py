@@ -10,7 +10,7 @@ import pandas as pd
 
 from . import data, v2
 from .backtest import Result
-from .experiments import Lab, sharpe
+from .experiments import Lab, numbers, sharpe
 from .settings import MAIN, OPEN_PERIOD, SEALED_PERIOD
 
 COSTS = (0.0005, 0.001, 0.002, 0.005)
@@ -103,6 +103,18 @@ def sharpe_without(lab: v2.Lab2, k: int) -> float:
     votes = lab.votes.copy()
     votes[k] = 0
     return sharpe(lab.test(votes=votes).equity)
+
+
+def factors_and_rules(number: int, period) -> dict[str, dict]:
+    """The factors of versions 1 and 2, each with the rules of versions 1 and 2."""
+    market, facts = v2.load(data.DATA / f"new{number}")
+    old, new = Lab(market, period, MAIN), v2.Lab2(market, facts, v2.CHOSEN, period, v2.MAIN_V2)
+    return {
+        "version 1": numbers(old.test(MAIN)),
+        "old factors, new rules": numbers(old.test(v2.MAIN_V2)),
+        "new factors, old rules": numbers(new.test(MAIN)),
+        "version 2": numbers(new.test(v2.MAIN_V2)),
+    }
 
 
 def stops(result: Result) -> list[dict]:

@@ -2,17 +2,17 @@
 
 Live demo: https://conclave-votes.vercel.app
 
-**Design.** Five simple factors vote +1, 0 or -1 on each stock. The total decides: buy, sell or stay out. We decide after the close, trade at the next open, and pay 0.1% for each trade.
+**Design.** Five simple factors vote +1, 0 or -1 on each stock. The total decides: buy, sell or stay out. We decide after the close, trade at the next open, and pay 0.1% for each buy and each sell.
 
 **Version 1 failed.** Factors: trend, strength, dip, calm and our own SEC filing heartbeat, on 29 large US stocks. On 2014 to 2022 it made 7.7% per year with a worst drop of 13.3%; buy and hold had a drop of 34.2%. Then we froze the rules and opened 2023 to 2026 one time: 5.2% per year against 18.5%, with almost the same worst drop.
 
 **Version 2 learned from it.** We tested ten factors alone and kept five by a rule that we wrote first: strength, calm, dip, trend, and profit growth from SEC reports. The votes decide the sales, not a moving stop. We froze it and tested it one time on 87 new stocks in three groups. In 2023 to 2026 it made 9.1%, 6.0% and 12.8% per year. Version 1 made 6.8%, -0.4% and 1.6% on the same stocks.
 
-**Risk.** One trade can lose about 1% of the account, so positions are small and about 40% stayed in cash. Version 2 made less than buy and hold (18.1%, 14.4%, 25.7%), but its worst drop was smaller: 7.1%, 9.2% and 21.3% against 18.6%, 15.8% and 35.2%. All groups together: 9.4% per year against 19.7%.
+**Risk.** From the buy price to the stop, one trade can lose about 1% of the account, so positions are small and about 40% stayed in cash. Version 2 made less than buy and hold (18.1%, 14.4%, 25.7%), but its worst drop was smaller: 7.1%, 9.2% and 21.3% against 18.6%, 15.8% and 35.2%. All groups together: 9.4% per year against 19.7%.
 
 **Limits**
 - Version 2 was not better paid for its risk: its Sharpe is lower than that of buy and hold in all three groups. We would not trade it.
-- The votes are not proven to predict prices. The typical run with random dates had a better Sharpe than version 2, and the smaller drops come mainly from small positions. We have no proof of good timing.
+- The votes are not proven to predict prices. If all votes move together to other dates, the typical run had a better Sharpe than version 2 in two of three groups, and the smaller drops come mainly from small positions. We have no proof of good timing.
 - In group 3, 2 of its 169 trades (WDC and STX) made 92% of its profit.
 - The total loss limit starts again after 21 trading days, so it does not limit the full loss to 20%.
 - One market, only companies that still exist, daily prices. Cash earns nothing in the test.

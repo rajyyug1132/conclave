@@ -42,7 +42,7 @@ Version 1 looked good on the years that we used to build it, and then **failed**
 |---|---|
 | Decision system and factors | [How version 2 decides](#how-version-2-decides), `fivevotes/factors.py`, `fivevotes/v2.py`, and the "Decisions" page of the demo |
 | Backtest | [BACKTEST.md](BACKTEST.md): the comparison, the targets, if each factor helped, luck tests, costs, each limit that acted, each year and month. `trades_v2.csv`: all 509 trades with their five values and votes |
-| Code | [Files](#files), and 21 tests in `tests/` that need no download |
+| Code | [Files](#files), and 23 tests in `tests/` that need no download |
 | Risk rules | [Risk limits](#risk-limits), with the worst result for each limit |
 | Limits, and the AI log | [ONE_PAGE.md](ONE_PAGE.md) |
 | Choices that we made alone | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
@@ -61,6 +61,7 @@ All other cases are 0. All votes have the same weight. The system decides after 
 
 - **Buy** at +3 or more. **Sell** at 0 or less. For example, three votes for and one against is +2, and that is not enough to buy.
 - **See why.** `python -m fivevotes explain COF 2026-12-11` prints the five values, the levels and the votes. The "Decisions" page shows the same for each stock and day. If a stock had a buy vote and was not bought, the page says why.
+- Profit growth compares one full year with the year before in a yearly report (10-K), and one quarter with the same quarter of the year before in a quarterly report (10-Q). Both numbers come from the same report.
 - An SEC report counts from the day after it became public, so we never use it too early.
 
 ## Risk limits
@@ -88,7 +89,7 @@ python -m fivevotes all                      # everything: download, sealed test
 Or one step at a time:
 
 ```bash
-python -m pytest                             # 21 tests, no download
+python -m pytest                             # 23 tests, no download
 python -m http.server -d web                 # the demo page, with the saved numbers
 
 python -m fivevotes fetch                    # Yahoo Finance prices and SEC EDGAR filing dates, about 1.5 minutes
@@ -125,7 +126,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 
 **What we do not claim**
 
-- **The votes are not proven.** Version 2 has a better Sharpe than only 24% to 46% of 500 runs with votes on random dates. Below 50% means that the typical random run was better than our system. Proof needs 95%.
+- **The votes are not proven.** Version 2 has a better Sharpe than only 24% to 46% of 500 runs with votes on random dates. In this test, each factor moves by a different time. If all five votes move together, which is fairer, version 2 beats 56%, 19% and 34%: the typical run was better in two of three groups. Proof needs 95%.
 - **Other cut-offs are better in groups 2 and 3.** We do not switch to them, because we would choose with knowledge of the answer.
 - **We have no proof that the smaller falls come from good timing.** If all five votes move together to other dates, version 2 has a smaller worst drop than 85%, 72% and 2% of the runs in groups 1, 2 and 3. Proof needs 95%. Buy and hold with the same share of the money in stocks had similar drops (11.0%, 10.3%, 20.7%), more profit, and a smaller worst month.
 - In 2014 to 2022, version 2 beats version 1 in two of the three new groups, and on the old stocks version 1 was better.
@@ -162,10 +163,11 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 - **What the seal covers.** The rules, the simulation and the list of names. It does not cover `data.py`, which downloads the prices. We cleaned that file after the freeze, and a repeat gave the same results for version 2.
 - **The seal.** The rules and the predictions were frozen first (`SEAL.json`, `SEAL_V2.json`). If a frozen file changes, the program refuses to run the sealed test, and `tests/test_seal.py` fails.
 - **`fivevotes/v2.py` is intentionally frozen** to preserve the integrity of the sealed backtest. The same is true for `settings.py`, `factors.py`, `backtest.py` and `experiments.py`. So we do not change their style either.
+- **What you can and cannot check.** The first push to GitHub came after both sealed tests (created at 16:06 UTC). So the commit times of the two seals come only from our computer.
 - **The time of the seal.** We published each seal on Vercel before the download: 15:09:07 UTC for version 1 (first sealed run at 15:10:26) and 15:42:34 UTC for version 2 (download from 15:42:39), on 27 December 2026. Those two pages need our login, so you cannot check the time yourself. We can show it in the live call.
 - **No future data in the choice.** The score of a factor looks 22 trading days ahead, so `v2-factors` first cuts the data at the end of 2022. The last price in the choice is from 6 December 2022.
 - **No future data.** A test cuts the data at random days, and the votes must stay the same. All 509 buys happened at the open of the trading day after the decision, and the report stops if one did not.
-- **The log.** `runs.log` has the runs that we used to build, choose and report the rules. It does not have the shuffled runs, the runs that only draw the page, and repeats in a clean copy.
+- **The log.** `runs.log` has the backtest runs that we used to build, choose and report the rules. It does not have the scores of single factors (`v2-factors` prints them), the shuffled runs, the runs that only draw the page, and repeats in a clean copy.
 - **Small changes between downloads.** Yahoo rounds the prices a little differently each time. In one repeat, the first period of version 1 moved from 7.8% to 7.7%, and the design "votes decide sales" moved from 7.5% to 6.7%. The three groups of version 2 stayed the same.
 
 ## Files

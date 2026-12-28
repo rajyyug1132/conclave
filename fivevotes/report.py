@@ -10,7 +10,7 @@ from . import analysis, audit, chart, data, v2
 from .analysis import Group
 from .experiments import Lab, curve_numbers, numbers, sharpe
 from .factors import NAMES
-from .settings import DESIGNS, MAIN, OPEN_PERIOD, VERSIONS
+from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD, VERSIONS
 
 ROOT = data.DATA.parent
 WEB = ROOT / "web"
@@ -312,6 +312,34 @@ def factors_text(groups: list[Group]) -> list[str]:
     ]
 
 
+def origin_text() -> list[str]:
+    """Where did the gain of version 2 come from: from its factors or from its rules?"""
+    rows, better = [], 0
+    for period in (SEALED_PERIOD, OPEN_PERIOD):
+        for number in range(1, v2.GROUPS + 1):
+            found = analysis.factors_and_rules(number, period)
+            cells = [f"{n['yearly']:.1%} ({n['sharpe']:.2f})" for n in found.values()]
+            rows.append([f"{period[0][:4]} to {period[1][:4]}", str(number), *cells])
+            if period == SEALED_PERIOD:
+                better += found["old factors, new rules"]["sharpe"] > found["version 2"]["sharpe"]
+    head = ["Years", "Group", "Version 1", "Factors of version 1, rules of version 2"]
+    head += ["Factors of version 2, rules of version 1", "**Version 2**"]
+    return [
+        "",
+        "## Where did the gain come from?",
+        "",
+        "Version 2 changed two things: one factor (profit growth in place of the filing heartbeat) "
+        "and the rules (a stop that does not move, a sale at 0, smaller positions, other limits). "
+        "The table shows the profit per year, with the Sharpe.",
+        "",
+        *table(head, rows),
+        "",
+        "**Answer: the gain came mainly from the rules and not from the new factor.** In 2023 to "
+        f"2026, the old factors with the new rules had a better Sharpe than version 2 in {better} of "
+        "3 groups. We calculated this table after the tests, so it is not a test of its own.",
+    ]
+
+
 def luck_text(result: dict, groups: list[Group]) -> list[str]:
     """Is the edge real? Random dates, and other cut-offs."""
     saved = result["new_2023_2026"]
@@ -488,7 +516,14 @@ def version2_text(result: dict) -> list[str]:
         for key, title in old.items()
         for curve, name in names.items()
     ]
-    return lines + table(["Years", "", "Profit per year", "Worst drop", "Sharpe"], rows)
+    lines += table(["Years", "", "Profit per year", "Worst drop", "Sharpe"], rows)
+    beaten = [f"{result[key]['beats_random']:.0%} ({title})" for key, title in old.items()]
+    return [
+        *lines,
+        "",
+        f"**Random dates:** version 2 has a better Sharpe than only {' and '.join(beaten)} of 500 "
+        "runs with votes on random dates.",
+    ]
 
 
 # ---- Write all files ----
@@ -505,7 +540,9 @@ def build() -> None:
     text = []
     if second:
         text += summary_text(second, groups) + targets_text(second, groups)
-        text += factors_text(groups) + luck_text(second, groups) + friction_text(groups)
+        text += (
+            factors_text(groups) + origin_text() + luck_text(second, groups) + friction_text(groups)
+        )
         text += version2_text(second)
         lines = {"Version 1": "v1", "Buy and hold": "hold", "Version 2": "v2"}
         panels = {

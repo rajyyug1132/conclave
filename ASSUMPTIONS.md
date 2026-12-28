@@ -13,6 +13,7 @@ Each line is a choice that we made without outside confirmation. The first part 
 | Cash | Earns nothing | Simple, and it does not help our result. Treasury bills paid about 4.5% per year in 2023 to 2026 |
 | Factor levels | Round numbers, set before the first run: 2%, one third, one normal move, 0.9 and 1.3 times, 10% | Fitted levels would only describe the past |
 | Weights | All votes are equal | The same reason |
+| Equal totals | If more stocks have a buy vote than there are free places, the higher total goes first. If the totals are equal, the higher strength rank goes first. So strength has a little more influence than the other votes | We need one fixed order |
 | Taxes, and the effect of our own orders on the price | Not in the test | A small account in very large stocks |
 
 ## Known weak points of the frozen rules
@@ -23,9 +24,9 @@ We found these after the freeze. We do not correct them, because a correction wo
 |---|---|
 | The total loss limit starts again | After a sale of all stocks and 21 trading days, the system counts from the new, lower value. It can lose 20% again and again. In group 3 the worst drop (21.3%) came after the restart |
 | The month limit does not sell | It only stops new buys. One month in group 3 ended at -6.4% |
-| A position can grow | The 10% limit acts only at the buy. WDC grew to 32% of the account in group 3 |
+| A position can grow | The 10% limit acts only at the buy. WDC grew to 32% of the account in group 3. WDC and STX, two companies of the same industry, together reached 52% on 18 June 2026 |
 | Two trades made group 3 | WDC and STX made 92% of its profit. Without these two stocks: 1.7% per year, against 13.4% for buy and hold |
-| Version 2 knew the years | Its fixed stop was a rejected design of version 1, and we had seen that design make 13.0% in the sealed years |
+| Version 2 knew the years | Its fixed stop was a rejected design of version 1, and we had seen that design make 13.0% in the sealed years. The other limits also changed after we saw these years: 12 stocks (before 8), at most 10% in one stock (15%), month limit 5% (3%) and total limit 20% (15%) |
 | The votes are related | Trend and strength have a correlation of 0.55 on the old stocks and 0.57 on the new stocks. Trend voted for 97% of the buys |
 | The random test is not a perfect copy | It moves each factor by a different time, so fewer days reach +3, and the random runs have 42% to 50% of the money in stocks against our 55% to 64%. So we also moved all five factors together, to all 879 possible dates: version 2 beats 56%, 19% and 34% of these runs in Sharpe, and 85%, 72% and 2% in worst drop. The answer is the same: no proof |
 
@@ -35,7 +36,7 @@ We found these after the freeze. We do not correct them, because a correction wo
 |---|---|
 | The size of a trade does not count the cost | The fall to the stop is 1% of the account, and the cost comes on top. All 20 stops in 2023 to 2026 lost 1.01% to 1.04%. In 2014 to 2022, price jumps made the worst trade 1.68% |
 | No waiting time after a stop | A stock can be bought again on the next day. This happened within 5 trading days after 6 of the 20 stops |
-| The size uses the value of the account at the last close | The prices at the open are not used, because we decide after the close |
+| The size uses two prices | The value of the account is from the last close. The number of shares uses the open price of the stock, because we buy at that price. In a real account, the order for the open needs a small estimate |
 | Money from a sale is used at the same open | We sell first and buy then. A real account needs a broker that allows this |
 | The total loss limit acts at the next open | A price jump in the night can make the loss larger than 20%, also before a restart |
 | The month limit stays on until the end of the month | Also if the account recovers |

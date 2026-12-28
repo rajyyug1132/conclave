@@ -55,6 +55,21 @@ We set the size of a trade so that the fall to the stop costs 1% of the account.
 
 We chose the factors only with the scores on the old stocks. We calculated the other columns after the test, and we change no rule with them.
 
+## Where did the gain come from?
+
+Version 2 changed two things: one factor (profit growth in place of the filing heartbeat) and the rules (a stop that does not move, a sale at 0, smaller positions, other limits). The table shows the profit per year, with the Sharpe.
+
+| Years | Group | Version 1 | Factors of version 1, rules of version 2 | Factors of version 2, rules of version 1 | **Version 2** |
+| --- | --- | --- | --- | --- | --- |
+| 2023 to 2026 | 1 | 6.8% (0.57) | 12.8% (1.47) | 3.4% (0.32) | 9.1% (1.10) |
+| 2023 to 2026 | 2 | -0.4% (0.03) | 4.2% (0.48) | 5.4% (0.51) | 6.0% (0.73) |
+| 2023 to 2026 | 3 | 1.6% (0.19) | 8.8% (1.04) | 4.2% (0.38) | 12.8% (0.84) |
+| 2014 to 2022 | 1 | 1.6% (0.19) | 3.5% (0.41) | 3.8% (0.36) | 3.1% (0.38) |
+| 2014 to 2022 | 2 | 4.9% (0.44) | 3.2% (0.37) | 1.3% (0.17) | 2.2% (0.28) |
+| 2014 to 2022 | 3 | 3.5% (0.33) | 4.9% (0.51) | 4.6% (0.41) | 4.3% (0.48) |
+
+**Answer: the gain came mainly from the rules and not from the new factor.** In 2023 to 2026, the old factors with the new rules had a better Sharpe than version 2 in 2 of 3 groups. We calculated this table after the tests, so it is not a test of its own.
+
 ## Is it luck?
 
 **Random dates.** We moved the votes to other dates, 500 times. The table shows the share of these runs that version 2 beats. Below 50% means that the typical random run was better than our system. Proof needs 95%.
@@ -238,6 +253,8 @@ We used 2014 to 2022 of these stocks to choose the factors and the cut-offs. So 
 | 2023 to 2026 | **Version 2** | 9.1% | 9.2% | 1.01 |
 | 2023 to 2026 | Version 1 | 5.2% | 14.7% | 0.46 |
 | 2023 to 2026 | Buy and hold | 18.5% | 14.8% | 1.35 |
+
+**Random dates:** version 2 has a better Sharpe than only 63% (2014 to 2022) and 14% (2023 to 2026) of 500 runs with votes on random dates.
 
 # Version 1: the first system
 
