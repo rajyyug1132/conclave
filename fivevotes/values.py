@@ -60,10 +60,13 @@ def written(name: str, value: float) -> str:
     return f"{value:.0f}"
 
 
-def _reports(m: Market, s: Settings) -> tuple[pd.DataFrame, pd.DataFrame]:
+FIRST_FILING_DAY = "2011-06-01"  # as in factors.py; version 3 has another day
+
+
+def _reports(m: Market, s: Settings, first_day: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Unplanned reports in the last 30 days, and the number that is too many for this company."""
     planned = m.filings["items"].str.split(",").map(lambda items: bool(PLANNED_ITEMS & set(items)))
-    days = pd.date_range("2011-06-01", m.close.index[-1])
+    days = pd.date_range(first_day, m.close.index[-1])
     daily = m.filings[~planned].groupby(["date", "ticker"]).size().unstack()
     daily = daily.reindex(index=days, columns=m.close.columns).fillna(0)
     recent = daily.rolling(s.filing_days).sum().shift(1)
@@ -73,7 +76,9 @@ def _reports(m: Market, s: Settings) -> tuple[pd.DataFrame, pd.DataFrame]:
     return recent.reindex(m.close.index), limit.reindex(m.close.index)
 
 
-def measure(m: Market, s: Settings, facts: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
+def measure(
+    m: Market, s: Settings, facts: pd.DataFrame | None = None, first_day: str = FIRST_FILING_DAY
+) -> dict[str, pd.DataFrame]:
     """One table for each factor: one row for each day, one column for each stock."""
     daily = m.close.pct_change()
     movement = daily.rolling(s.calm_days).std()
@@ -83,14 +88,16 @@ def measure(m: Market, s: Settings, facts: pd.DataFrame | None = None) -> dict[s
         "dip": m.close.pct_change(s.dip_days)
         / (daily.rolling(s.dip_normal_days).std() * np.sqrt(s.dip_days)),
         "calm": movement / movement.rolling(s.calm_normal_days).median(),
-        "heartbeat": _reports(m, s)[0],
+        "heartbeat": _reports(m, s, first_day)[0],
     }
     if facts is not None:
         values["profit growth"] = _latest(m, facts, "profit")
     return values
 
 
-def votes_from(name: str, value: pd.DataFrame, m: Market, s: Settings) -> pd.DataFrame:
+def votes_from(
+    name: str, value: pd.DataFrame, m: Market, s: Settings, first_day: str = FIRST_FILING_DAY
+) -> pd.DataFrame:
     """The vote that belongs to each value."""
     match name:
         case "trend":
@@ -102,7 +109,7 @@ def votes_from(name: str, value: pd.DataFrame, m: Market, s: Settings) -> pd.Dat
         case "calm":
             good, bad = value < s.calm_low, value > s.calm_high
         case "heartbeat":
-            good, bad = value == 0, (value >= 2) & (value >= _reports(m, s)[1])
+            good, bad = value == 0, (value >= 2) & (value >= _reports(m, s, first_day)[1])
         case "profit growth":
             good, bad = value > 0.10, value < -0.10
         case _:

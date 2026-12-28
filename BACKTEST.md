@@ -2,7 +2,192 @@
 
 Made by `python -m fivevotes report`. All results are after costs. No real money.
 
-## Main result: version 2 on 87 new stocks, 2023 to 2026
+We made three versions. Version 3 is the last one, and its test is the main result. Versions 1 and 2 are below, with all their bad results.
+
+## Main result: version 3, tested one time on 2007 to 2013
+
+**Edge did not pass.** Version 3 has a better Sharpe than 86% of the runs with moved votes. Proof needs 95%. So we have no proof that the votes can predict prices.
+
+**Risk passed.** The worst drop was below 20% in all three groups, also in the crash of 2008.
+
+| Group |  | Profit per year | Volatility | Worst drop | Worst month | Fall in the crash** | Sharpe | In stocks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Version 3** | 4.5% | 8.2% | 15.2% | 6.8% | 13.1% | 0.58 | 40% |
+| 1 | Same factors, rules of version 2 | 7.2% | 9.9% | 17.2% | 6.9% | 14.7% | 0.75 | 49% |
+| 1 | Buy and hold | 7.8% | 26.0% | 65.0% | 23.6% | 64.6% | 0.42 | 100% |
+| 1 | Same money* | 3.9% | 10.4% | 32.3% | 9.6% | 32.0% | 0.42 | 40% |
+| 2 | **Version 3** | 2.9% | 7.2% | 16.3% | 7.0% | 10.4% | 0.44 | 40% |
+| 2 | Same factors, rules of version 2 | 4.5% | 9.3% | 20.3% | 7.0% | 13.7% | 0.52 | 54% |
+| 2 | Buy and hold | 9.5% | 23.3% | 52.0% | 21.1% | 50.7% | 0.51 | 100% |
+| 2 | Same money* | 4.3% | 9.2% | 23.9% | 8.3% | 22.6% | 0.51 | 40% |
+| 3 | **Version 3** | 4.7% | 8.7% | 14.9% | 6.4% | 9.6% | 0.57 | 47% |
+| 3 | Same factors, rules of version 2 | 6.5% | 9.9% | 17.4% | 5.3% | 10.1% | 0.68 | 56% |
+| 3 | Buy and hold | 7.9% | 22.3% | 52.0% | 15.9% | 50.2% | 0.45 | 100% |
+| 3 | Same money* | 4.3% | 10.6% | 27.7% | 7.3% | 26.6% | 0.45 | 47% |
+| All | **Version 3** | 4.1% | 7.6% | 15.1% | 6.6% | 11.1% | 0.57 |  |
+| All | Same factors, rules of version 2 | 6.1% | 9.2% | 17.7% | 6.3% | 12.9% | 0.69 |  |
+| All | Buy and hold | 8.4% | 23.4% | 55.6% | 20.2% | 55.2% | 0.46 |  |
+| All | Same money* | 4.2% | 9.9% | 27.2% | 8.4% | 27.0% | 0.47 |  |
+
+*Buy and hold with the same share of the money in stocks as version 3. **From the highest close of the S&P 500 index on 9 October 2007 to its lowest close on 9 March 2009.
+
+![The value of one dollar in each group, 2007 to 2013](docs/growth_v3.svg)
+
+**What we got, and what it cost.** With equal money in the three groups, version 3 fell 15% at worst, and buy and hold fell 56%. But it made 4.1% per year, and buy and hold made 8.4%.
+
+**The new limits of version 3 did not make a better system.** The same five factors with the rules of version 2 made more profit (6.1% per year) and had a better Sharpe (0.69 against 0.57) in all three groups. The new limits made the worst drop smaller. Without them, it was above 20% in group 2.
+
+**Read this test with care.**
+
+- **Only companies that still exist are in the test.** Banks such as Lehman Brothers and Washington Mutual are missing. So 2008 looks better than it was, for all rows.
+- We and the AI know that 2008 was a crash. A trend factor and loss limits usually look good in a crash.
+- The three groups have the same years, so they are not three separate proofs. The industry codes are from today. The Sharpe uses a risk-free rate of 0, and cash earns nothing.
+- The rules of version 2 look better here. We do not go back to them, because we would choose with knowledge of the answer.
+
+## Version 3: what we predicted, and what happened
+
+We wrote the predictions and the pass lines in [V3_PLAN.md](V3_PLAN.md) before the download. The rules were frozen at 04:58:53 UTC on 28 December 2026, GitHub received the seal at 04:58:54 UTC, and the test started at 05:02:15 UTC, after the download. Anyone can check the time of the push in the [public activity of the repository](https://github.com/rajyyug1132/conclave/activity).
+
+| Prediction | Result |  |
+| --- | --- | --- |
+| Less profit per year than buy and hold in at least 2 groups | 3 of 3 | correct |
+| Risk passes: worst drop below 20% in all groups | 15.2%, 16.3%, 14.9% | correct |
+| Worst drop less than half of that of buy and hold in all groups | 3 of 3 | correct |
+| Edge does not pass: below 95% | 86% | correct |
+| Sharpe less than 0.15 away from the same factors with the rules of version 2, in all groups | 0.17, 0.08, 0.11 | **wrong** |
+
+## Version 3: results against our targets and limits
+
+| Target or limit | Group 1 | Group 2 | Group 3 |
+| --- | --- | --- | --- |
+| Profit in one month: 1% | average 0.37%, **missed**; reached in 39% of months | average 0.24%, **missed**; reached in 29% of months | average 0.39%, **missed**; reached in 39% of months |
+| Loss on one trade: 1% of the account, with costs | 1.09%, **missed** | 1.00%, met | 1.05%, **missed** |
+| One stock: 10% at a buy, back to 10% above 12% | largest 10.7% | largest 11.2% | largest 11.1% |
+| One sector: 25% at a buy, back to 25% above 30% | largest 25.2% | largest 25.4% | largest 25.5% |
+| Loss in one month: no new buys after 5% | worst 6.8%; acted 4 times | worst 7.0%; acted 2 times | worst 6.4%; acted 3 times |
+| Half size: from 10% below the highest value | started 13 times | started 16 times | started 16 times |
+| Total drop: sell all at 20% and stay out | 15.2%, met | 16.3%, met | 14.9%, met |
+
+The loss at a stop includes both costs, so a normal stop loses exactly 1.00%. A trade can lose a little more if the price jumps past the stop.
+
+## Version 3: did each limit help?
+
+We switch off one limit and keep the others. Each cell shows the profit per year, the worst drop and the Sharpe. We calculated this after the test, and we change no rule.
+
+|  | Group 1 | Group 2 | Group 3 |
+| --- | --- | --- | --- |
+| **Version 3, all limits on** | 4.5%, 15.2% (0.58) | 2.9%, 16.3% (0.44) | 4.7%, 14.9% (0.57) |
+| Off: Half size after a 10% loss | 7.3%, 17.0% (0.77) | -1.6%, 20.2% (-0.34) | 6.8%, 16.4% (0.72) |
+| Off: At most 25% in one sector at a buy, back to 25% above 30% | 4.4%, 15.2% (0.57) | 2.9%, 16.3% (0.44) | 4.9%, 15.7% (0.59) |
+| Off: One stock back to 10% above 12% | 4.5%, 15.2% (0.58) | 2.9%, 16.3% (0.44) | 4.7%, 14.9% (0.57) |
+| Off: No new buys after a 5% loss in a month | 4.5%, 15.2% (0.58) | 3.0%, 16.3% (0.44) | 4.7%, 15.1% (0.57) |
+| Off: Sell all and stay out after a 20% loss | 4.5%, 15.2% (0.58) | 2.9%, 16.3% (0.44) | 4.7%, 14.9% (0.57) |
+
+- **Half size mattered most, in both directions.** In groups 1 and 3 it cost 2% to 3% of profit per year, mainly in 2009, 2010 and 2012 (see the table for each year). In group 2 it saved the system: without it, the account fell 20% in 2009, sold all and stayed out.
+- **Two limits never acted.** No stock grew above 12% and no account fell 20%. So this test says nothing about these two rules.
+- **The sector limit** acted only at buys, and changed little.
+
+## Version 3: why each factor, and did it help?
+
+**Alone:** did stocks with a higher vote have a better next month? The number is a t-value, and about 2 is normal proof. **Helped:** the Sharpe of version 3, minus its Sharpe if this factor always votes 0. Groups 1, 2 and 3.
+
+| Factor | Why we chose it | What one source found | Alone | Helped |
+| --- | --- | --- | --- | --- |
+| **Trend** | Stay out of long falls. | Rules with a moving average on the Dow Jones index, 1897 to 1986: after a buy signal, returns were higher and calmer than after a sell signal ([Brock, Lakonishok and LeBaron, 1992](https://econpapers.repec.org/RePEc:bla:jfinan:v:47:y:1992:i:5:p:1731-64)). | -0.8, -0.2, -0.4 | -0.03, +0.03, +0.22 |
+| **Strength** | Stocks that rose more than others often continue for some months. | Buying the past winners and selling the past losers made a profit over the next 3 to 12 months ([Jegadeesh and Titman, 1993](https://econpapers.repec.org/RePEc:bla:jfinan:v:48:y:1993:i:1:p:65-91)). | -1.5, -2.0, -1.7 | -0.38, -0.25, -0.11 |
+| **Dip** | After a large fall in one week, a price often recovers a part of it. | The winners and losers of one week often turned around in the next week ([Lehmann, 1990](https://www.nber.org/papers/w2533)). | +0.4, -0.8, +0.8 | +0.11, -0.30, -0.06 |
+| **Calm** | Take less risk when prices move more than normal. | Portfolios that take less risk when prices move a lot had a better Sharpe ([Moreira and Muir, 2017](https://www.nber.org/papers/w22208)). | +1.4, -0.7, -0.7 | +0.10, -0.05, +0.30 |
+| **Heartbeat** | Many unplanned reports can be a warning. | Companies that file 8-K reports more often had lower returns later ([Zhao, 2017](https://econpapers.repec.org/RePEc:inm:ormnsc:v:63:y:2017:i:5:p:1382-1404)). | -0.8, +1.2, +0.6 | +0.08, -0.10, +0.08 |
+
+**Helped in all three groups: none. No factor has proof here.** Strength made the result worse in all three groups. Stocks with a high strength vote had a worse next month than the others in each year from 2008 to 2011, in all three groups. So the factor with the most famous source was our worst one in this test.
+
+**About the sources.** We looked for them on 28 December, after we chose the factors. So they explain the ideas, but they were not the reason for our choice. We opened the page with the summary of each paper, and not the full paper. Their rules are not the same as ours.
+
+**Where our own factor came from.** The AI assistant proposed the filing heartbeat in its first plan on 27 December 2026, and named no source. On the same evening, it had read notes about StockRAG, an earlier project of Yyug that works with SEC reports. That is probably the origin, but we cannot prove it. **The idea is not new:** one day later, we found that Zhao had published a close idea in 2017. That paper compares companies by how often they file. Our factor compares a company with its own normal rate, and it leaves out planned reports.
+
+## Version 3: is it luck?
+
+We moved all five votes of all stocks together, to all 1642 possible dates. The table shows the share of these runs that version 3 beats. The main number is the Sharpe of all groups together. Proof needs 95%.
+
+| Version 3 has | Group 1 | Group 2 | Group 3 | **All together** |
+| --- | --- | --- | --- | --- |
+| Better Sharpe | 90% | 59% | 82% | 86% |
+| Smaller worst drop | 93% | 79% | 85% | 85% |
+| More profit | 89% | 58% | 84% | 86% |
+
+**Answer: we have no proof of an edge.** The number is below the line that we set before the test.
+
+## Version 3: each year
+
+| Group |  | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Version 3** | 11.5% | -13.6% | 4.3% | 5.9% | -5.3% | 7.1% | 26.2% |
+| 1 | Version 3 without half size | 11.5% | -14.8% | 8.6% | 10.1% | -3.9% | 16.7% | 28.3% |
+| 1 | Buy and hold | 6.2% | -45.5% | 42.5% | 17.3% | 1.2% | 27.7% | 34.9% |
+| 2 | **Version 3** | 3.9% | -7.9% | 1.6% | 6.9% | -5.1% | -0.3% | 24.3% |
+| 2 | Version 3 without half size | 3.9% | -11.0% | -3.5% | 0.0% | 0.0% | 0.0% | 0.0% |
+| 2 | Buy and hold | 10.8% | -37.4% | 29.3% | 23.2% | 6.2% | 12.2% | 43.2% |
+| 3 | **Version 3** | 2.2% | -8.5% | 3.9% | 10.6% | -1.7% | 5.0% | 24.4% |
+| 3 | Version 3 without half size | 2.2% | -8.5% | 8.2% | 15.3% | -2.1% | 9.4% | 26.4% |
+| 3 | Buy and hold | -4.5% | -25.9% | 20.4% | 18.8% | 10.0% | 14.8% | 32.9% |
+
+Group 1: 288 trades, 56% with a profit, 81 days on average; group 2: 296 trades, 53% with a profit, 78 days on average; group 3: 283 trades, 53% with a profit, 80 days on average.
+
+## Version 3 on the years that we already knew
+
+This is not a test. We made version 3 with knowledge of these years.
+
+| Years | Group | Profit per year | Worst drop | Sharpe |
+| --- | --- | --- | --- | --- |
+| 2023 to 2026 | 1 | 12.7% | 8.8% | 1.47 |
+| 2023 to 2026 | 2 | 3.7% | 9.3% | 0.44 |
+| 2023 to 2026 | 3 | 8.7% | 9.3% | 1.04 |
+| 2014 to 2022 | 1 | 3.3% | 13.4% | 0.40 |
+| 2014 to 2022 | 2 | 2.2% | 15.8% | 0.29 |
+| 2014 to 2022 | 3 | 4.3% | 13.7% | 0.48 |
+
+## Version 3: which stocks are in the test, and which are missing
+
+The S&P 500 had 500 members on 2006-12-27. We could not find an SEC id of today for 188 of them: most of these companies were bought, failed or changed their ticker. 87 were in our older groups. From the other 225 names, we drew 115 until 87 passed.
+
+- **Group 1:** NI, HBAN, AAPL, PEG, CL, AVY, BSX, NBR, NVDA, WHR, NOC, PNC, EFX, MAS, MS, TXT, EMN, BMY, IP, SNA, MCO, ADSK, GIS, EBAY, SCHW, PFG, TEX, KLAC, OMC
+- **Group 2:** PAYX, DHI, LNC, DOV, TSN, PGR, QCOM, TGT, NEM, EXC, SYK, MBI, ADM, D, CVS, SSP, ADP, RF, VRSN, HAL, ECL, HON, BIIB, ITW, HAS, GT, KMB, MO, NOV
+- **Group 3:** DTE, ATI, GD, SO, PHM, KR, AZO, DUK, SWK, CTAS, EOG, VNO, HUM, ROK, PPG, FHN, RHI, STZ, UPS, CNP, LMT, AEP, ALL, ZION, DRI, XEL, BEN, BAX, SANM
+
+These 28 drawn names did not pass:
+
+| Name | Reason |
+| --- | --- |
+| BUD | no prices on 1131 of 2265 days |
+| MNST | another company: HANSEN NATURAL CORP and not Monster Worldwide |
+| WM | another company: WASTE MANAGEMENT INC and not Washington Mutual |
+| SLE | no data for this ticker (HTTP 400) |
+| PDCO | no data for this ticker (HTTP 404) |
+| SUN | no prices on 1944 of 2265 days |
+| MI | no data for this ticker (HTTP 400) |
+| STI | no data for this ticker (HTTP 400) |
+| XRX | no 8-K report before 2007 under this SEC id |
+| CMA | no data for this ticker (HTTP 400) |
+| EQR | no data for this ticker (HTTP 400) |
+| CCU | no 8-K report before 2007 under this SEC id |
+| SNDK | no data for this ticker (HTTP 400) |
+| CI | no 8-K report before 2007 under this SEC id |
+| MDT | no 8-K report before 2007 under this SEC id |
+| DELL | no data for this ticker (HTTP 400) |
+| PX | no data for this ticker (HTTP 404) |
+| JNPR | no data for this ticker (HTTP 404) |
+| YUM | another company: YUM BRANDS INC and not Tricon Global Restaurants |
+| CC | no data for this ticker (HTTP 400) |
+| PD | no data for this ticker (HTTP 400) |
+| ASH | no 8-K report before 2007 under this SEC id |
+| SNV | no data for this ticker (HTTP 400) |
+| HES | no data for this ticker (HTTP 404) |
+| ADCT | no data for this ticker (HTTP 400) |
+| DOW | no data for this ticker (HTTP 400) |
+| IGT | no data for this ticker (HTTP 404) |
+| BK | no data for this ticker (HTTP 400) |
+
+# Version 2: 87 new stocks, 2023 to 2026
 
 | Group |  | Profit per year | Volatility | Worst drop | Worst month | Sharpe | Winners** | In stocks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

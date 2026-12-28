@@ -1,4 +1,4 @@
-"""Collect the curves, votes and trades for the demo page: web/data.json and trades_v2.csv."""
+"""Collect the curves, votes and trades for the demo page, and write the lists of all trades."""
 
 import json
 from dataclasses import asdict
@@ -7,13 +7,13 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from . import analysis, audit, data, v2
+from . import analysis, audit, data, report_v3, v2, v3, v3_open
 from .analysis import Group
 from .experiments import Lab, curve_numbers
 from .factors import NAMES
 from .report import ROOT, WEB, plain, year_returns
 from .settings import MAIN, OPEN_PERIOD, SEALED_PERIOD, Settings
-from .values import MEASURES, measure, votes_from, written
+from .values import FIRST_FILING_DAY, MEASURES, measure, votes_from, written
 
 # The words for each vote, in the order +1, 0, -1.
 WORDS = {
@@ -97,14 +97,14 @@ def curve(equity: pd.Series) -> list[float]:
     return [round(float(v), 4) for v in equity.to_numpy()[weekly(len(equity))]]
 
 
-def signal_votes(lab: Lab, trade: dict) -> list[int]:
+def signal_votes(lab: Lab | v3.Lab3, trade: dict) -> list[int]:
     """The five votes on the day of the decision, one day before the trade."""
     close = lab.market.close
     day, stock = close.index.get_loc(trade["signal"]), close.columns.get_loc(trade["stock"])
     return [int(vote) for vote in lab.votes[:, day, stock]]
 
 
-def all_votes(lab: Lab) -> dict[str, str]:
+def all_votes(lab: Lab | v3.Lab3) -> dict[str, str]:
     votes = lab.votes[:, lab.window]
     return {name: pack(votes[:, :, i]) for i, name in enumerate(lab.market.close.columns)}
 
@@ -152,6 +152,38 @@ def version1(period) -> dict:
     }
 
 
+# ---- One trade of version 2 or 3 ----
+
+
+def page_trade(trade: dict, votes: list[int]) -> dict:
+    return {
+        "stock": trade["stock"],
+        "bought": date(trade["bought"]),
+        "sold": date(trade["sold"]),
+        "result": round(trade["result"], 4),
+        "why": trade["why"],
+        "votes": votes,
+    }
+
+
+def csv_row(group: int, trade: dict, names: list[str], votes: list[int], values: dict) -> dict:
+    """One line of trades_v2.csv or trades_v3.csv, with the five values of the day before."""
+    row = {
+        "group": group,
+        "stock": trade["stock"],
+        "bought": date(trade["bought"]),
+        "sold": date(trade["sold"]),
+        "result": f"{trade['result']:.2%}",
+        "votes": f"{sum(votes):+d}",
+        "votes_for": " + ".join(with_vote(names, votes, 1)) or "none",
+        "votes_against": " + ".join(with_vote(names, votes, -1)) or "none",
+        "sold_because": trade["why"],
+    }
+    for name in names:
+        row[f"{name} value"] = written(name, values[name].at[trade["signal"], trade["stock"]])
+    return row
+
+
 # ---- Version 2 ----
 
 
@@ -168,31 +200,6 @@ def risk_used(group: Group) -> dict:
         "stocks": max(held),
         "average_stocks": round(float(np.mean(held)), 1),
         "average_size": round(float(np.mean(analysis.sizes(result))), 3),
-    }
-
-
-def version2_trade(trade: dict, votes: list[int]) -> dict:
-    return {
-        "stock": trade["stock"],
-        "bought": date(trade["bought"]),
-        "sold": date(trade["sold"]),
-        "result": round(trade["result"], 4),
-        "why": trade["why"],
-        "votes": votes,
-    }
-
-
-def csv_row(group: int, trade: dict, votes: list[int]) -> dict:
-    return {
-        "group": group,
-        "stock": trade["stock"],
-        "bought": date(trade["bought"]),
-        "sold": date(trade["sold"]),
-        "result": f"{trade['result']:.2%}",
-        "votes": f"{sum(votes):+d}",
-        "votes_for": " + ".join(with_vote(v2.CHOSEN, votes, 1)) or "none",
-        "votes_against": " + ".join(with_vote(v2.CHOSEN, votes, -1)) or "none",
-        "sold_because": trade["why"],
     }
 
 
@@ -238,14 +245,81 @@ def version2(groups: list[Group]) -> dict:
         values = measure(lab.market, rules, group.facts)
         for trade in group.result.trades:
             votes = signal_votes(lab, trade)
-            row = csv_row(group.number, trade, votes)
-            for name in v2.CHOSEN:
-                value = values[name].at[trade["signal"], trade["stock"]]
-                row[f"{name} value"] = written(name, value)
-            rows.append(row)
-            found["trades"].append(version2_trade(trade, votes))
+            rows.append(csv_row(group.number, trade, v2.CHOSEN, votes, values))
+            found["trades"].append(page_trade(trade, votes))
     pd.DataFrame(rows).to_csv(ROOT / "trades_v2.csv", index=False)
     return found
+
+
+# ---- Version 3 ----
+
+
+def rounded(value):
+    """Shorter numbers, for a smaller file."""
+    if isinstance(value, dict):
+        return {key: rounded(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [rounded(item) for item in value]
+    return round(float(value), 5) if isinstance(value, float) else value
+
+
+def version3() -> dict:
+    """The 87 stocks of 2007 to 2013. Also writes trades_v3.csv."""
+    result, labs = report_v3.saved(), report_v3.labs()
+    days = labs[0].market.close.index[labs[0].window]
+    found = {
+        "names": report_v3.NAMES,
+        "buy": v3.RULES.buy_at,
+        "sell": v3.RULES.sell_at,
+        "opened_at": result["opened_at"],
+        "all_days": [date(d) for d in days],
+        "days": [date(d) for d in days[weekly(len(days))]],
+        "random": result["random"],
+        "together": {
+            name: curve_numbers(report_v3.together(name)) for name in ("v3", "v2_rules", "hold")
+        },
+        "predictions": report_v3.predictions(),
+        "limits": report_v3.limits(),
+        "limits_off": report_v3.limits_off(),
+        "factors": [
+            {
+                "name": name,
+                "why": report_v3.SOURCES[name][0],
+                "found": report_v3.SOURCES[name][1],
+                "source": report_v3.SOURCES[name][2],
+                "link": report_v3.SOURCES[name][3],
+                "helped": report_v3.helped(k),
+            }
+            for k, name in enumerate(report_v3.NAMES)
+        ],
+        "groups": [],
+        "no_buy_reasons": report_v3.NO_BUY,
+        "no_buys": {},
+        "votes": {},
+        "trades": [],
+    }
+    rows = []
+    for g, (lab, saved) in enumerate(zip(labs, result["test"], strict=True)):
+        equity = report_v3.curves(g)
+        shown = ("v3", "v2_rules", "hold")
+        found["groups"].append(
+            {
+                "numbers": {name: curve_numbers(equity[name]) for name in (*shown, "same")},
+                "invested": saved["v3"]["invested"],
+                "crash": {name: report_v3.fall_in_crash(equity[name]) for name in shown},
+                "curves": {name: curve(equity[name]) for name in shown},
+                "years": {name: report_v3.year_changes(equity[name]) for name in shown},
+            }
+        )
+        found["votes"] |= all_votes(lab)
+        found["no_buys"] |= report_v3.no_buys(lab)
+        values = measure(lab.market, MAIN, first_day=v3_open.FIRST_FILING)
+        for trade in lab.test().trades:
+            votes = signal_votes(lab, trade)
+            rows.append(csv_row(g + 1, trade, report_v3.NAMES, votes, values))
+            found["trades"].append(page_trade(trade, votes))
+    pd.DataFrame(rows).to_csv(ROOT / "trades_v3.csv", index=False)
+    return rounded(plain(found))
 
 
 # ---- The measured value behind each vote ----
@@ -260,14 +334,16 @@ def small(name: str, column: pd.Series) -> list[int | None]:
     return [None if pd.isna(value) else round(value * step) for value in limited]
 
 
-def write_values(number: int, names: list[str], parts: list[tuple], period) -> None:
-    """web/values_1.json or values_2.json. parts: market, settings, facts and the frozen votes."""
+def write_values(
+    number: int, names: list[str], parts: list[tuple], period, first_day: str = FIRST_FILING_DAY
+) -> None:
+    """web/values_1.json, _2 or _3. parts: market, settings, facts and the frozen votes."""
     stocks = {}
     for market, settings, facts, votes in parts:
         window = market.close.loc[period[0] : period[1]].index
-        values = measure(market, settings, facts)
+        values = measure(market, settings, facts, first_day)
         for k, name in enumerate(names):
-            again = votes_from(name, values[name], market, settings)
+            again = votes_from(name, values[name], market, settings, first_day)
             if not np.array_equal(again.to_numpy(), votes[k]):
                 raise RuntimeError(f"The value of {name} does not give the frozen vote.")
         for stock in market.close.columns:
@@ -293,6 +369,10 @@ def write(built: dict, seal, sealed, second, groups: list[Group]) -> None:
         page["sealed_page"] = version1(sealed["period"])
     if second:
         page["v2_page"] = version2(groups)
+    if v3_open.RESULT.exists():
+        page["v3"] = version3()
+        third = [(lab.market, MAIN, None, lab.votes) for lab in report_v3.labs()]
+        write_values(3, NAMES, third, v3_open.PERIOD, v3_open.FIRST_FILING)
     WEB.mkdir(exist_ok=True)
     market = data.load()
     last_day = SEALED_PERIOD[1] if sealed else OPEN_PERIOD[1]

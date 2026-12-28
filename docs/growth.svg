@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 664" font-family="Arial, sans-serif" font-size="13" fill="#333"><rect width="860" height="664" fill="#fff"/><rect x="52" y="12" width="14" height="4" fill="#0f8a5f"/>
-<text x="72" y="19" >Version 2</text>
-<rect x="202" y="12" width="14" height="4" fill="#b07d1a"/>
-<text x="222" y="19" >Buy and hold</text>
-<rect x="352" y="12" width="14" height="4" fill="#6c86a8"/>
-<text x="372" y="19" >Version 1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 664" font-family="Arial, sans-serif" font-size="13" fill="#333"><rect width="860" height="664" fill="#fff"/><rect x="52" y="12" width="14" height="4" fill="#6c86a8"/>
+<text x="72" y="19" >Version 1</text>
+<rect x="222" y="12" width="14" height="4" fill="#b07d1a"/>
+<text x="242" y="19" >Buy and hold</text>
+<rect x="392" y="12" width="14" height="4" fill="#0f8a5f"/>
+<text x="412" y="19" >Version 2</text>
 <text x="52" y="48" font-weight="600">Group 1: value of $1.00</text>
 <line x1="52" x2="850" y1="218.0" y2="218.0" stroke="#ddd"/>
 <line x1="52" x2="850" y1="215.5" y2="215.5" stroke="#ddd"/>

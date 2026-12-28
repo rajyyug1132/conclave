@@ -1,16 +1,16 @@
 """Commands: python -m fivevotes [command]
 
-all                do every step: download, sealed tests again, reports, tests (about 11 minutes)
+all                do every step: download, sealed tests again, reports, tests (about 20 minutes)
 fetch              download prices and SEC filing dates of the 29 old stocks
 test               run version 1 on 2014 to 2022, with all four designs
-explain STOCK DAY  show the five values and votes, for example: explain COF 2026-12-11
+explain STOCK DAY  show the five values and votes, for example: explain AAPL 2008-10-10
 open               run the sealed test of version 1 again
 v2-factors         show the score of each of the ten factors alone, 2014 to 2022
 extra-factors      the same score for volume and market regime, which we do not use
 v2-open            show the saved result of version 2
 v2-repeat          download the 87 new stocks and run version 2 again
 audit              the known weak points of version 2 in numbers, about 1 minute
-report             write BACKTEST.md, BACKTEST.json, trades_v2.csv and web/data.json
+report             write BACKTEST.md, the lists of trades and the data of the page
 v3-check           version 3 on the 87 stocks of version 2, in years that we already knew
 v3-open            show the saved result of version 3 (the first call was the test)
 v3-repeat          download the stocks of 2007 to 2013 and run version 3 again
@@ -21,7 +21,7 @@ import json
 import subprocess
 import sys
 
-from . import analysis, audit, data, extra, page, report, seal, v2, v3_open
+from . import analysis, audit, data, extra, page, report, report_v3, seal, v2, v3, v3_open
 from .experiments import Lab, curve_numbers, numbers
 from .factors import NAMES, all_votes
 from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD, STOCKS
@@ -49,16 +49,23 @@ def test() -> None:
 
 def explain(stock: str, day: str) -> None:
     """The five values and votes of one stock. The system knows nothing after this day."""
+    names, rules, levels, extra_values = NAMES, MAIN, MAIN, {}
     if stock in STOCKS:
-        names, rules, facts = NAMES, MAIN, None
         market = data.load().cut(day)
         votes = all_votes(market, rules)
-    else:
-        names, rules = v2.CHOSEN, v2.MAIN_V2
-        market, facts = v2.load(data.DATA / f"new{group_of(stock)}")
+    elif group := group_of(stock, v2.open_new()["groups"]):
+        names, rules, levels = v2.CHOSEN, v2.MAIN_V2, v2.MAIN_V2
+        market, facts = v2.load(data.DATA / f"new{group}")
         market, facts = market.cut(day), facts[facts.date <= day]
-        votes = v2.candidates(market, facts, rules)
-    values = measure(market, rules, facts)
+        votes, extra_values = v2.candidates(market, facts, rules), {"facts": facts}
+    elif group := group_of(stock, report_v3.saved()["groups"]):
+        rules = v3.RULES
+        market = report_v3.labs()[group - 1].market.cut(day)
+        votes = v3.all_votes(market, v3_open.FIRST_FILING)
+        extra_values = {"first_day": v3_open.FIRST_FILING}
+    else:
+        raise SystemExit(f"{stock} is not one of our 203 stocks.")
+    values = measure(market, levels, **extra_values)
     votes = {name: int(votes[name][stock].iloc[-1]) for name in names}
     total = sum(votes.values())
     print(f"{stock} after the close on {market.close.index[-1]:%d %b %Y}")
@@ -70,11 +77,9 @@ def explain(stock: str, day: str) -> None:
     print(f"Buy at {rules.buy_at:+d} or more, sell at {rules.sell_at} or less.")
 
 
-def group_of(stock: str) -> int:
-    for number, stocks in enumerate(v2.open_new()["groups"], 1):
-        if stock in stocks:
-            return number
-    raise SystemExit(f"{stock} is not one of our 116 stocks.")
+def group_of(stock: str, groups: list[list[str]]) -> int:
+    """1, 2 or 3, or 0 if the stock is in none of them."""
+    return next((number for number, names in enumerate(groups, 1) if stock in names), 0)
 
 
 def extra_factors() -> None:
@@ -92,6 +97,8 @@ def everything() -> None:
         ["v2-factors"],
         ["extra-factors"],
         ["v2-repeat"],
+        ["v3-check"],
+        ["v3-repeat"],
         ["audit"],
         ["report"],
     ]

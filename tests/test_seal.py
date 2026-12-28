@@ -2,7 +2,7 @@
 
 import json
 
-from fivevotes import seal, v2
+from fivevotes import seal, v2, v3_open
 
 
 def test_version_1_is_unchanged():
@@ -12,3 +12,7 @@ def test_version_1_is_unchanged():
 
 def test_version_2_is_unchanged():
     assert json.loads(v2.SEAL.read_text())["rules"] == v2.rules_hash()
+
+
+def test_version_3_is_unchanged():
+    assert json.loads(v3_open.SEAL.read_text())["rules"] == v3_open.rules_hash()

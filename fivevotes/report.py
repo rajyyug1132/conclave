@@ -6,7 +6,7 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from . import analysis, audit, chart, data, v2
+from . import analysis, audit, chart, data, report_v3, v2, v3_open
 from .analysis import Group
 from .experiments import Lab, curve_numbers, numbers, sharpe
 from .factors import NAMES
@@ -193,11 +193,8 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
     head = ["Group", "", "Profit per year", "Volatility", "Worst drop", "Worst month"]
     head += ["Sharpe", "Winners**", "In stocks"]
     return [
-        "# Backtest report",
         "",
-        "Made by `python -m fivevotes report`. All results are after costs. No real money.",
-        "",
-        "## Main result: version 2 on 87 new stocks, 2023 to 2026",
+        "# Version 2: 87 new stocks, 2023 to 2026",
         "",
         *table(head, comparison_rows(result, groups)),
         "",
@@ -530,6 +527,23 @@ def version2_text(result: dict) -> list[str]:
 # ---- Write all files ----
 
 
+def known_years() -> list[tuple[str, int, dict]]:
+    """Version 3 on the three groups of version 2, in years that we already knew."""
+
+    def version_3(group: int, period) -> dict:
+        return numbers(analysis.version_3_known(group, period).test())
+
+    return [
+        (
+            f"{period[0][:4]} to {period[1][:4]}",
+            g,
+            numbers(analysis.version_3_known(g, period).test()),
+        )
+        for period in (SEALED_PERIOD, OPEN_PERIOD)
+        for g in range(1, v2.GROUPS + 1)
+    ]
+
+
 def build() -> None:
     from . import page, seal  # here, because the seal also uses this file
 
@@ -538,7 +552,19 @@ def build() -> None:
 
     built, sealed, second = study(OPEN_PERIOD, note="report"), saved(seal.RESULT), saved(v2.RESULT)
     groups = analysis.load_all() if second else []
-    text = []
+    text = [
+        "# Backtest report",
+        "",
+        "Made by `python -m fivevotes report`. All results are after costs. No real money.",
+        "",
+        "We made three versions. Version 3 is the last one, and its test is the main result. "
+        "Versions 1 and 2 are below, with all their bad results.",
+        "",
+    ]
+    third = report_v3.saved() if v3_open.RESULT.exists() else None
+    if third:
+        text += report_v3.text(known_years())
+        chart.growth(ROOT / "docs" / "growth_v3.svg", report_v3.panels())
     if second:
         text += summary_text(second, groups) + targets_text(second, groups)
         text += (

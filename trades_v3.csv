@@ -1,0 +1,868 @@
+group,stock,bought,sold,result,votes,votes_for,votes_against,sold_because,trend value,strength value,dip value,calm value,heartbeat value
+1,AAPL,2007-01-04,2007-01-12,12.33%,+3,trend + strength + heartbeat,none,sell vote,+18.69%,96.6%,+0.49,0.93 times,0
+1,NI,2007-01-04,2007-01-31,-1.07%,+3,trend + strength + calm,none,sell vote,+11.20%,75.9%,+0.44,0.64 times,1
+1,SNA,2007-01-04,2007-02-02,6.52%,+3,trend + strength + calm,none,sell vote,+13.37%,72.4%,+0.44,0.67 times,1
+1,TXT,2007-01-04,2007-02-07,0.76%,+3,trend + calm + heartbeat,none,sell vote,+6.06%,41.4%,+0.57,0.79 times,0
+1,AVY,2007-01-04,2007-02-14,-0.67%,+3,trend + strength + calm,none,sell vote,+12.26%,79.3%,+0.12,0.86 times,1
+1,EMN,2007-01-31,2007-02-16,1.86%,+3,trend + dip + heartbeat,none,sell vote,+5.68%,58.6%,-3.30,1.20 times,0
+1,KLAC,2007-01-04,2007-03-02,2.50%,+3,trend + strength + calm,none,sell vote,+7.60%,86.2%,-0.12,0.64 times,1
+1,EFX,2007-02-07,2007-03-05,-12.11%,+3,trend + strength + heartbeat,none,stop,+12.36%,72.4%,+0.42,0.95 times,0
+1,OMC,2007-02-02,2007-03-09,0.87%,+3,trend + calm + heartbeat,none,sell vote,+11.22%,65.5%,+0.86,0.62 times,0
+1,MS,2007-01-04,2007-03-12,-7.66%,+3,trend + strength + calm,none,sell vote,+19.96%,89.7%,+0.93,0.85 times,1
+1,TEX,2007-01-05,2007-03-12,16.12%,+3,trend + strength + dip,none,sell vote,+23.55%,86.2%,-1.25,1.25 times,1
+1,MCO,2007-01-04,2007-03-13,-13.11%,+4,trend + strength + calm + heartbeat,none,stop,+13.69%,93.1%,+0.13,0.69 times,0
+1,NVDA,2007-01-04,2007-04-02,-20.32%,+3,trend + strength + calm,none,sell vote,+27.21%,100.0%,-0.45,0.65 times,1
+1,WHR,2007-02-16,2007-04-25,9.51%,+3,trend + calm + heartbeat,none,sell vote,+9.93%,37.9%,+0.87,0.86 times,0
+1,EFX,2007-04-03,2007-04-25,9.16%,+3,strength + calm + heartbeat,none,sell vote,+1.07%,89.7%,-0.46,0.83 times,0
+1,ADSK,2007-01-04,2007-04-27,1.86%,+3,trend + strength + calm,none,sell vote,+10.66%,69.0%,+0.32,0.58 times,2
+1,SNA,2007-03-28,2007-04-27,13.90%,+3,trend + strength + heartbeat,none,sell vote,+7.29%,69.0%,-0.39,0.93 times,0
+1,NOC,2007-04-27,2007-05-09,1.77%,+3,trend + dip + heartbeat,none,sell vote,+7.07%,55.2%,-1.30,1.28 times,0
+1,SCHW,2007-01-12,2007-05-23,3.53%,+4,trend + strength + calm + heartbeat,none,sell vote,+18.34%,75.9%,+0.94,0.63 times,0
+1,NI,2007-04-25,2007-05-30,-9.86%,+4,trend + strength + calm + heartbeat,none,stop,+7.17%,79.3%,-0.58,0.79 times,0
+1,OMC,2007-03-19,2007-06-04,0.69%,+3,trend + dip + heartbeat,none,sell vote,+7.91%,37.9%,-1.03,1.17 times,0
+1,PEG,2007-04-25,2007-06-04,-2.43%,+3,trend + strength + calm,none,sell vote,+32.08%,96.6%,+0.79,0.87 times,3
+1,CL,2007-01-04,2007-06-12,3.20%,+3,trend + calm + heartbeat,none,sell vote,+8.14%,62.1%,+0.93,0.67 times,0
+1,BMY,2007-05-03,2007-06-20,9.83%,+3,trend + strength + dip,none,sell vote,+14.15%,75.9%,-1.32,1.07 times,3
+1,ADSK,2007-05-09,2007-06-25,8.77%,+3,trend + strength + calm,none,sell vote,+11.74%,75.9%,+0.97,0.67 times,2
+1,TXT,2007-05-31,2007-07-05,6.29%,+4,trend + strength + calm + heartbeat,none,sell vote,+15.35%,72.4%,+0.69,0.60 times,0
+1,SCHW,2007-06-22,2007-07-06,3.51%,+3,trend + strength + heartbeat,none,sell vote,+13.22%,72.4%,-0.01,1.08 times,0
+1,IP,2007-05-23,2007-07-16,3.52%,+3,trend + calm + heartbeat,none,sell vote,+11.84%,37.9%,+0.00,0.88 times,0
+1,EBAY,2007-03-06,2007-07-18,11.24%,+4,strength + dip + calm + heartbeat,none,sell vote,+1.86%,96.6%,-1.97,0.65 times,0
+1,KLAC,2007-03-28,2007-07-18,12.99%,+3,trend + strength + calm,none,sell vote,+14.96%,89.7%,+0.38,0.81 times,2
+1,EFX,2007-07-11,2007-07-18,1.79%,+3,trend + strength + calm,none,sell vote,+13.41%,79.3%,-0.16,0.84 times,2
+1,MS,2007-07-12,2007-07-19,-0.36%,+3,trend + strength + dip,none,sell vote,+6.43%,72.4%,-1.14,1.24 times,2
+1,SNA,2007-07-17,2007-07-26,8.93%,+3,trend + strength + heartbeat,none,sell vote,+3.13%,69.0%,-0.31,1.24 times,0
+1,KLAC,2007-07-25,2007-08-02,-3.93%,+3,trend + strength + dip + heartbeat,calm,sell vote,+13.42%,69.0%,-1.04,1.41 times,0
+1,ADSK,2007-07-24,2007-08-03,-6.49%,+3,trend + strength + dip + heartbeat,calm,sell vote,+8.40%,75.9%,-1.33,1.33 times,0
+1,PEG,2007-07-27,2007-08-03,4.88%,+3,trend + strength + dip + heartbeat,calm,sell vote,+9.04%,93.1%,-2.52,1.97 times,0
+1,EMN,2007-03-02,2007-08-06,18.06%,+3,trend + strength + dip,none,sell vote,+6.60%,72.4%,-1.08,0.91 times,1
+1,NBR,2007-06-12,2007-08-06,-20.45%,+4,trend + dip + calm + heartbeat,none,stop,+10.55%,37.9%,-1.07,0.83 times,0
+1,NOC,2007-06-04,2007-08-07,4.15%,+3,trend + calm + heartbeat,none,sell vote,+9.06%,58.6%,+0.65,0.81 times,0
+1,WHR,2007-06-04,2007-08-09,-14.97%,+4,trend + strength + calm + heartbeat,none,stop,+25.01%,93.1%,+0.04,0.62 times,0
+1,TXT,2007-07-16,2007-08-10,-16.13%,+3,trend + strength + heartbeat,none,stop,+18.97%,72.4%,-0.32,1.27 times,0
+1,BMY,2007-07-23,2007-08-16,-14.58%,+3,trend + strength + calm,none,stop,+16.23%,86.2%,-0.54,0.87 times,1
+1,WHR,2007-08-28,2007-08-29,-3.66%,+3,trend + strength + heartbeat,none,sell vote,+2.30%,79.3%,+0.89,1.29 times,0
+1,NVDA,2007-07-26,2007-09-05,20.02%,+3,trend + strength + calm,none,sell vote,+26.99%,69.0%,-0.68,0.65 times,1
+1,NVDA,2007-09-14,2007-09-25,6.66%,+3,trend + strength + heartbeat,none,sell vote,+34.43%,96.6%,-0.81,1.28 times,0
+1,BMY,2007-09-14,2007-10-08,4.99%,+3,trend + strength + heartbeat,none,sell vote,+2.53%,69.0%,+0.11,1.20 times,0
+1,KLAC,2007-08-29,2007-10-11,-5.81%,+3,trend + strength + dip,none,sell vote,+5.86%,75.9%,-1.15,1.12 times,2
+1,NOC,2007-09-18,2007-10-11,0.47%,+3,trend + strength + heartbeat,none,sell vote,+6.37%,72.4%,+0.09,1.30 times,0
+1,IP,2007-10-10,2007-10-12,1.36%,+3,trend + calm + heartbeat,none,sell vote,+2.51%,37.9%,+0.78,0.84 times,0
+1,TEX,2007-03-26,2007-11-02,0.73%,+3,trend + strength + calm,none,sell vote,+36.39%,100.0%,+0.91,0.83 times,2
+1,NVDA,2007-10-17,2007-11-06,-2.98%,+3,trend + strength + calm,none,sell vote,+41.15%,100.0%,-0.06,0.86 times,1
+1,ADSK,2007-09-25,2007-11-07,2.18%,+3,trend + strength + heartbeat,none,sell vote,+12.54%,69.0%,+0.51,1.13 times,0
+1,EBAY,2007-08-17,2007-11-13,-2.12%,+3,trend + strength + dip,none,sell vote,+3.24%,69.0%,-2.32,1.03 times,1
+1,EMN,2007-10-19,2007-11-13,-4.77%,+3,trend + strength + heartbeat,none,sell vote,+3.11%,69.0%,-0.46,1.11 times,0
+1,BMY,2007-11-02,2007-11-23,-5.64%,+3,trend + strength + heartbeat,none,sell vote,+2.08%,72.4%,-0.19,1.12 times,0
+1,TXT,2007-10-08,2007-11-26,5.14%,+3,trend + strength + heartbeat,none,sell vote,+26.06%,93.1%,+1.00,1.18 times,0
+1,ADSK,2008-01-03,2008-01-14,-9.90%,+3,trend + strength + dip,none,sell vote,+6.09%,75.9%,-1.19,1.09 times,2
+1,NVDA,2007-12-13,2008-01-15,-20.98%,+3,trend + strength + heartbeat,none,sell vote,+24.81%,96.6%,+0.67,1.21 times,0
+1,TXT,2008-01-07,2008-01-22,-27.89%,+3,trend + strength + dip + heartbeat,calm,stop,+12.24%,96.6%,-1.63,1.43 times,0
+1,PFG,2008-01-02,2008-01-23,-20.39%,+3,trend + strength + heartbeat,none,stop,+13.27%,79.3%,-0.24,1.26 times,0
+1,AAPL,2007-02-14,2008-01-24,65.15%,+4,trend + strength + calm + heartbeat,none,sell vote,+14.76%,96.6%,+0.13,0.89 times,0
+1,NOC,2007-11-08,2008-02-01,-6.74%,+3,trend + strength + heartbeat,none,sell vote,+10.45%,69.0%,+0.16,1.25 times,0
+1,SCHW,2007-11-08,2008-02-06,-6.29%,+3,trend + strength + dip,none,sell vote,+12.22%,86.2%,-1.12,1.12 times,1
+1,GIS,2008-03-05,2008-03-10,-1.93%,+3,strength + dip + heartbeat,none,sell vote,-1.78%,82.8%,-1.18,1.23 times,0
+1,PEG,2007-08-29,2008-03-24,2.24%,+3,trend + strength + dip + heartbeat,calm,sell vote,+4.06%,89.7%,-1.02,2.80 times,0
+1,EMN,2008-02-26,2008-03-25,-4.40%,+3,trend + calm + heartbeat,none,sell vote,+4.25%,62.1%,+0.47,0.73 times,0
+1,BSX,2008-04-02,2008-04-24,-6.89%,+3,trend + strength + heartbeat,none,sell vote,+2.94%,69.0%,+0.97,1.15 times,0
+1,NI,2008-04-17,2008-05-06,-1.22%,+3,strength + calm + heartbeat,none,sell vote,-1.96%,72.4%,+0.66,0.80 times,0
+1,CL,2007-10-22,2008-05-08,2.41%,+3,trend + dip + heartbeat,none,sell vote,+7.14%,58.6%,-1.28,1.15 times,0
+1,BSX,2008-04-30,2008-05-27,-1.18%,+3,trend + strength + heartbeat,none,sell vote,+2.55%,69.0%,+0.64,0.98 times,0
+1,SCHW,2008-05-19,2008-06-10,-5.24%,+3,trend + calm + heartbeat,none,sell vote,+5.48%,65.5%,+0.68,0.86 times,0
+1,TXT,2008-05-14,2008-06-11,-10.02%,+3,trend + strength + calm,none,sell vote,+3.38%,72.4%,+0.16,0.71 times,1
+1,PNC,2008-05-15,2008-06-16,-13.27%,+3,trend + strength + calm,none,sell vote,+3.02%,75.9%,-0.22,0.89 times,2
+1,EFX,2008-05-09,2008-06-18,-5.63%,+3,trend + dip + heartbeat,none,sell vote,+3.50%,55.2%,-1.08,1.12 times,0
+1,BSX,2008-06-10,2008-06-19,1.91%,+3,trend + strength + calm,none,sell vote,+3.10%,86.2%,+0.37,0.87 times,3
+1,NBR,2008-04-18,2008-06-24,35.68%,+3,trend + strength + calm,none,sell vote,+22.01%,86.2%,+0.81,0.87 times,1
+1,TEX,2008-06-04,2008-06-26,-25.12%,+3,trend + strength + calm,none,stop,+3.43%,69.0%,+0.29,0.62 times,1
+1,OMC,2008-05-02,2008-07-07,-14.87%,+3,trend + strength + heartbeat,none,stop,+2.78%,69.0%,+0.60,1.00 times,0
+1,TEX,2008-06-27,2008-07-14,-17.44%,+3,strength + dip + calm + heartbeat,trend,sell vote,-20.81%,89.7%,-2.81,0.81 times,0
+1,MCO,2008-07-14,2008-07-21,11.08%,+3,strength + dip + calm + heartbeat,trend,sell vote,-19.54%,75.9%,-1.12,0.76 times,0
+1,AAPL,2008-04-24,2008-07-30,-4.77%,+3,trend + strength + heartbeat,none,sell vote,+7.03%,79.3%,+0.96,1.05 times,0
+1,EMN,2008-04-14,2008-08-04,-13.56%,+3,trend + strength + heartbeat,none,sell vote,+6.91%,75.9%,+0.83,1.22 times,0
+1,NBR,2008-07-01,2008-08-04,-27.71%,+3,trend + strength + heartbeat,none,stop,+49.90%,100.0%,-0.25,1.27 times,0
+1,PEG,2008-07-30,2008-08-07,-3.11%,+3,strength + dip + calm + heartbeat,trend,sell vote,-8.60%,69.0%,-1.69,0.88 times,0
+1,NI,2008-07-10,2008-08-15,-7.06%,+3,strength + calm + heartbeat,none,sell vote,+0.09%,69.0%,-0.30,0.89 times,0
+1,AVY,2008-09-09,2008-09-10,2.61%,+3,trend + calm + heartbeat,none,sell vote,+4.15%,41.4%,+0.84,0.75 times,0
+1,SCHW,2008-08-26,2008-09-17,6.07%,+3,trend + strength + heartbeat,none,sell vote,+7.30%,82.8%,+0.12,1.07 times,0
+1,BSX,2008-09-04,2008-09-17,-4.61%,+3,strength + calm + heartbeat,none,sell vote,+0.38%,69.0%,+0.38,0.87 times,0
+1,AAPL,2008-08-18,2008-09-18,-29.80%,+3,trend + strength + heartbeat,none,stop,+7.14%,79.3%,+0.68,0.98 times,0
+1,EFX,2008-08-08,2008-09-19,-6.99%,+3,strength + calm + heartbeat,none,sell vote,-0.46%,79.3%,+0.49,0.85 times,0
+1,MCO,2008-08-06,2008-09-22,0.55%,+3,trend + strength + heartbeat,none,sell vote,+2.06%,82.8%,+0.59,1.20 times,0
+1,PNC,2008-08-20,2008-09-22,17.47%,+3,trend + strength + heartbeat,none,sell vote,+7.49%,82.8%,-0.28,1.26 times,0
+1,CL,2008-08-29,2008-09-30,-1.95%,+3,trend + strength + heartbeat,none,sell vote,+2.75%,79.3%,+0.21,1.02 times,0
+1,SNA,2008-03-25,2008-10-10,-22.06%,+3,trend + strength + heartbeat,none,stop,+3.34%,89.7%,+0.97,1.05 times,0
+1,GIS,2008-05-19,2008-10-13,-1.52%,+3,trend + strength + calm,none,sell vote,+8.78%,86.2%,+0.91,0.86 times,1
+1,GIS,2008-11-07,2008-12-02,-2.87%,+3,trend + strength + dip + heartbeat,calm,sell vote,+3.51%,100.0%,-1.05,2.61 times,0
+1,BMY,2009-01-09,2009-03-09,-17.39%,+3,trend + strength + heartbeat,none,sell vote,+9.34%,100.0%,-0.41,1.06 times,0
+1,CL,2009-05-21,2009-06-02,9.16%,+3,strength + calm + heartbeat,none,sell vote,-0.61%,69.0%,-0.10,0.72 times,0
+1,SCHW,2009-05-19,2009-06-18,-3.20%,+3,trend + calm + heartbeat,none,sell vote,+2.11%,48.3%,+0.05,0.80 times,0
+1,OMC,2009-05-05,2009-07-16,-0.35%,+3,trend + calm + heartbeat,none,sell vote,+4.74%,58.6%,+0.80,0.70 times,0
+1,NOC,2009-05-11,2009-08-24,1.01%,+3,trend + strength + calm,none,sell vote,+2.49%,69.0%,+0.36,0.65 times,2
+1,PEG,2009-05-08,2009-09-15,0.92%,+3,trend + strength + calm + heartbeat,dip,sell vote,+2.71%,89.7%,+1.17,0.85 times,0
+1,MCO,2009-05-07,2009-09-21,-26.35%,+3,trend + strength + heartbeat,none,sell vote,+19.66%,72.4%,+0.77,0.99 times,0
+1,MS,2009-08-24,2009-09-24,6.41%,+4,trend + strength + calm + heartbeat,none,sell vote,+31.50%,82.8%,-0.06,0.31 times,0
+1,BSX,2009-05-12,2009-10-21,-8.17%,+3,strength + calm + heartbeat,none,sell vote,-0.59%,82.8%,+0.55,0.83 times,0
+1,EFX,2009-05-22,2009-10-30,0.05%,+3,trend + strength + calm,none,sell vote,+2.85%,75.9%,+0.15,0.64 times,2
+1,PFG,2009-09-15,2009-12-08,-17.00%,+4,trend + strength + calm + heartbeat,none,sell vote,+56.79%,89.7%,+0.89,0.37 times,0
+1,NBR,2009-06-03,2010-01-06,30.23%,+3,trend + strength + calm,none,sell vote,+22.30%,79.3%,+0.96,0.89 times,1
+1,EBAY,2009-05-22,2010-02-03,33.94%,+3,trend + strength + calm,none,sell vote,+7.22%,69.0%,+0.23,0.68 times,1
+1,KLAC,2009-05-06,2010-02-05,1.44%,+3,trend + strength + heartbeat,none,sell vote,+16.17%,69.0%,+0.92,0.95 times,0
+1,AVY,2009-10-30,2010-02-09,-8.89%,+4,trend + dip + calm + heartbeat,none,sell vote,+33.42%,58.6%,-1.14,0.62 times,0
+1,AAPL,2009-04-13,2010-02-17,69.87%,+3,strength + calm + heartbeat,none,sell vote,+1.66%,82.8%,+0.91,0.86 times,0
+1,BMY,2010-02-17,2010-03-08,3.50%,+3,trend + calm + heartbeat,none,sell vote,+9.96%,44.8%,+0.40,0.90 times,0
+1,MAS,2009-09-21,2010-03-11,6.94%,+4,trend + strength + calm + heartbeat,none,sell vote,+46.06%,93.1%,-0.04,0.73 times,0
+1,NBR,2010-02-05,2010-04-19,-13.57%,+3,trend + strength + heartbeat,none,sell vote,+13.76%,82.8%,-0.71,0.92 times,0
+1,SNA,2010-02-03,2010-04-21,14.05%,+4,trend + strength + calm + heartbeat,none,sell vote,+21.35%,75.9%,+0.23,0.64 times,0
+1,TEX,2009-09-24,2010-04-27,42.67%,+4,trend + strength + calm + heartbeat,none,sell vote,+44.50%,72.4%,+0.13,0.44 times,0
+1,GIS,2010-01-06,2010-05-05,2.79%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+18.91%,72.4%,-1.22,0.57 times,0
+1,BMY,2010-04-27,2010-05-05,2.46%,+4,trend + strength + dip + heartbeat,none,sell vote,+5.16%,75.9%,-2.01,1.00 times,0
+1,NVDA,2009-04-09,2010-05-07,22.26%,+3,trend + strength + calm + heartbeat,dip,sell vote,+17.41%,96.6%,+1.17,0.90 times,0
+1,MCO,2010-04-21,2010-05-10,-22.77%,+5,trend + strength + dip + calm + heartbeat,none,stop,+5.27%,89.7%,-1.10,0.73 times,0
+1,EFX,2010-03-08,2010-05-11,-2.06%,+3,trend + strength + calm + heartbeat,dip,sell vote,+16.18%,72.4%,+1.25,0.66 times,0
+1,TEX,2010-05-07,2010-05-12,1.80%,+3,trend + strength + dip,none,sell vote,+19.86%,75.9%,-1.69,1.19 times,1
+1,ADSK,2010-05-06,2010-05-14,1.25%,+3,trend + strength + dip,none,sell vote,+22.00%,86.2%,-1.63,1.13 times,1
+1,SNA,2010-05-11,2010-05-14,0.60%,+3,trend + strength + dip + heartbeat,calm,sell vote,+16.45%,82.8%,-1.13,1.69 times,0
+1,TXT,2009-12-08,2010-05-17,14.71%,+3,trend + strength + calm,none,sell vote,+47.68%,96.6%,-0.24,0.47 times,1
+1,CL,2010-05-05,2010-05-17,-0.12%,+3,trend + calm + heartbeat,none,sell vote,+4.85%,34.5%,-0.54,0.76 times,0
+1,IP,2009-07-16,2010-05-18,50.69%,+3,trend + strength + calm + heartbeat,dip,sell vote,+34.25%,82.8%,+1.07,0.79 times,0
+1,NOC,2010-04-19,2010-05-21,-10.31%,+4,trend + strength + calm + heartbeat,none,stop,+22.25%,96.6%,-0.11,0.55 times,0
+1,MAS,2010-05-11,2010-05-24,-9.74%,+3,trend + strength + dip + heartbeat,calm,sell vote,+6.92%,75.9%,-1.29,1.74 times,0
+1,NI,2010-05-12,2010-06-02,-8.06%,+3,trend + dip + heartbeat,none,sell vote,+11.90%,55.2%,-1.67,1.26 times,0
+1,EMN,2009-06-18,2010-06-07,52.93%,+4,trend + strength + calm + heartbeat,none,sell vote,+9.93%,69.0%,-0.73,0.83 times,0
+1,ADSK,2010-05-27,2010-07-02,-15.89%,+3,trend + strength + dip + heartbeat,calm,sell vote,+7.66%,82.8%,-1.08,1.75 times,0
+1,NI,2010-06-28,2010-07-02,-2.21%,+3,trend + strength + dip + heartbeat,calm,sell vote,+2.11%,72.4%,-1.12,1.42 times,0
+1,NOC,2010-05-24,2010-07-08,-6.81%,+3,trend + strength + dip + heartbeat,calm,sell vote,+7.88%,93.1%,-1.04,1.64 times,0
+1,WHR,2009-10-21,2010-07-14,31.47%,+3,trend + strength + calm,none,sell vote,+59.74%,89.7%,+0.29,0.41 times,1
+1,SNA,2010-05-20,2010-07-28,4.53%,+3,trend + strength + dip + heartbeat,calm,sell vote,+10.24%,89.7%,-1.51,1.38 times,0
+1,WHR,2010-07-23,2010-07-29,-1.88%,+3,strength + dip + heartbeat,none,sell vote,+0.31%,93.1%,-1.11,1.24 times,0
+1,PFG,2010-07-06,2010-08-04,5.31%,+3,strength + dip + calm + heartbeat,trend,sell vote,-12.01%,69.0%,-1.33,0.70 times,0
+1,GIS,2010-07-07,2010-08-06,-5.27%,+3,trend + strength + dip + heartbeat,calm,sell vote,+2.98%,82.8%,-1.53,1.42 times,0
+1,TXT,2010-08-03,2010-08-13,-13.79%,+3,trend + calm + heartbeat,none,sell vote,+4.83%,37.9%,+0.06,0.88 times,0
+1,NOC,2010-08-09,2010-08-18,-5.14%,+3,trend + strength + heartbeat,none,sell vote,+2.01%,69.0%,+0.61,1.18 times,0
+1,PNC,2010-02-09,2010-08-31,-2.02%,+4,trend + strength + dip + calm,none,sell vote,+9.99%,69.0%,-1.87,0.67 times,2
+1,PEG,2010-08-04,2010-08-31,-4.61%,+3,trend + dip + heartbeat,none,sell vote,+6.44%,65.5%,-1.47,1.20 times,0
+1,PFG,2010-08-25,2010-09-02,14.63%,+3,strength + dip + calm + heartbeat,trend,sell vote,-16.07%,75.9%,-1.10,0.78 times,0
+1,PFG,2010-09-21,2010-09-24,-3.90%,+3,trend + strength + heartbeat,none,sell vote,+2.20%,69.0%,+0.01,0.97 times,0
+1,EBAY,2010-09-22,2010-10-18,7.95%,+3,trend + strength + heartbeat,none,sell vote,+6.80%,72.4%,+0.48,0.96 times,0
+1,HBAN,2010-05-20,2010-11-03,-5.97%,+3,trend + strength + dip,none,sell vote,+30.96%,75.9%,-1.22,1.03 times,2
+1,AVY,2010-09-10,2010-11-08,8.88%,+3,strength + calm + heartbeat,none,sell vote,-1.50%,72.4%,+0.46,0.84 times,0
+1,TEX,2010-09-22,2010-11-12,11.43%,+3,trend + calm + heartbeat,none,sell vote,+5.33%,55.2%,+0.80,0.88 times,0
+1,GIS,2010-11-08,2010-11-23,-4.02%,+4,trend + strength + dip + calm,none,sell vote,+2.59%,82.8%,-1.25,0.80 times,1
+1,PEG,2010-11-03,2010-11-30,-6.78%,+3,trend + strength + calm,none,sell vote,+5.06%,89.7%,-0.61,0.89 times,1
+1,PFG,2010-09-29,2010-12-03,14.54%,+3,trend + strength + heartbeat,none,sell vote,+2.40%,69.0%,+0.04,0.93 times,0
+1,AAPL,2010-03-11,2011-01-28,53.46%,+3,trend + strength + calm + heartbeat,dip,sell vote,+24.26%,75.9%,+1.83,0.75 times,0
+1,BMY,2010-07-15,2011-02-07,5.33%,+3,trend + calm + heartbeat,none,sell vote,+4.52%,51.7%,-0.78,0.89 times,0
+1,EBAY,2010-11-23,2011-02-14,13.84%,+3,trend + strength + calm,none,sell vote,+27.17%,96.6%,+0.53,0.79 times,1
+1,NI,2010-08-24,2011-03-03,19.12%,+3,trend + strength + heartbeat,none,sell vote,+10.04%,93.1%,-0.02,0.98 times,0
+1,EMN,2010-08-31,2011-03-03,60.96%,+3,strength + calm + heartbeat,none,sell vote,-0.10%,82.8%,-0.07,0.78 times,0
+1,SNA,2010-08-10,2011-03-04,36.39%,+3,trend + strength + heartbeat,none,sell vote,+4.63%,69.0%,-0.95,1.04 times,0
+1,IP,2011-03-07,2011-03-22,0.58%,+3,trend + dip + calm,none,sell vote,+8.95%,51.7%,-1.27,0.90 times,1
+1,SCHW,2011-03-07,2011-03-23,-5.12%,+3,trend + calm + heartbeat,none,sell vote,+18.73%,48.3%,-0.39,0.90 times,0
+1,AVY,2011-01-28,2011-03-24,-1.11%,+3,trend + calm + heartbeat,none,sell vote,+14.69%,58.6%,+0.67,0.56 times,0
+1,EBAY,2011-03-22,2011-04-01,2.85%,+4,trend + strength + calm + heartbeat,none,sell vote,+14.50%,69.0%,-0.14,0.88 times,0
+1,PFG,2011-02-07,2011-04-27,-5.38%,+3,trend + strength + calm,none,sell vote,+23.09%,79.3%,+0.74,0.83 times,1
+1,OMC,2010-09-17,2011-04-28,30.11%,+3,strength + calm + heartbeat,none,sell vote,+1.55%,69.0%,+0.95,0.89 times,0
+1,BSX,2011-04-28,2011-05-18,-5.44%,+3,trend + calm + heartbeat,none,sell vote,+10.27%,58.6%,+0.83,0.78 times,0
+1,TEX,2011-03-03,2011-06-02,-17.50%,+3,trend + strength + calm,none,sell vote,+35.09%,96.6%,-0.43,0.88 times,1
+1,SCHW,2011-04-27,2011-06-08,-13.55%,+3,trend + strength + heartbeat,none,sell vote,+14.50%,72.4%,+0.84,0.98 times,0
+1,TXT,2010-11-12,2011-06-13,-2.99%,+3,trend + calm + heartbeat,none,sell vote,+7.39%,58.6%,-0.32,0.48 times,0
+1,MAS,2011-03-24,2011-06-15,-15.24%,+3,trend + calm + heartbeat,none,sell vote,+18.68%,41.4%,+0.66,0.81 times,0
+1,KLAC,2010-10-18,2011-06-21,8.85%,+3,trend + strength + calm,none,sell vote,+15.44%,86.2%,+0.80,0.68 times,1
+1,PFG,2011-06-02,2011-06-21,-1.47%,+3,strength + calm + heartbeat,none,sell vote,+0.65%,75.9%,-0.82,0.72 times,0
+1,NOC,2011-06-08,2011-06-21,4.00%,+4,trend + dip + calm + heartbeat,none,sell vote,+8.52%,37.9%,-1.47,0.66 times,0
+1,IP,2011-05-18,2011-06-23,-10.20%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+20.46%,79.3%,-1.02,0.79 times,0
+1,ADSK,2010-07-30,2011-06-24,29.50%,+3,trend + strength + heartbeat,none,sell vote,+6.90%,72.4%,+0.63,1.15 times,0
+1,BMY,2011-06-15,2011-06-24,6.00%,+3,trend + calm + heartbeat,none,sell vote,+5.05%,41.4%,-0.56,0.75 times,0
+1,NBR,2010-12-03,2011-06-27,-0.46%,+3,trend + calm + heartbeat,none,sell vote,+18.53%,55.2%,+0.94,0.87 times,0
+1,SNA,2011-03-23,2011-07-05,9.30%,+3,trend + strength + heartbeat,none,sell vote,+17.32%,72.4%,+0.60,1.25 times,0
+1,NVDA,2011-02-14,2011-07-14,-40.58%,+3,trend + strength + dip + heartbeat,calm,stop,+74.78%,100.0%,-1.04,1.32 times,0
+1,BSX,2011-07-06,2011-07-28,0.36%,+3,trend + calm + heartbeat,none,sell vote,+2.82%,37.9%,+0.86,0.88 times,0
+1,OMC,2011-07-15,2011-07-28,-0.90%,+3,trend + dip + heartbeat,none,sell vote,+2.08%,44.8%,-1.43,1.01 times,0
+1,NVDA,2011-07-15,2011-08-02,1.99%,+3,strength + dip + calm + heartbeat,trend,sell vote,-18.38%,93.1%,-1.85,0.71 times,0
+1,NOC,2011-07-19,2011-08-02,-8.82%,+3,trend + strength + dip,none,sell vote,+6.38%,89.7%,-1.96,0.95 times,1
+1,SNA,2011-07-14,2011-08-03,-14.33%,+3,trend + calm + heartbeat,none,stop,+10.41%,55.2%,-0.58,0.87 times,0
+1,PEG,2011-07-29,2011-08-05,-7.19%,+3,trend + strength + calm,none,sell vote,+4.95%,69.0%,+0.69,0.86 times,1
+1,NBR,2011-07-25,2011-08-05,-24.92%,+3,trend + strength + heartbeat,none,stop,+9.95%,72.4%,+0.85,1.14 times,0
+1,EMN,2011-04-01,2011-08-08,-19.32%,+3,trend + strength + calm,none,stop,+29.86%,86.2%,+0.50,0.79 times,1
+1,NI,2011-06-13,2011-08-09,-3.67%,+3,trend + strength + heartbeat,none,sell vote,+7.85%,72.4%,-0.71,0.90 times,0
+1,IP,2011-07-12,2011-08-09,-22.98%,+3,trend + strength + heartbeat,none,stop,+9.36%,82.8%,-0.52,1.04 times,0
+1,CL,2011-07-26,2011-08-09,-9.47%,+3,trend + strength + heartbeat,none,stop,+8.67%,79.3%,-0.34,0.91 times,0
+1,GIS,2011-07-13,2011-08-10,-4.55%,+3,trend + strength + calm,none,sell vote,+2.05%,69.0%,+0.28,0.87 times,1
+1,EBAY,2011-08-01,2011-08-10,-11.51%,+4,trend + strength + calm + heartbeat,none,sell vote,+5.85%,79.3%,-0.51,0.88 times,0
+1,MCO,2010-11-30,2011-08-12,19.78%,+3,trend + strength + heartbeat,none,sell vote,+8.95%,82.8%,-0.21,0.90 times,0
+1,AAPL,2011-08-03,2011-08-16,-2.62%,+3,trend + dip + heartbeat,none,sell vote,+15.00%,58.6%,-1.12,1.06 times,0
+1,BMY,2011-08-03,2011-10-06,16.10%,+3,trend + strength + dip,none,sell vote,+5.79%,82.8%,-1.37,1.12 times,1
+1,AAPL,2011-09-27,2011-10-12,-0.54%,+3,trend + strength + heartbeat,none,sell vote,+14.65%,89.7%,-0.46,1.00 times,0
+1,PEG,2011-10-28,2011-11-09,-1.94%,+3,trend + strength + heartbeat,none,sell vote,+8.19%,86.2%,+0.68,1.24 times,0
+1,EBAY,2011-11-08,2011-11-17,-7.08%,+3,trend + strength + heartbeat,none,sell vote,+2.93%,79.3%,+0.30,1.28 times,0
+1,NI,2011-11-02,2011-12-01,5.36%,+3,trend + strength + dip + heartbeat,calm,sell vote,+8.75%,93.1%,-1.13,1.83 times,0
+1,AAPL,2011-11-11,2011-12-02,0.63%,+3,trend + strength + dip + heartbeat,calm,sell vote,+6.29%,96.6%,-1.00,1.47 times,0
+1,MCO,2011-12-12,2011-12-14,-4.83%,+3,trend + strength + heartbeat,none,sell vote,+3.57%,69.0%,+0.21,1.27 times,0
+1,IP,2011-12-22,2011-12-28,1.98%,+3,trend + strength + heartbeat,none,sell vote,+3.78%,69.0%,+0.84,1.28 times,0
+1,GIS,2011-09-12,2012-03-09,4.66%,+3,trend + strength + heartbeat,none,sell vote,+2.65%,86.2%,-0.20,1.26 times,0
+1,BMY,2011-10-21,2012-03-12,1.06%,+3,trend + strength + calm,none,sell vote,+17.82%,96.6%,-0.27,0.88 times,1
+1,CL,2011-09-23,2012-03-14,10.10%,+3,trend + strength + dip + heartbeat,calm,sell vote,+6.12%,96.6%,-1.52,1.98 times,0
+1,PNC,2012-01-23,2012-03-14,3.38%,+3,trend + strength + calm,none,sell vote,+9.19%,69.0%,-0.82,0.80 times,2
+1,TEX,2012-03-12,2012-04-19,4.66%,+4,trend + strength + calm + heartbeat,none,sell vote,+25.97%,89.7%,-0.35,0.86 times,0
+1,EBAY,2012-01-23,2012-04-20,27.69%,+3,trend + strength + calm,none,sell vote,+2.38%,75.9%,+0.21,0.81 times,1
+1,OMC,2012-01-04,2012-04-23,11.75%,+3,trend + strength + heartbeat,none,sell vote,+2.97%,69.0%,+0.60,1.10 times,0
+1,MS,2012-03-15,2012-05-16,-27.70%,+3,trend + calm + heartbeat,none,stop,+4.00%,34.5%,+0.65,0.74 times,0
+1,WHR,2012-04-19,2012-05-18,-10.70%,+4,trend + strength + dip + calm,none,sell vote,+9.79%,89.7%,-1.31,0.75 times,1
+1,ADSK,2012-03-14,2012-05-18,-19.73%,+3,trend + strength + calm + heartbeat,dip,stop,+15.49%,79.3%,+1.79,0.83 times,0
+1,NI,2012-01-10,2012-05-22,9.08%,+3,trend + strength + dip,none,sell vote,+11.08%,89.7%,-1.16,1.30 times,1
+1,KLAC,2011-11-01,2012-05-24,3.41%,+3,trend + strength + heartbeat,none,sell vote,+12.81%,69.0%,+0.87,0.99 times,0
+1,EMN,2012-04-20,2012-05-25,-9.82%,+4,trend + strength + calm + heartbeat,none,sell vote,+20.45%,75.9%,-0.01,0.81 times,0
+1,IP,2012-01-03,2012-05-31,-1.95%,+3,trend + strength + calm,none,sell vote,+6.52%,72.4%,+0.40,0.88 times,1
+1,TEX,2012-05-17,2012-06-11,-2.83%,+4,trend + strength + dip + calm,none,sell vote,+2.76%,100.0%,-1.79,0.72 times,1
+1,AVY,2012-06-04,2012-06-21,0.26%,+3,dip + calm + heartbeat,none,sell vote,+0.12%,65.5%,-1.18,0.78 times,0
+1,MCO,2012-01-05,2012-07-02,6.05%,+3,trend + calm + heartbeat,none,sell vote,+2.01%,51.7%,+0.48,0.89 times,0
+1,MAS,2012-04-23,2012-07-05,18.58%,+3,trend + strength + calm,none,sell vote,+17.48%,96.6%,-0.18,0.60 times,1
+1,BMY,2012-06-12,2012-07-12,1.46%,+3,trend + calm + heartbeat,none,sell vote,+6.41%,34.5%,+0.89,0.57 times,0
+1,PNC,2012-06-04,2012-07-18,5.47%,+4,trend + strength + dip + heartbeat,none,sell vote,+2.95%,69.0%,-1.95,1.06 times,0
+1,EBAY,2012-06-04,2012-07-26,12.47%,+4,trend + strength + calm + heartbeat,none,sell vote,+15.51%,72.4%,-0.40,0.81 times,0
+1,CL,2012-06-21,2012-07-30,6.73%,+3,trend + calm + heartbeat,none,sell vote,+8.86%,55.2%,+0.30,0.84 times,0
+1,OMC,2012-06-04,2012-08-09,11.12%,+3,trend + dip + heartbeat,none,sell vote,+3.48%,55.2%,-2.69,0.99 times,0
+1,PEG,2012-08-08,2012-10-02,-0.75%,+3,trend + dip + heartbeat,none,sell vote,+4.48%,34.5%,-1.15,0.96 times,0
+1,PNC,2012-08-13,2012-10-22,-1.61%,+3,trend + calm + heartbeat,none,sell vote,+3.11%,37.9%,+0.22,0.86 times,0
+1,TXT,2012-03-09,2012-10-25,-5.33%,+4,trend + strength + calm + heartbeat,none,sell vote,+30.04%,100.0%,-0.63,0.71 times,0
+1,EMN,2012-07-12,2012-10-31,29.55%,+3,trend + strength + dip,none,sell vote,+4.70%,75.9%,-1.24,0.95 times,1
+1,OMC,2012-10-02,2012-11-05,-7.27%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+6.64%,69.0%,-1.56,0.84 times,0
+1,MCO,2012-10-25,2012-11-05,4.40%,+3,trend + calm + heartbeat,none,sell vote,+14.75%,62.1%,-0.61,0.60 times,0
+1,AAPL,2011-12-20,2012-11-08,45.62%,+3,trend + strength + heartbeat,none,sell vote,+4.29%,100.0%,-0.60,1.02 times,0
+1,HBAN,2012-06-04,2012-11-09,2.37%,+3,trend + strength + dip,none,sell vote,+9.09%,82.8%,-1.38,1.07 times,1
+1,PEG,2012-11-05,2012-11-15,-5.16%,+3,strength + dip + heartbeat,none,sell vote,+0.45%,72.4%,-1.38,1.12 times,0
+1,NOC,2012-10-22,2012-11-23,-6.73%,+3,trend + strength + calm + heartbeat,dip,sell vote,+13.05%,75.9%,+1.15,0.82 times,0
+1,NI,2012-07-06,2012-11-26,-0.21%,+3,trend + strength + calm,none,sell vote,+6.34%,69.0%,+0.26,0.72 times,1
+1,EFX,2011-12-28,2012-12-05,41.21%,+3,trend + strength + heartbeat,none,sell vote,+13.03%,72.4%,+0.95,1.25 times,0
+1,GIS,2012-11-09,2013-01-07,5.84%,+3,trend + dip + heartbeat,none,sell vote,+2.22%,37.9%,-1.45,1.02 times,0
+1,CL,2012-08-08,2013-02-04,4.78%,+3,trend + strength + dip + heartbeat,calm,sell vote,+10.95%,69.0%,-1.04,1.40 times,0
+1,NOC,2012-12-14,2013-02-12,-1.45%,+3,trend + strength + calm,none,sell vote,+6.52%,69.0%,+0.06,0.81 times,1
+1,EFX,2013-02-04,2013-02-26,-10.34%,+3,trend + calm + heartbeat,none,stop,+21.43%,65.5%,+0.27,0.72 times,0
+1,AVY,2012-12-04,2013-02-28,22.87%,+3,trend + calm + heartbeat,none,sell vote,+11.04%,51.7%,-0.38,0.67 times,0
+1,ADSK,2013-02-12,2013-04-23,-6.41%,+3,trend + calm + heartbeat,none,sell vote,+14.60%,58.6%,+0.31,0.71 times,0
+1,PFG,2013-02-27,2013-04-25,16.45%,+4,trend + dip + calm + heartbeat,none,sell vote,+14.04%,65.5%,-1.70,0.89 times,0
+1,MCO,2012-11-29,2013-04-30,26.19%,+3,trend + strength + calm,none,sell vote,+17.42%,86.2%,+0.85,0.90 times,1
+1,EMN,2012-11-30,2013-05-09,14.21%,+3,trend + strength + heartbeat,none,sell vote,+15.28%,86.2%,+0.48,0.99 times,0
+1,MAS,2012-07-18,2013-05-16,66.46%,+3,trend + strength + calm,none,sell vote,+19.31%,100.0%,+0.09,0.81 times,1
+1,BMY,2013-05-10,2013-05-16,8.85%,+3,trend + strength + heartbeat,none,sell vote,+15.01%,69.0%,-0.09,1.26 times,0
+1,EBAY,2012-11-15,2013-06-12,12.81%,+3,trend + strength + dip,none,sell vote,+10.77%,100.0%,-1.05,1.05 times,1
+1,OMC,2013-05-17,2013-06-19,1.98%,+3,trend + calm + heartbeat,none,sell vote,+18.31%,34.5%,+0.41,0.77 times,0
+1,TEX,2013-01-09,2013-06-28,-9.21%,+3,trend + strength + calm,none,sell vote,+35.59%,93.1%,+0.77,0.76 times,1
+1,SNA,2012-06-04,2013-07-02,58.58%,+4,trend + dip + calm + heartbeat,none,sell vote,+7.48%,58.6%,-1.17,0.89 times,0
+1,KLAC,2013-07-05,2013-07-11,7.33%,+3,trend + strength + heartbeat,none,sell vote,+8.35%,69.0%,-0.13,1.00 times,0
+1,EFX,2013-05-02,2013-07-12,-0.47%,+3,trend + strength + heartbeat,none,sell vote,+17.48%,69.0%,+0.78,0.90 times,0
+1,WHR,2012-07-10,2013-07-15,102.74%,+3,trend + strength + heartbeat,none,sell vote,+4.28%,86.2%,+0.21,0.97 times,0
+1,MS,2012-12-07,2013-07-19,63.53%,+3,trend + strength + calm,none,sell vote,+4.21%,75.9%,-0.16,0.53 times,1
+1,BSX,2013-02-28,2013-07-23,37.38%,+3,trend + strength + heartbeat,none,sell vote,+25.27%,69.0%,+0.16,1.04 times,0
+1,PFG,2013-05-16,2013-07-29,13.55%,+3,trend + strength + calm,none,sell vote,+28.62%,79.3%,+0.72,0.75 times,1
+1,EMN,2013-07-16,2013-07-31,6.70%,+3,trend + calm + heartbeat,none,sell vote,+11.54%,37.9%,+0.47,0.86 times,0
+1,EFX,2013-07-19,2013-08-01,3.61%,+3,trend + calm + heartbeat,none,sell vote,+10.03%,34.5%,+0.45,0.82 times,0
+1,MAS,2013-06-12,2013-08-05,8.74%,+4,trend + strength + calm + heartbeat,none,sell vote,+10.45%,75.9%,-0.49,0.82 times,0
+1,AVY,2013-05-02,2013-08-14,14.07%,+3,trend + strength + dip,none,sell vote,+16.68%,89.7%,-1.36,1.09 times,1
+1,MCO,2013-06-19,2013-08-23,4.84%,+3,trend + strength + heartbeat,none,sell vote,+21.93%,82.8%,-0.36,1.20 times,0
+1,BSX,2013-08-23,2013-09-06,2.92%,+3,trend + strength + calm,none,sell vote,+41.90%,96.6%,+0.34,0.69 times,2
+1,OMC,2013-07-17,2013-09-17,-1.54%,+3,trend + strength + heartbeat,none,sell vote,+19.91%,75.9%,+0.92,0.98 times,0
+1,IP,2012-10-31,2013-09-30,26.06%,+4,trend + dip + calm + heartbeat,none,sell vote,+9.10%,51.7%,-1.26,0.88 times,0
+1,GIS,2013-08-14,2013-09-30,-8.97%,+4,trend + strength + calm + heartbeat,none,stop,+15.24%,72.4%,-0.19,0.69 times,0
+1,NOC,2013-08-01,2013-10-11,5.57%,+3,trend + calm + heartbeat,none,sell vote,+27.73%,65.5%,+0.86,0.78 times,0
+1,NI,2013-09-06,2013-10-11,5.02%,+3,trend + calm + heartbeat,none,sell vote,+4.29%,48.3%,-0.41,0.85 times,0
+1,HBAN,2013-07-29,2013-10-15,0.27%,+3,trend + strength + heartbeat,none,sell vote,+21.99%,75.9%,+0.83,1.09 times,0
+1,OMC,2013-10-15,2013-10-28,3.93%,+3,trend + calm + heartbeat,none,sell vote,+7.00%,55.2%,+0.93,0.86 times,0
+1,BMY,2013-07-31,2013-10-29,20.57%,+4,trend + strength + dip + heartbeat,none,sell vote,+13.84%,93.1%,-1.02,1.21 times,0
+1,NVDA,2013-07-01,2013-11-18,12.23%,+3,trend + calm + heartbeat,none,sell vote,+9.43%,34.5%,-0.75,0.86 times,0
+1,WHR,2013-10-11,2013-11-19,6.67%,+3,trend + strength + heartbeat,none,sell vote,+15.05%,69.0%,-0.01,0.99 times,0
+1,KLAC,2013-10-11,2013-11-27,5.88%,+3,trend + calm + heartbeat,none,sell vote,+11.25%,58.6%,+0.45,0.64 times,0
+1,MCO,2013-09-30,2013-12-23,11.11%,+4,trend + strength + calm + heartbeat,none,sell vote,+20.80%,93.1%,-0.10,0.82 times,0
+1,SCHW,2013-04-23,2013-12-31,59.18%,+3,trend + strength + heartbeat,none,end of test,+13.55%,72.4%,-0.36,1.12 times,0
+1,PNC,2013-07-11,2013-12-31,3.66%,+3,trend + strength + heartbeat,none,end of test,+17.26%,79.3%,+0.38,1.08 times,0
+1,MS,2013-07-23,2013-12-31,12.79%,+3,trend + strength + calm,none,end of test,+28.52%,89.7%,+0.78,0.84 times,1
+1,SNA,2013-08-05,2013-12-31,15.46%,+3,trend + calm + heartbeat,none,end of test,+15.22%,48.3%,+0.73,0.74 times,0
+1,PFG,2013-09-17,2013-12-31,12.94%,+3,trend + strength + heartbeat,none,end of test,+25.37%,89.7%,+0.79,1.04 times,0
+1,BSX,2013-10-01,2013-12-31,1.84%,+3,trend + strength + heartbeat,none,end of test,+35.51%,100.0%,+0.40,1.23 times,0
+1,AAPL,2013-10-28,2013-12-31,6.46%,+3,trend + calm + heartbeat,none,end of test,+16.42%,55.2%,+0.88,0.61 times,0
+1,HBAN,2013-11-13,2013-12-31,10.28%,+3,trend + strength + heartbeat,none,end of test,+12.27%,69.0%,+0.22,1.09 times,0
+1,NOC,2013-11-19,2013-12-31,3.84%,+3,trend + strength + heartbeat,none,end of test,+31.18%,93.1%,+0.15,1.23 times,0
+1,NBR,2013-11-19,2013-12-31,-1.35%,+3,trend + dip + heartbeat,none,end of test,+7.04%,51.7%,-1.19,1.10 times,0
+1,WHR,2013-11-27,2013-12-31,2.13%,+4,trend + strength + calm + heartbeat,none,end of test,+20.45%,79.3%,+0.49,0.84 times,0
+1,ADSK,2013-12-23,2013-12-31,1.85%,+3,trend + strength + heartbeat,none,end of test,+25.76%,72.4%,+0.77,1.13 times,0
+2,BIIB,2007-01-05,2007-01-17,2.78%,+3,trend + strength + calm,none,sell vote,+8.34%,75.9%,+0.46,0.73 times,2
+2,MBI,2007-01-04,2007-02-02,0.09%,+4,trend + strength + calm + heartbeat,none,sell vote,+19.08%,93.1%,+0.21,0.69 times,0
+2,VRSN,2007-01-04,2007-02-02,6.60%,+3,trend + strength + calm,none,sell vote,+9.50%,75.9%,-0.14,0.35 times,2
+2,RF,2007-01-05,2007-02-02,-4.00%,+3,trend + calm + heartbeat,none,sell vote,+7.14%,58.6%,+0.52,0.76 times,0
+2,D,2007-01-04,2007-02-05,3.34%,+3,trend + calm + heartbeat,none,sell vote,+10.37%,65.5%,+0.87,0.59 times,0
+2,HAS,2007-01-04,2007-02-20,7.96%,+3,trend + strength + calm,none,sell vote,+27.95%,100.0%,+0.41,0.90 times,1
+2,ECL,2007-01-04,2007-02-28,-4.88%,+3,trend + strength + calm,none,sell vote,+6.89%,82.8%,-0.66,0.74 times,1
+2,MO,2007-01-17,2007-03-01,-6.99%,+3,trend + strength + calm,none,sell vote,+15.86%,86.2%,+0.85,0.66 times,1
+2,SSP,2007-02-02,2007-03-02,-7.51%,+3,trend + strength + dip + heartbeat,calm,sell vote,+3.31%,75.9%,-3.40,1.56 times,0
+2,ADP,2007-01-04,2007-03-09,1.31%,+3,trend + calm + heartbeat,none,sell vote,+5.02%,51.7%,-0.68,0.79 times,0
+2,BIIB,2007-02-20,2007-03-12,-9.96%,+3,trend + strength + heartbeat,none,sell vote,+3.77%,75.9%,-0.86,1.23 times,0
+2,LNC,2007-01-04,2007-03-20,1.15%,+3,trend + strength + calm + heartbeat,dip,sell vote,+12.26%,72.4%,+1.19,0.62 times,0
+2,GT,2007-02-02,2007-03-20,19.54%,+3,trend + strength + calm,none,sell vote,+62.86%,100.0%,+0.01,0.87 times,1
+2,DHI,2007-02-08,2007-03-20,-21.42%,+3,trend + calm + heartbeat,none,sell vote,+21.09%,37.9%,+0.42,0.90 times,0
+2,KMB,2007-01-04,2007-03-21,-0.22%,+3,trend + strength + calm,none,sell vote,+10.54%,69.0%,+0.64,0.76 times,1
+2,PAYX,2007-02-28,2007-04-17,-8.71%,+4,trend + strength + calm + heartbeat,none,sell vote,+9.13%,72.4%,-0.30,0.81 times,0
+2,ECL,2007-04-17,2007-05-02,-4.97%,+3,trend + calm + heartbeat,none,sell vote,+2.23%,34.5%,+0.57,0.86 times,0
+2,HON,2007-02-05,2007-05-03,21.35%,+3,trend + strength + calm + heartbeat,dip,sell vote,+12.33%,69.0%,+2.20,0.89 times,0
+2,TGT,2007-01-04,2007-05-14,2.32%,+3,trend + strength + calm,none,sell vote,+8.87%,89.7%,-0.09,0.73 times,1
+2,CVS,2007-05-03,2007-05-14,2.55%,+3,trend + calm + heartbeat,none,sell vote,+12.58%,44.8%,-0.33,0.85 times,0
+2,HAS,2007-03-29,2007-05-24,9.53%,+3,trend + strength + dip,none,sell vote,+19.78%,96.6%,-1.62,1.25 times,1
+2,BIIB,2007-05-24,2007-05-31,7.04%,+3,trend + calm + heartbeat,none,sell vote,+2.95%,34.5%,+0.63,0.90 times,0
+2,VRSN,2007-03-09,2007-06-05,21.33%,+3,trend + strength + calm,none,sell vote,+10.63%,93.1%,-0.09,0.72 times,2
+2,D,2007-04-20,2007-06-05,-2.04%,+3,trend + strength + calm,none,sell vote,+10.54%,69.0%,-0.27,0.62 times,1
+2,ITW,2007-03-02,2007-06-14,4.74%,+3,trend + calm + heartbeat,none,sell vote,+9.98%,51.7%,-0.88,0.80 times,0
+2,DOV,2007-05-31,2007-06-14,6.67%,+3,trend + calm + heartbeat,none,sell vote,+2.13%,34.5%,+0.12,0.71 times,0
+2,MO,2007-05-02,2007-06-15,3.39%,+3,trend + strength + calm,none,sell vote,+10.56%,79.3%,-0.64,0.90 times,2
+2,LNC,2007-06-06,2007-06-15,0.15%,+3,trend + strength + calm,none,sell vote,+9.90%,69.0%,-0.28,0.85 times,2
+2,KMB,2007-03-28,2007-06-27,-2.32%,+3,trend + calm + heartbeat,none,sell vote,+6.53%,55.2%,+0.60,0.83 times,0
+2,MO,2007-06-18,2007-06-28,-0.57%,+3,trend + strength + heartbeat,none,sell vote,+11.37%,69.0%,+0.73,0.94 times,0
+2,TGT,2007-07-02,2007-07-09,6.69%,+3,trend + calm + heartbeat,none,sell vote,+6.93%,44.8%,-0.44,0.88 times,0
+2,PAYX,2007-06-18,2007-07-16,6.69%,+3,trend + calm + heartbeat,none,sell vote,+4.44%,34.5%,+0.65,0.87 times,0
+2,LNC,2007-07-10,2007-07-23,-7.35%,+3,trend + strength + heartbeat,none,sell vote,+5.33%,69.0%,-0.15,0.94 times,0
+2,GT,2007-06-18,2007-07-26,-20.82%,+3,trend + strength + calm,none,stop,+47.79%,100.0%,+0.14,0.80 times,2
+2,SYK,2007-01-04,2007-08-06,14.15%,+4,trend + strength + calm + heartbeat,none,sell vote,+15.87%,79.3%,+0.35,0.59 times,0
+2,HAS,2007-06-29,2007-08-06,-12.69%,+3,trend + strength + heartbeat,none,sell vote,+12.64%,72.4%,-0.05,1.29 times,0
+2,GT,2007-07-27,2007-08-06,-8.55%,+3,trend + strength + dip + heartbeat,calm,sell vote,+9.02%,100.0%,-4.09,1.35 times,0
+2,ADP,2007-07-31,2007-08-13,5.37%,+3,trend + dip + heartbeat,none,sell vote,+2.07%,51.7%,-1.79,1.16 times,0
+2,QCOM,2007-03-28,2007-08-16,-15.84%,+3,trend + calm + heartbeat,none,sell vote,+11.95%,62.1%,-0.24,0.83 times,0
+2,TSN,2007-03-01,2007-08-17,10.03%,+4,trend + strength + dip + calm,none,sell vote,+17.56%,75.9%,-1.04,0.76 times,1
+2,VRSN,2007-06-26,2007-08-17,-1.21%,+3,trend + strength + calm,none,sell vote,+19.84%,69.0%,+0.42,0.88 times,1
+2,HON,2007-05-21,2007-08-22,-5.25%,+3,trend + strength + heartbeat,none,sell vote,+32.58%,69.0%,+0.73,1.24 times,0
+2,CVS,2007-06-07,2007-08-22,-0.84%,+3,trend + strength + dip + calm,heartbeat,sell vote,+13.43%,75.9%,-1.52,0.88 times,4
+2,ITW,2007-07-17,2007-08-23,-1.11%,+3,trend + strength + heartbeat,none,sell vote,+16.12%,79.3%,+0.86,1.11 times,0
+2,NOV,2007-04-13,2007-08-24,40.04%,+3,trend + strength + calm,none,sell vote,+29.67%,75.9%,+0.95,0.73 times,1
+2,SYK,2007-09-27,2007-10-04,5.48%,+3,trend + strength + heartbeat,none,sell vote,+6.00%,69.0%,-0.31,1.22 times,0
+2,CVS,2007-09-10,2007-10-09,5.00%,+3,trend + strength + calm,none,sell vote,+8.10%,79.3%,-0.05,0.86 times,1
+2,PAYX,2007-09-11,2007-11-12,-11.60%,+3,trend + strength + heartbeat,none,sell vote,+8.83%,82.8%,-0.60,1.23 times,0
+2,ECL,2007-10-22,2007-11-15,3.11%,+3,trend + dip + heartbeat,none,sell vote,+5.63%,58.6%,-1.03,1.12 times,0
+2,VRSN,2007-10-03,2007-11-16,-2.50%,+3,trend + strength + calm,none,sell vote,+22.43%,93.1%,+0.13,0.83 times,1
+2,MO,2007-10-02,2007-11-20,5.82%,+3,trend + strength + calm,none,sell vote,+5.27%,72.4%,+0.77,0.82 times,1
+2,NOV,2007-09-26,2007-11-26,-5.20%,+3,trend + strength + heartbeat,none,sell vote,+57.37%,100.0%,+0.75,1.05 times,0
+2,HAL,2007-05-14,2007-11-28,7.42%,+3,trend + strength + calm + heartbeat,dip,sell vote,+7.71%,79.3%,+1.18,0.64 times,0
+2,HON,2007-10-05,2007-12-03,-5.86%,+3,trend + strength + heartbeat,none,sell vote,+13.83%,86.2%,+0.19,1.27 times,0
+2,ITW,2007-09-24,2007-12-20,-8.55%,+3,trend + strength + heartbeat,none,sell vote,+10.71%,72.4%,+0.53,1.18 times,0
+2,BIIB,2007-10-09,2007-12-21,-12.99%,+3,trend + strength + heartbeat,none,sell vote,+26.70%,96.6%,-0.54,1.12 times,0
+2,CVS,2007-11-02,2008-01-04,-10.81%,+3,trend + strength + heartbeat,none,sell vote,+13.57%,79.3%,+0.04,0.97 times,0
+2,D,2008-01-02,2008-01-10,0.94%,+4,trend + strength + dip + heartbeat,none,sell vote,+8.11%,82.8%,-1.07,1.17 times,0
+2,D,2008-01-17,2008-01-23,-12.06%,+3,trend + strength + dip,none,sell vote,+5.94%,82.8%,-1.12,1.17 times,1
+2,SYK,2007-12-03,2008-01-28,-7.48%,+3,trend + strength + heartbeat,none,sell vote,+8.34%,69.0%,+0.87,1.20 times,0
+2,EXC,2007-12-12,2008-01-28,-12.96%,+3,trend + strength + calm,none,sell vote,+12.66%,75.9%,-0.20,0.84 times,1
+2,VRSN,2007-12-18,2008-01-28,-11.59%,+3,trend + strength + dip,none,sell vote,+18.26%,89.7%,-1.57,1.29 times,1
+2,NOV,2008-01-17,2008-02-01,-7.63%,+3,trend + strength + dip,none,sell vote,+6.19%,100.0%,-1.49,1.16 times,1
+2,MO,2008-01-02,2008-02-08,-2.38%,+4,trend + strength + dip + calm,none,sell vote,+9.41%,79.3%,-1.12,0.88 times,1
+2,ADM,2008-01-14,2008-02-14,0.21%,+3,trend + strength + dip,none,sell vote,+21.65%,69.0%,-1.05,1.19 times,1
+2,ECL,2008-01-07,2008-02-25,-8.32%,+3,trend + strength + dip,none,sell vote,+13.17%,86.2%,-1.02,1.20 times,1
+2,CVS,2008-03-06,2008-03-11,-1.97%,+3,trend + strength + calm,none,sell vote,+4.93%,69.0%,-0.12,0.88 times,1
+2,NEM,2008-02-08,2008-03-17,4.76%,+3,trend + strength + dip + heartbeat,calm,sell vote,+11.00%,96.6%,-1.23,1.47 times,0
+2,MO,2008-03-07,2008-03-25,-1.77%,+3,trend + strength + calm,none,sell vote,+4.18%,82.8%,+0.10,0.88 times,3
+2,BIIB,2008-04-28,2008-05-02,-3.87%,+3,trend + calm + heartbeat,none,sell vote,+2.17%,44.8%,+0.04,0.85 times,0
+2,DHI,2008-04-30,2008-05-30,-23.47%,+3,trend + strength + calm,none,sell vote,+16.93%,96.6%,+0.26,0.79 times,1
+2,ADM,2008-04-24,2008-06-05,-19.56%,+3,trend + strength + heartbeat,none,sell vote,+22.58%,100.0%,+0.93,1.01 times,0
+2,TSN,2008-04-29,2008-06-13,-18.97%,+3,trend + dip + heartbeat,none,sell vote,+8.20%,41.4%,-1.08,1.09 times,0
+2,VRSN,2008-04-24,2008-06-20,16.01%,+3,strength + calm + heartbeat,none,sell vote,+1.98%,86.2%,+0.29,0.86 times,0
+2,D,2008-05-08,2008-06-20,4.55%,+3,trend + strength + heartbeat,none,sell vote,+2.46%,72.4%,+0.84,0.93 times,0
+2,SSP,2008-05-06,2008-07-01,-15.59%,+3,trend + strength + heartbeat,none,stop,+7.34%,69.0%,+0.63,1.09 times,0
+2,CVS,2008-04-22,2008-07-02,-2.02%,+3,trend + strength + calm,none,sell vote,+3.47%,89.7%,+0.21,0.87 times,1
+2,NEM,2008-06-25,2008-07-16,0.45%,+3,trend + calm + heartbeat,none,sell vote,+3.78%,34.5%,+0.92,0.78 times,0
+2,PGR,2008-07-08,2008-07-23,3.80%,+3,trend + strength + calm,none,sell vote,+3.69%,79.3%,-0.24,0.85 times,3
+2,EXC,2008-04-10,2008-07-31,-3.34%,+3,trend + strength + calm,none,sell vote,+6.75%,86.2%,-0.27,0.76 times,3
+2,HAL,2008-04-18,2008-08-04,2.50%,+4,trend + strength + calm + heartbeat,none,sell vote,+22.28%,69.0%,+0.88,0.70 times,0
+2,NOV,2008-06-09,2008-08-12,-18.62%,+3,trend + calm + heartbeat,none,sell vote,+21.21%,41.4%,+0.04,0.84 times,0
+2,PGR,2008-08-08,2008-08-21,-8.36%,+3,trend + strength + heartbeat,none,sell vote,+7.07%,86.2%,-0.42,1.19 times,0
+2,D,2008-09-02,2008-09-10,-5.84%,+3,strength + calm + heartbeat,none,sell vote,-0.46%,69.0%,+0.27,0.89 times,0
+2,SYK,2008-08-25,2008-09-11,-4.85%,+3,trend + calm + heartbeat,none,sell vote,+2.38%,51.7%,+0.62,0.88 times,0
+2,NOV,2008-08-28,2008-09-15,-30.27%,+3,trend + strength + heartbeat,none,sell vote,+7.24%,86.2%,+0.33,1.19 times,0
+2,PAYX,2008-09-04,2008-09-17,-6.32%,+3,trend + strength + heartbeat,none,sell vote,+2.48%,72.4%,+0.49,1.09 times,0
+2,DOV,2008-05-19,2008-09-18,-18.66%,+3,trend + calm + heartbeat,none,stop,+18.59%,55.2%,+0.98,0.79 times,0
+2,ADP,2008-08-14,2008-09-25,-3.84%,+3,trend + strength + heartbeat,none,sell vote,+6.09%,69.0%,+0.41,1.17 times,0
+2,QCOM,2008-04-09,2008-10-01,2.13%,+3,trend + strength + heartbeat,none,sell vote,+4.04%,79.3%,-0.06,1.26 times,0
+2,ECL,2008-09-09,2008-10-07,-8.55%,+3,trend + calm + heartbeat,none,sell vote,+2.19%,48.3%,+0.89,0.81 times,0
+2,HAS,2008-05-06,2008-10-10,-23.40%,+3,trend + strength + heartbeat,none,stop,+29.86%,79.3%,+0.31,1.23 times,0
+2,KMB,2009-02-23,2009-03-06,-6.96%,+3,strength + dip + calm + heartbeat,trend,sell vote,-16.61%,100.0%,-1.10,0.87 times,0
+2,TSN,2009-04-14,2009-04-29,-8.44%,+4,trend + strength + calm + heartbeat,none,sell vote,+5.87%,72.4%,+0.88,0.85 times,0
+2,ADM,2009-03-12,2009-05-06,-12.95%,+3,trend + strength + heartbeat,none,sell vote,+3.37%,100.0%,+0.51,0.96 times,0
+2,PAYX,2009-05-06,2009-05-14,-3.58%,+3,trend + strength + calm,none,sell vote,+2.02%,79.3%,+0.60,0.76 times,1
+2,ECL,2009-05-06,2009-05-14,-8.60%,+3,trend + calm + heartbeat,none,sell vote,+4.09%,34.5%,+0.85,0.81 times,0
+2,MO,2009-04-27,2009-05-22,-1.74%,+3,strength + calm + heartbeat,none,sell vote,-2.00%,89.7%,-0.10,0.75 times,0
+2,ADP,2009-05-13,2009-06-25,-4.36%,+3,strength + calm + heartbeat,none,sell vote,-1.73%,72.4%,+0.82,0.81 times,0
+2,PAYX,2009-06-08,2009-06-30,-8.03%,+3,trend + calm + heartbeat,none,sell vote,+4.26%,34.5%,+0.23,0.87 times,0
+2,PGR,2009-04-20,2009-07-06,-6.16%,+3,trend + strength + heartbeat,none,sell vote,+5.08%,75.9%,+0.78,1.20 times,0
+2,BIIB,2009-04-02,2009-07-14,-11.39%,+3,trend + strength + calm,none,sell vote,+3.31%,96.6%,+0.12,0.90 times,2
+2,HON,2009-06-30,2009-08-10,12.14%,+4,trend + strength + calm + heartbeat,none,sell vote,+3.39%,72.4%,+0.32,0.56 times,0
+2,ADM,2009-05-11,2009-08-25,8.26%,+3,trend + strength + heartbeat,none,sell vote,+7.07%,100.0%,+0.79,1.27 times,0
+2,NEM,2009-03-27,2009-09-22,-0.72%,+3,trend + strength + heartbeat,none,sell vote,+20.01%,93.1%,+0.99,1.22 times,0
+2,MO,2009-08-10,2009-10-12,4.54%,+4,trend + strength + calm + heartbeat,none,sell vote,+10.13%,86.2%,+0.47,0.44 times,0
+2,QCOM,2009-04-03,2009-10-19,1.80%,+3,trend + strength + heartbeat,none,sell vote,+2.36%,75.9%,+0.70,1.02 times,0
+2,CVS,2009-05-05,2009-11-06,-13.26%,+3,trend + strength + calm + heartbeat,dip,sell vote,+5.68%,82.8%,+1.25,0.84 times,0
+2,DHI,2009-06-25,2009-11-09,32.74%,+4,trend + strength + calm + heartbeat,none,sell vote,+4.12%,89.7%,-0.51,0.46 times,0
+2,TSN,2009-05-04,2009-12-29,17.98%,+3,trend + strength + heartbeat,none,sell vote,+2.23%,75.9%,-0.43,0.97 times,0
+2,GT,2009-08-25,2010-01-29,-20.90%,+3,trend + strength + calm,none,sell vote,+83.87%,100.0%,-0.05,0.72 times,1
+2,HON,2009-11-06,2010-02-02,5.75%,+3,trend + calm + heartbeat,none,sell vote,+14.24%,55.2%,+0.28,0.68 times,0
+2,HAS,2010-02-02,2010-02-09,10.95%,+4,trend + strength + calm + heartbeat,none,sell vote,+14.10%,82.8%,-0.04,0.76 times,0
+2,ECL,2009-07-06,2010-02-12,9.25%,+3,trend + calm + heartbeat,none,sell vote,+5.00%,34.5%,-0.80,0.82 times,0
+2,ITW,2009-10-12,2010-03-08,5.08%,+3,trend + strength + calm + heartbeat,dip,sell vote,+27.07%,79.3%,+2.32,0.49 times,0
+2,LNC,2009-09-22,2010-03-18,13.80%,+4,trend + strength + calm + heartbeat,none,sell vote,+57.64%,93.1%,-0.17,0.29 times,0
+2,NOV,2009-05-27,2010-05-06,18.28%,+3,trend + strength + calm,none,sell vote,+4.86%,89.7%,+0.55,0.71 times,1
+2,HAL,2009-05-21,2010-05-10,32.71%,+3,strength + calm + heartbeat,none,sell vote,-1.43%,79.3%,+0.18,0.85 times,0
+2,KMB,2009-11-10,2010-05-11,-0.47%,+3,trend + strength + heartbeat,none,sell vote,+21.21%,69.0%,+0.80,1.07 times,0
+2,PAYX,2010-02-12,2010-05-14,4.43%,+3,trend + calm + heartbeat,none,sell vote,+4.92%,58.6%,+0.74,0.52 times,0
+2,LNC,2010-05-06,2010-05-14,1.41%,+4,trend + strength + dip + calm,none,sell vote,+12.11%,86.2%,-1.48,0.74 times,1
+2,VRSN,2010-01-29,2010-05-17,16.29%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+5.69%,79.3%,-1.07,0.60 times,0
+2,TGT,2009-05-13,2010-05-24,31.54%,+3,trend + strength + calm,none,sell vote,+10.95%,79.3%,+0.41,0.74 times,1
+2,RF,2009-12-29,2010-05-28,47.53%,+3,trend + strength + calm,none,sell vote,+7.05%,93.1%,-0.27,0.55 times,4
+2,SYK,2010-02-09,2010-05-28,2.72%,+3,trend + strength + calm,none,sell vote,+14.88%,82.8%,-0.52,0.82 times,1
+2,PGR,2010-05-18,2010-06-02,-7.49%,+3,trend + strength + heartbeat,none,sell vote,+18.43%,75.9%,+0.20,1.24 times,0
+2,D,2010-05-10,2010-06-04,-2.39%,+4,trend + strength + dip + heartbeat,none,sell vote,+9.75%,79.3%,-1.76,1.22 times,0
+2,LNC,2010-05-20,2010-06-08,-7.23%,+3,trend + strength + dip,none,sell vote,+6.26%,72.4%,-1.17,1.03 times,1
+2,NEM,2010-03-18,2010-06-17,15.47%,+4,trend + strength + calm + heartbeat,none,sell vote,+12.48%,72.4%,+0.37,0.78 times,0
+2,DOV,2009-07-14,2010-06-21,48.08%,+4,trend + strength + calm + heartbeat,none,sell vote,+5.98%,75.9%,+0.01,0.61 times,0
+2,HON,2010-06-28,2010-06-30,-7.92%,+3,trend + strength + heartbeat,none,sell vote,+2.39%,69.0%,-0.69,1.29 times,0
+2,HAS,2010-06-08,2010-07-08,7.32%,+3,trend + strength + dip + heartbeat,calm,sell vote,+16.65%,89.7%,-1.10,1.51 times,0
+2,PGR,2010-06-25,2010-07-09,2.03%,+3,trend + strength + dip,none,sell vote,+7.55%,75.9%,-1.03,1.29 times,2
+2,DHI,2010-07-06,2010-07-09,-0.61%,+3,strength + dip + calm + heartbeat,trend,sell vote,-18.55%,69.0%,-1.15,0.88 times,0
+2,TGT,2010-06-23,2010-07-22,-3.29%,+4,trend + strength + dip + heartbeat,none,sell vote,+2.80%,75.9%,-1.21,1.03 times,0
+2,KMB,2010-07-20,2010-08-06,4.30%,+3,trend + calm + heartbeat,none,sell vote,+2.87%,34.5%,+0.57,0.85 times,0
+2,VRSN,2010-06-25,2010-08-09,5.43%,+3,trend + strength + dip,none,sell vote,+12.19%,82.8%,-1.23,1.08 times,2
+2,RF,2010-07-09,2010-08-20,0.83%,+3,trend + strength + calm,none,sell vote,+2.58%,86.2%,+0.51,0.89 times,1
+2,SSP,2009-10-19,2010-09-02,-5.85%,+4,trend + strength + calm + heartbeat,none,sell vote,+135.84%,100.0%,+0.09,0.60 times,0
+2,DOV,2010-07-23,2010-09-03,1.48%,+3,trend + strength + heartbeat,none,sell vote,+5.02%,69.0%,+0.77,1.24 times,0
+2,TSN,2010-03-08,2010-09-22,-8.73%,+3,trend + strength + calm,none,sell vote,+33.55%,82.8%,+0.31,0.82 times,2
+2,KMB,2010-08-31,2010-11-04,-0.58%,+3,trend + calm + heartbeat,none,sell vote,+3.95%,55.2%,-0.72,0.68 times,0
+2,HAL,2010-11-04,2010-11-10,3.81%,+3,trend + dip + heartbeat,none,sell vote,+6.31%,62.1%,-1.63,1.20 times,0
+2,DOV,2010-09-10,2010-11-26,14.16%,+3,trend + strength + heartbeat,none,sell vote,+8.85%,69.0%,+0.58,1.16 times,0
+2,ADP,2010-11-10,2010-12-02,0.94%,+3,trend + calm + heartbeat,none,sell vote,+8.97%,34.5%,+0.56,0.71 times,0
+2,NEM,2010-07-06,2010-12-06,6.20%,+3,trend + dip + heartbeat,none,sell vote,+16.63%,37.9%,-1.01,1.02 times,0
+2,VRSN,2010-08-11,2010-12-16,25.58%,+3,trend + strength + calm,none,sell vote,+16.05%,79.3%,+0.43,0.85 times,2
+2,TGT,2010-09-09,2011-01-14,5.28%,+3,trend + calm + heartbeat,none,sell vote,+2.05%,55.2%,+0.90,0.85 times,0
+2,PGR,2010-08-10,2011-01-19,4.22%,+3,trend + strength + heartbeat,none,sell vote,+8.23%,82.8%,-0.22,0.91 times,0
+2,QCOM,2010-12-06,2011-01-28,11.22%,+4,trend + strength + calm + heartbeat,none,sell vote,+22.41%,89.7%,+0.79,0.85 times,0
+2,MO,2010-07-30,2011-02-04,13.57%,+3,trend + strength + heartbeat,none,sell vote,+12.34%,72.4%,+0.26,1.00 times,0
+2,VRSN,2011-01-14,2011-02-11,10.77%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+15.56%,72.4%,-1.20,0.65 times,0
+2,ADM,2010-09-24,2011-02-17,11.71%,+3,trend + strength + heartbeat,none,sell vote,+15.03%,69.0%,-0.17,0.96 times,0
+2,ECL,2010-08-06,2011-02-18,-2.94%,+3,trend + strength + heartbeat,none,sell vote,+8.77%,69.0%,+0.29,1.16 times,0
+2,HAS,2010-08-17,2011-02-24,2.83%,+3,trend + strength + heartbeat,none,sell vote,+18.18%,100.0%,-0.49,1.30 times,0
+2,ITW,2011-02-04,2011-03-04,2.77%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+13.32%,69.0%,-1.46,0.73 times,0
+2,D,2010-09-03,2011-03-09,6.97%,+3,trend + strength + heartbeat,none,sell vote,+10.83%,79.3%,+0.63,1.14 times,0
+2,HON,2011-01-19,2011-03-21,3.88%,+4,trend + strength + calm + heartbeat,none,sell vote,+21.10%,72.4%,+0.67,0.54 times,0
+2,HAL,2010-12-16,2011-03-24,17.29%,+3,trend + strength + heartbeat,none,sell vote,+29.10%,93.1%,-0.20,1.02 times,0
+2,MBI,2010-05-11,2011-04-08,22.14%,+3,trend + strength + heartbeat,none,sell vote,+64.94%,72.4%,-0.86,0.95 times,0
+2,VRSN,2011-04-08,2011-05-10,4.06%,+4,trend + strength + calm + heartbeat,none,sell vote,+18.67%,69.0%,+0.71,0.66 times,0
+2,SYK,2011-03-21,2011-05-19,3.27%,+3,trend + strength + heartbeat,none,sell vote,+17.66%,69.0%,-0.75,1.19 times,0
+2,SSP,2011-01-28,2011-06-01,-8.94%,+4,trend + strength + calm + heartbeat,none,sell vote,+8.33%,75.9%,-0.28,0.54 times,0
+2,ADP,2011-05-10,2011-06-01,1.54%,+4,trend + strength + calm + heartbeat,none,sell vote,+17.48%,82.8%,-0.77,0.73 times,0
+2,LNC,2011-02-17,2011-06-10,-19.10%,+4,trend + strength + calm + heartbeat,none,stop,+24.00%,69.0%,+0.94,0.80 times,0
+2,PGR,2011-05-19,2011-06-13,-6.05%,+3,trend + calm + heartbeat,none,sell vote,+7.03%,41.4%,-0.20,0.76 times,0
+2,PAYX,2011-03-07,2011-06-14,-9.30%,+3,trend + strength + heartbeat,none,sell vote,+18.38%,82.8%,+0.29,0.95 times,0
+2,DHI,2011-02-11,2011-06-15,-9.92%,+4,trend + strength + calm + heartbeat,none,sell vote,+9.68%,75.9%,+0.86,0.84 times,0
+2,DOV,2011-02-18,2011-06-16,-8.82%,+3,trend + strength + calm,none,sell vote,+30.40%,82.8%,+0.35,0.88 times,1
+2,BIIB,2010-11-26,2011-06-28,61.12%,+3,trend + strength + calm,none,sell vote,+17.87%,79.3%,+0.38,0.85 times,1
+2,HON,2011-06-01,2011-07-01,0.00%,+4,trend + strength + calm + heartbeat,none,sell vote,+14.95%,86.2%,+0.68,0.81 times,0
+2,SYK,2011-07-11,2011-07-22,-3.24%,+3,trend + strength + calm,none,sell vote,+6.15%,75.9%,+0.95,0.85 times,1
+2,VRSN,2011-07-13,2011-07-28,-3.19%,+3,trend + strength + calm,none,sell vote,+5.17%,82.8%,-0.66,0.83 times,1
+2,ITW,2011-07-15,2011-07-28,-11.07%,+4,trend + dip + calm + heartbeat,none,sell vote,+7.96%,55.2%,-1.32,0.89 times,0
+2,ECL,2011-07-08,2011-07-29,-11.59%,+3,trend + strength + calm + heartbeat,dip,stop,+12.25%,82.8%,+1.14,0.87 times,0
+2,TSN,2011-07-05,2011-08-04,-15.94%,+3,trend + calm + heartbeat,none,stop,+11.56%,34.5%,+0.88,0.80 times,0
+2,QCOM,2011-02-24,2011-08-08,-17.05%,+3,trend + strength + heartbeat,none,stop,+31.38%,93.1%,-0.84,1.15 times,0
+2,GT,2011-06-01,2011-08-08,-27.99%,+4,trend + strength + calm + heartbeat,none,stop,+38.54%,100.0%,+0.42,0.74 times,0
+2,ADP,2011-07-15,2011-08-08,-13.26%,+3,trend + strength + dip,none,stop,+9.43%,82.8%,-1.47,1.08 times,1
+2,CVS,2011-03-09,2011-08-09,-1.41%,+3,trend + calm + heartbeat,none,sell vote,+5.73%,41.4%,+0.29,0.74 times,0
+2,EXC,2011-08-04,2011-08-09,-6.88%,+3,trend + dip + heartbeat,none,sell vote,+5.93%,37.9%,-1.29,1.01 times,0
+2,BIIB,2011-07-26,2011-08-09,-17.94%,+3,trend + strength + heartbeat,none,stop,+33.78%,100.0%,+0.07,1.18 times,0
+2,KMB,2011-07-29,2011-08-10,-2.28%,+3,trend + dip + heartbeat,none,sell vote,+2.97%,44.8%,-1.84,1.18 times,0
+2,NOV,2010-12-02,2011-08-12,8.26%,+3,trend + strength + heartbeat,none,sell vote,+44.60%,93.1%,+0.44,1.02 times,0
+2,D,2011-07-11,2011-08-16,1.56%,+3,trend + strength + heartbeat,none,sell vote,+10.60%,82.8%,+0.46,1.00 times,0
+2,HAL,2011-03-29,2011-08-26,-17.10%,+3,trend + strength + heartbeat,none,sell vote,+34.00%,96.6%,+0.96,0.90 times,0
+2,TGT,2011-09-21,2011-10-03,-6.65%,+3,trend + strength + heartbeat,none,sell vote,+2.17%,75.9%,+0.59,1.08 times,0
+2,BIIB,2011-09-09,2011-10-10,10.40%,+3,trend + strength + heartbeat,none,sell vote,+10.51%,100.0%,-0.60,1.15 times,0
+2,NEM,2011-09-02,2011-10-17,5.19%,+3,trend + strength + heartbeat,none,sell vote,+10.72%,72.4%,+0.70,1.25 times,0
+2,CVS,2011-10-27,2011-11-08,3.68%,+3,trend + strength + heartbeat,none,sell vote,+2.93%,75.9%,+0.98,0.92 times,0
+2,KMB,2011-09-14,2011-11-09,3.10%,+3,trend + strength + heartbeat,none,sell vote,+5.42%,79.3%,-0.04,1.24 times,0
+2,CVS,2011-11-23,2011-12-01,3.11%,+3,trend + strength + dip + heartbeat,calm,sell vote,+5.81%,72.4%,-1.10,1.50 times,0
+2,D,2011-11-23,2011-12-05,3.37%,+3,trend + strength + dip + heartbeat,calm,sell vote,+5.84%,100.0%,-1.11,1.53 times,0
+2,TGT,2011-12-01,2012-01-18,-7.28%,+3,trend + strength + calm,none,sell vote,+5.47%,89.7%,+0.01,0.90 times,1
+2,NEM,2011-11-29,2012-02-23,-3.61%,+3,trend + strength + heartbeat,none,sell vote,+11.71%,89.7%,-0.06,1.27 times,0
+2,KMB,2011-12-23,2012-03-09,-0.95%,+3,trend + strength + heartbeat,none,sell vote,+9.66%,82.8%,+0.96,1.11 times,0
+2,DHI,2012-01-05,2012-03-12,19.54%,+3,trend + strength + heartbeat,none,sell vote,+18.37%,69.0%,+0.89,1.18 times,0
+2,D,2012-01-09,2012-04-02,0.37%,+3,trend + strength + dip,none,sell vote,+7.05%,72.4%,-1.49,1.21 times,1
+2,MBI,2012-01-03,2012-04-16,-13.20%,+3,trend + strength + calm,none,sell vote,+30.76%,93.1%,-0.49,0.64 times,1
+2,ECL,2012-01-18,2012-04-18,4.80%,+3,trend + calm + heartbeat,none,sell vote,+13.21%,51.7%,+0.53,0.58 times,0
+2,TSN,2011-11-01,2012-04-26,-4.75%,+3,trend + calm + heartbeat,none,sell vote,+6.43%,65.5%,+0.36,0.88 times,0
+2,CVS,2012-03-12,2012-05-01,-2.39%,+3,trend + strength + calm,none,sell vote,+20.22%,86.2%,+0.41,0.72 times,1
+2,NOV,2012-04-02,2012-05-25,-13.06%,+4,trend + strength + calm + heartbeat,none,sell vote,+11.10%,79.3%,-0.32,0.89 times,0
+2,DOV,2012-04-26,2012-05-25,-5.29%,+4,trend + strength + calm + heartbeat,none,sell vote,+6.71%,79.3%,+0.26,0.78 times,0
+2,LNC,2012-05-01,2012-06-04,-22.96%,+4,trend + strength + calm + heartbeat,none,stop,+15.28%,93.1%,+0.78,0.81 times,0
+2,SSP,2012-04-18,2012-06-08,-9.11%,+4,trend + strength + calm + heartbeat,none,sell vote,+13.13%,72.4%,+0.81,0.70 times,0
+2,PAYX,2011-12-30,2012-06-11,5.98%,+3,trend + calm + heartbeat,none,sell vote,+4.10%,34.5%,+0.73,0.85 times,0
+2,ADP,2012-02-23,2012-06-12,0.69%,+4,trend + strength + calm + heartbeat,none,sell vote,+4.81%,72.4%,-0.32,0.65 times,0
+2,HON,2012-03-09,2012-06-12,-7.01%,+3,trend + strength + calm,none,sell vote,+13.06%,86.2%,-0.37,0.74 times,1
+2,QCOM,2011-12-30,2012-06-19,4.42%,+3,trend + calm + heartbeat,none,sell vote,+2.50%,44.8%,+0.51,0.80 times,0
+2,RF,2012-04-16,2012-06-19,7.24%,+4,trend + strength + dip + calm,none,sell vote,+26.11%,96.6%,-1.00,0.73 times,3
+2,MBI,2012-06-18,2012-07-03,11.58%,+3,strength + calm + heartbeat,none,sell vote,+0.49%,72.4%,+0.38,0.85 times,0
+2,TGT,2012-06-08,2012-07-16,7.64%,+3,trend + calm + heartbeat,none,sell vote,+7.77%,44.8%,-0.56,0.58 times,0
+2,ADM,2012-06-12,2012-07-16,-15.27%,+3,trend + calm + heartbeat,none,stop,+7.65%,58.6%,+0.82,0.67 times,0
+2,PGR,2012-06-20,2012-07-24,-5.99%,+3,trend + strength + dip,none,sell vote,+4.62%,69.0%,-1.14,1.28 times,1
+2,VRSN,2012-01-17,2012-08-02,24.00%,+3,trend + calm + heartbeat,none,sell vote,+8.46%,58.6%,+0.10,0.76 times,0
+2,ECL,2012-06-18,2012-08-17,-0.81%,+3,trend + strength + heartbeat,none,sell vote,+15.68%,75.9%,+0.40,1.17 times,0
+2,MO,2011-10-20,2012-08-29,31.06%,+3,trend + strength + heartbeat,none,sell vote,+7.21%,82.8%,-0.49,1.23 times,0
+2,SYK,2012-07-17,2012-09-04,1.83%,+3,trend + calm + heartbeat,none,sell vote,+2.90%,58.6%,-0.52,0.80 times,0
+2,ITW,2012-05-25,2012-09-13,9.12%,+3,trend + strength + calm + heartbeat,dip,sell vote,+12.21%,82.8%,+1.37,0.72 times,0
+2,D,2012-07-16,2012-09-21,-1.42%,+3,trend + calm + heartbeat,none,sell vote,+7.09%,48.3%,+0.50,0.67 times,0
+2,DHI,2012-06-05,2012-10-04,53.38%,+4,trend + strength + dip + heartbeat,none,sell vote,+11.51%,96.6%,-2.38,1.22 times,0
+2,ECL,2012-09-04,2012-10-16,6.56%,+3,trend + strength + dip + calm,heartbeat,sell vote,+3.49%,69.0%,-1.31,0.88 times,3
+2,HAS,2012-09-21,2012-10-18,1.89%,+4,trend + strength + calm + heartbeat,none,sell vote,+9.46%,75.9%,-0.76,0.75 times,0
+2,VRSN,2012-08-29,2012-10-26,-19.99%,+3,trend + strength + calm,none,stop,+20.37%,79.3%,-0.14,0.54 times,1
+2,ITW,2012-10-04,2012-11-02,3.83%,+4,trend + strength + calm + heartbeat,none,sell vote,+9.88%,69.0%,+0.69,0.71 times,0
+2,NEM,2012-11-02,2012-11-05,-5.81%,+3,trend + strength + calm,none,sell vote,+3.88%,72.4%,-0.32,0.89 times,2
+2,ADP,2012-09-13,2012-11-07,-0.74%,+3,trend + calm + heartbeat,none,sell vote,+6.07%,65.5%,-0.34,0.70 times,0
+2,RF,2012-07-06,2012-11-09,-4.57%,+3,trend + strength + calm,none,sell vote,+28.72%,100.0%,+0.94,0.75 times,1
+2,MO,2012-10-18,2012-11-09,-6.76%,+3,trend + strength + heartbeat,none,sell vote,+5.86%,79.3%,+0.21,1.09 times,0
+2,MBI,2012-10-16,2012-11-13,-27.90%,+4,trend + strength + calm + heartbeat,none,stop,+3.65%,86.2%,+0.31,0.72 times,0
+2,SSP,2012-07-24,2012-11-20,0.99%,+4,trend + strength + calm + heartbeat,none,sell vote,+4.24%,75.9%,-0.70,0.61 times,0
+2,TGT,2012-08-02,2012-11-21,4.54%,+3,trend + strength + heartbeat,none,sell vote,+10.32%,69.0%,+0.19,1.21 times,0
+2,DHI,2012-10-31,2012-11-23,-6.65%,+3,trend + strength + heartbeat,none,sell vote,+21.34%,100.0%,-0.71,0.95 times,0
+2,GT,2012-11-05,2012-11-23,1.10%,+3,strength + dip + heartbeat,none,sell vote,-1.44%,79.3%,-1.02,1.12 times,0
+2,CVS,2012-05-25,2012-12-04,2.93%,+4,trend + strength + calm + heartbeat,none,sell vote,+13.04%,86.2%,+0.31,0.86 times,0
+2,HON,2012-11-08,2012-12-19,3.66%,+3,trend + calm + heartbeat,none,sell vote,+6.63%,48.3%,+0.65,0.84 times,0
+2,ECL,2012-11-14,2012-12-21,2.25%,+4,trend + dip + calm + heartbeat,none,sell vote,+7.87%,37.9%,-1.27,0.89 times,0
+2,PAYX,2012-08-17,2013-01-02,-2.34%,+3,trend + calm + heartbeat,none,sell vote,+9.58%,62.1%,+0.43,0.81 times,0
+2,KMB,2012-06-21,2013-01-03,7.49%,+3,trend + strength + heartbeat,none,sell vote,+13.31%,69.0%,-0.03,1.12 times,0
+2,PGR,2012-11-28,2013-01-03,1.87%,+3,trend + strength + calm,none,sell vote,+4.88%,69.0%,-0.18,0.75 times,1
+2,TGT,2012-11-27,2013-01-07,-3.93%,+3,trend + strength + heartbeat,none,sell vote,+6.17%,86.2%,+0.48,1.22 times,0
+2,ITW,2012-12-07,2013-01-07,1.10%,+3,trend + strength + calm,none,sell vote,+8.66%,86.2%,-0.21,0.85 times,1
+2,QCOM,2012-12-19,2013-01-08,1.77%,+3,trend + strength + heartbeat,none,sell vote,+4.31%,72.4%,-0.45,1.21 times,0
+2,SYK,2013-01-03,2013-01-18,8.43%,+3,trend + calm + heartbeat,none,sell vote,+4.98%,37.9%,+0.22,0.80 times,0
+2,TSN,2013-01-10,2013-01-23,8.24%,+3,trend + calm + heartbeat,none,sell vote,+16.01%,34.5%,+0.38,0.79 times,0
+2,ADP,2012-12-21,2013-02-07,5.27%,+3,trend + calm + heartbeat,none,sell vote,+5.49%,44.8%,+0.65,0.77 times,0
+2,BIIB,2011-11-25,2013-02-08,49.95%,+3,trend + strength + heartbeat,none,sell vote,+18.22%,86.2%,-0.06,1.09 times,0
+2,DHI,2012-12-07,2013-02-12,23.15%,+3,trend + strength + calm,none,sell vote,+4.94%,100.0%,-0.92,0.84 times,1
+2,SSP,2013-01-02,2013-02-26,-24.74%,+3,trend + strength + heartbeat,none,stop,+9.08%,82.8%,+0.28,0.94 times,0
+2,HAL,2013-01-03,2013-03-12,18.00%,+4,trend + strength + calm + heartbeat,none,sell vote,+10.27%,72.4%,+0.97,0.79 times,0
+2,ITW,2013-01-23,2013-03-21,-1.40%,+4,trend + strength + calm + heartbeat,none,sell vote,+11.06%,79.3%,+0.52,0.75 times,0
+2,GT,2012-11-29,2013-04-01,4.80%,+4,trend + strength + calm + heartbeat,none,sell vote,+2.65%,79.3%,+0.78,0.74 times,0
+2,RF,2013-01-08,2013-04-26,12.56%,+3,trend + strength + calm + heartbeat,dip,sell vote,+10.76%,79.3%,+1.67,0.72 times,0
+2,QCOM,2013-02-08,2013-04-26,-6.41%,+3,trend + strength + calm,none,sell vote,+9.86%,75.9%,+0.25,0.85 times,1
+2,ECL,2013-04-01,2013-05-06,6.96%,+4,trend + strength + calm + heartbeat,none,sell vote,+15.33%,69.0%,+0.69,0.72 times,0
+2,ADM,2013-03-21,2013-05-20,6.75%,+3,trend + strength + calm,none,sell vote,+17.81%,82.8%,+0.08,0.51 times,1
+2,PAYX,2013-05-14,2013-05-20,1.63%,+3,trend + calm + heartbeat,none,sell vote,+13.55%,41.4%,+0.58,0.81 times,0
+2,KMB,2013-05-20,2013-05-30,-4.39%,+3,trend + strength + heartbeat,none,sell vote,+17.65%,72.4%,+0.35,1.01 times,0
+2,DOV,2013-01-09,2013-05-31,17.81%,+3,trend + strength + calm,none,sell vote,+14.53%,82.8%,+0.57,0.56 times,1
+2,SSP,2013-05-15,2013-06-14,10.10%,+3,trend + strength + heartbeat,none,sell vote,+23.21%,75.9%,-0.76,1.24 times,0
+2,PGR,2013-02-07,2013-06-19,8.35%,+3,trend + strength + calm + heartbeat,dip,sell vote,+14.03%,69.0%,+1.55,0.59 times,0
+2,DHI,2013-05-30,2013-06-28,-12.53%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+12.45%,79.3%,-1.34,0.73 times,0
+2,BIIB,2013-05-31,2013-07-01,-7.33%,+3,trend + strength + heartbeat,none,sell vote,+43.70%,100.0%,+0.54,1.24 times,0
+2,HAS,2012-12-06,2013-07-29,28.86%,+4,trend + dip + calm + heartbeat,none,sell vote,+3.81%,48.3%,-1.16,0.73 times,0
+2,HAL,2013-06-14,2013-08-05,6.20%,+3,trend + strength + heartbeat,none,sell vote,+15.21%,86.2%,+0.40,1.00 times,0
+2,CVS,2013-05-23,2013-08-07,1.80%,+3,trend + strength + dip,none,sell vote,+17.31%,89.7%,-1.16,1.08 times,1
+2,TGT,2013-08-05,2013-08-22,-8.83%,+3,trend + calm + heartbeat,none,stop,+8.95%,62.1%,+0.03,0.73 times,0
+2,KMB,2013-08-07,2013-09-05,-6.36%,+3,trend + calm + heartbeat,none,sell vote,+7.89%,37.9%,+0.71,0.76 times,0
+2,VRSN,2013-07-05,2013-09-11,9.95%,+3,strength + calm + heartbeat,none,sell vote,+1.79%,82.8%,+0.52,0.88 times,0
+2,MBI,2013-06-19,2013-10-04,-24.01%,+3,trend + strength + calm,none,sell vote,+30.90%,100.0%,+0.06,0.77 times,1
+2,SYK,2013-02-27,2013-10-10,11.06%,+4,trend + strength + calm + heartbeat,none,sell vote,+14.79%,82.8%,-0.72,0.76 times,0
+2,HON,2013-01-18,2013-10-11,27.78%,+4,trend + strength + calm + heartbeat,none,sell vote,+14.21%,79.3%,+0.57,0.78 times,0
+2,RF,2013-09-12,2013-10-15,1.48%,+3,trend + strength + calm,none,sell vote,+12.85%,72.4%,+0.30,0.89 times,2
+2,HAS,2013-09-05,2013-10-28,10.99%,+4,trend + strength + calm + heartbeat,none,sell vote,+10.90%,72.4%,+0.99,0.80 times,0
+2,ECL,2013-05-14,2013-11-05,21.35%,+3,trend + strength + calm,none,sell vote,+20.67%,86.2%,+0.76,0.79 times,2
+2,SSP,2013-07-16,2013-11-08,-23.57%,+3,trend + strength + heartbeat,none,stop,+48.95%,96.6%,+0.90,1.26 times,0
+2,ADM,2013-07-29,2013-11-25,15.54%,+4,trend + strength + calm + heartbeat,none,sell vote,+19.12%,72.4%,-0.01,0.81 times,0
+2,BIIB,2013-10-10,2013-11-25,25.31%,+4,trend + strength + dip + heartbeat,none,sell vote,+11.68%,89.7%,-2.04,1.26 times,0
+2,RF,2013-10-28,2013-12-09,2.43%,+3,trend + dip + heartbeat,none,sell vote,+6.88%,62.1%,-1.95,1.03 times,0
+2,SYK,2013-11-25,2013-12-12,-3.98%,+3,trend + calm + heartbeat,none,sell vote,+9.68%,48.3%,+0.05,0.65 times,0
+2,SSP,2013-11-11,2013-12-18,10.14%,+5,trend + strength + dip + calm + heartbeat,none,sell vote,+25.87%,96.6%,-1.28,0.84 times,0
+2,DOV,2013-08-23,2013-12-23,10.19%,+4,trend + strength + calm + heartbeat,none,sell vote,+19.01%,75.9%,-0.20,0.70 times,0
+2,PAYX,2013-10-11,2013-12-24,14.17%,+4,trend + strength + calm + heartbeat,none,sell vote,+10.56%,69.0%,+1.00,0.86 times,0
+2,LNC,2012-12-07,2013-12-31,102.84%,+4,trend + strength + calm + heartbeat,none,end of test,+9.31%,82.8%,+0.94,0.48 times,0
+2,TSN,2013-02-12,2013-12-31,42.06%,+3,trend + strength + heartbeat,none,end of test,+32.11%,79.3%,+0.90,0.99 times,0
+2,ADP,2013-03-18,2013-12-31,28.63%,+3,trend + calm + heartbeat,none,end of test,+13.22%,34.5%,+0.87,0.89 times,0
+2,ITW,2013-10-04,2013-12-31,12.75%,+4,trend + strength + dip + calm,none,end of test,+12.30%,69.0%,-1.49,0.83 times,2
+2,HAL,2013-10-15,2013-12-31,-0.87%,+3,trend + strength + calm + heartbeat,dip,end of test,+19.61%,69.0%,+1.78,0.73 times,0
+2,NOV,2013-11-05,2013-12-31,-1.18%,+3,trend + strength + heartbeat,none,end of test,+12.97%,69.0%,-0.93,1.08 times,0
+2,GT,2013-11-25,2013-12-31,9.34%,+3,trend + strength + heartbeat,none,end of test,+28.71%,100.0%,+0.11,1.12 times,0
+2,ECL,2013-12-09,2013-12-31,-1.87%,+3,trend + strength + heartbeat,none,end of test,+16.28%,79.3%,-0.51,1.01 times,0
+2,QCOM,2013-12-12,2013-12-31,1.51%,+3,trend + calm + heartbeat,none,end of test,+11.41%,34.5%,-0.10,0.81 times,0
+2,VRSN,2013-12-18,2013-12-31,3.46%,+3,trend + calm + heartbeat,none,end of test,+17.54%,65.5%,+0.37,0.88 times,0
+2,D,2013-12-23,2013-12-31,-0.06%,+3,trend + calm + heartbeat,none,end of test,+8.75%,62.1%,+0.81,0.87 times,0
+2,BIIB,2013-12-26,2013-12-31,-0.64%,+4,trend + strength + calm + heartbeat,none,end of test,+23.15%,69.0%,+0.58,0.88 times,0
+3,STZ,2007-01-04,2007-01-05,-6.76%,+3,trend + calm + heartbeat,none,sell vote,+8.26%,48.3%,+0.00,0.64 times,0
+3,VNO,2007-01-04,2007-01-26,2.54%,+3,trend + strength + heartbeat,none,sell vote,+17.13%,100.0%,+0.57,0.98 times,0
+3,GD,2007-01-04,2007-01-26,4.67%,+3,trend + strength + calm,none,sell vote,+7.62%,69.0%,-0.02,0.74 times,1
+3,AZO,2007-01-08,2007-01-26,4.76%,+3,trend + strength + calm,none,sell vote,+19.81%,86.2%,+0.70,0.73 times,1
+3,DTE,2007-01-08,2007-02-15,1.44%,+3,trend + strength + dip,none,sell vote,+14.13%,72.4%,-1.68,1.20 times,3
+3,ALL,2007-01-12,2007-02-21,-3.18%,+3,trend + dip + calm,none,sell vote,+10.26%,65.5%,-1.34,0.75 times,1
+3,SO,2007-01-05,2007-03-07,-3.34%,+3,trend + calm + heartbeat,none,sell vote,+10.78%,58.6%,-0.24,0.88 times,0
+3,ZION,2007-02-05,2007-03-09,0.79%,+3,trend + calm + heartbeat,none,sell vote,+6.81%,41.4%,+0.85,0.63 times,0
+3,XEL,2007-02-15,2007-03-09,-3.65%,+3,trend + strength + calm,none,sell vote,+17.32%,69.0%,+0.80,0.73 times,1
+3,ATI,2007-01-08,2007-03-12,17.25%,+3,trend + strength + dip + calm,heartbeat,sell vote,+23.52%,100.0%,-1.22,0.87 times,3
+3,PHM,2007-01-09,2007-03-12,-9.30%,+4,strength + dip + calm + heartbeat,none,sell vote,-1.69%,72.4%,-1.12,0.50 times,0
+3,LMT,2007-01-04,2007-03-13,8.28%,+3,trend + strength + calm,none,sell vote,+14.30%,89.7%,+0.11,0.80 times,1
+3,AEP,2007-01-08,2007-03-13,9.69%,+3,trend + strength + heartbeat,none,sell vote,+15.38%,82.8%,-0.85,1.03 times,0
+3,BAX,2007-01-26,2007-03-15,4.45%,+4,trend + strength + calm + heartbeat,none,sell vote,+18.17%,75.9%,+0.52,0.88 times,0
+3,KR,2007-01-26,2007-03-19,11.16%,+3,trend + calm + heartbeat,none,sell vote,+9.63%,51.7%,+0.39,0.77 times,0
+3,BEN,2007-01-04,2007-03-26,8.24%,+3,trend + strength + calm,none,sell vote,+16.07%,75.9%,+0.98,0.81 times,2
+3,AZO,2007-02-21,2007-03-27,0.32%,+3,trend + strength + calm,none,sell vote,+23.69%,96.6%,+0.44,0.62 times,1
+3,SWK,2007-03-09,2007-04-19,0.66%,+3,trend + strength + heartbeat,none,sell vote,+15.07%,82.8%,+0.75,1.21 times,0
+3,RHI,2007-03-07,2007-04-30,-11.17%,+4,trend + strength + calm + heartbeat,none,sell vote,+4.52%,82.8%,-0.78,0.81 times,0
+3,LMT,2007-04-20,2007-05-02,0.29%,+3,trend + strength + calm,none,sell vote,+7.19%,79.3%,-0.21,0.85 times,1
+3,EOG,2007-04-20,2007-05-04,5.98%,+3,trend + dip + calm,none,sell vote,+9.54%,62.1%,-1.35,0.65 times,2
+3,DRI,2007-01-04,2007-05-08,13.31%,+3,trend + calm + heartbeat,none,sell vote,+4.10%,55.2%,-0.08,0.90 times,0
+3,GD,2007-04-12,2007-05-08,5.54%,+3,trend + calm + heartbeat,none,sell vote,+5.43%,51.7%,-0.19,0.65 times,0
+3,PPG,2007-05-18,2007-05-22,1.86%,+3,trend + calm + heartbeat,none,sell vote,+13.29%,37.9%,+0.53,0.89 times,0
+3,DTE,2007-04-09,2007-05-23,11.65%,+3,trend + strength + calm,none,sell vote,+10.58%,69.0%,+0.25,0.89 times,2
+3,XEL,2007-05-02,2007-05-25,-5.92%,+3,trend + strength + calm,none,sell vote,+10.03%,82.8%,-0.82,0.83 times,3
+3,DUK,2007-04-20,2007-06-08,-10.95%,+3,trend + strength + heartbeat,none,sell vote,+12.53%,69.0%,+0.78,1.03 times,0
+3,DTE,2007-05-30,2007-06-14,-1.64%,+3,trend + strength + dip,none,sell vote,+14.18%,69.0%,-1.39,1.01 times,2
+3,AZO,2007-03-28,2007-06-15,6.65%,+3,trend + strength + calm,none,sell vote,+19.25%,96.6%,+0.64,0.82 times,1
+3,CNP,2007-04-02,2007-06-15,1.34%,+3,trend + strength + heartbeat,none,sell vote,+17.67%,86.2%,-0.62,1.08 times,0
+3,AEP,2007-05-25,2007-06-18,-3.60%,+3,trend + strength + dip,none,sell vote,+11.78%,86.2%,-1.62,1.26 times,2
+3,HUM,2007-05-24,2007-07-19,6.29%,+3,trend + dip + calm + heartbeat,strength,sell vote,+5.52%,27.6%,-1.10,0.72 times,0
+3,SWK,2007-05-30,2007-08-01,-11.54%,+4,trend + strength + calm + heartbeat,none,stop,+18.04%,79.3%,+0.77,0.67 times,0
+3,PPG,2007-06-25,2007-08-02,7.07%,+3,trend + strength + heartbeat,none,sell vote,+7.56%,75.9%,-0.64,0.96 times,0
+3,AZO,2007-07-05,2007-08-03,-10.85%,+3,trend + strength + calm,none,stop,+12.83%,69.0%,+0.75,0.81 times,1
+3,GD,2007-06-25,2007-08-08,-1.00%,+3,trend + dip + calm,none,sell vote,+2.60%,51.7%,-1.21,0.81 times,1
+3,UPS,2007-07-19,2007-08-08,2.85%,+3,trend + calm + heartbeat,none,sell vote,+3.34%,34.5%,+0.62,0.54 times,0
+3,KR,2007-04-19,2007-08-08,-15.84%,+3,trend + strength + calm,none,stop,+22.99%,72.4%,+0.62,0.87 times,1
+3,BAX,2007-04-16,2007-08-09,0.80%,+3,trend + strength + calm,none,sell vote,+18.40%,69.0%,-0.04,0.65 times,1
+3,DRI,2007-06-08,2007-08-10,-7.34%,+3,trend + calm + heartbeat,none,sell vote,+8.97%,48.3%,-0.72,0.78 times,0
+3,ATI,2007-04-09,2007-08-14,-12.13%,+3,trend + strength + calm,none,sell vote,+38.24%,100.0%,+0.59,0.55 times,2
+3,EOG,2007-05-09,2007-08-22,-10.37%,+3,trend + strength + calm,none,sell vote,+13.70%,75.9%,+0.39,0.71 times,2
+3,BEN,2007-04-30,2007-09-10,-3.33%,+3,trend + calm + heartbeat,none,sell vote,+19.45%,55.2%,+0.23,0.86 times,0
+3,HUM,2007-09-11,2007-09-28,10.47%,+3,trend + calm + heartbeat,none,sell vote,+5.57%,51.7%,-0.06,0.75 times,0
+3,EOG,2007-09-19,2007-10-05,2.09%,+3,trend + strength + calm,none,sell vote,+4.34%,96.6%,+0.88,0.87 times,2
+3,EOG,2007-10-18,2007-10-31,6.43%,+3,trend + strength + calm,none,sell vote,+13.70%,82.8%,+0.72,0.69 times,1
+3,DTE,2007-10-08,2007-11-06,0.86%,+3,trend + strength + heartbeat,none,sell vote,+2.26%,79.3%,+0.25,1.02 times,0
+3,PPG,2007-10-22,2007-11-08,-3.46%,+3,trend + strength + dip,none,sell vote,+2.39%,72.4%,-1.48,1.12 times,1
+3,ROK,2007-06-26,2007-11-09,4.95%,+3,trend + calm + heartbeat,none,sell vote,+10.94%,44.8%,-0.81,0.81 times,0
+3,UPS,2007-09-18,2007-11-12,-5.13%,+3,trend + strength + calm,none,sell vote,+2.26%,86.2%,+0.33,0.76 times,1
+3,SO,2007-10-10,2007-11-12,-2.28%,+3,trend + strength + heartbeat,none,sell vote,+4.53%,69.0%,+0.29,1.19 times,0
+3,STZ,2007-10-01,2007-11-23,-5.80%,+3,trend + strength + heartbeat,none,sell vote,+2.70%,100.0%,+0.20,0.94 times,0
+3,BAX,2007-09-17,2007-11-30,8.77%,+3,trend + strength + heartbeat,none,sell vote,+4.68%,89.7%,+0.99,1.29 times,0
+3,CNP,2007-12-12,2007-12-31,-5.61%,+3,trend + calm + heartbeat,none,sell vote,+4.57%,55.2%,-0.09,0.77 times,0
+3,SO,2007-12-18,2008-01-09,2.76%,+3,trend + strength + dip,none,sell vote,+6.98%,75.9%,-1.24,1.09 times,2
+3,GD,2007-09-27,2008-01-30,-2.01%,+3,trend + strength + heartbeat,none,sell vote,+7.92%,75.9%,+0.44,1.02 times,0
+3,DUK,2008-01-02,2008-01-30,-9.23%,+3,trend + strength + heartbeat,none,sell vote,+6.32%,82.8%,-0.66,1.01 times,0
+3,XEL,2008-01-15,2008-01-30,-7.98%,+3,trend + strength + calm,none,sell vote,+3.86%,79.3%,+0.27,0.89 times,2
+3,SO,2008-01-17,2008-01-30,-5.85%,+3,trend + strength + dip,none,sell vote,+8.73%,86.2%,-1.40,1.18 times,2
+3,EOG,2007-11-23,2008-01-31,2.45%,+3,trend + strength + dip,none,sell vote,+11.14%,69.0%,-1.53,1.23 times,2
+3,HUM,2007-11-26,2008-02-04,13.43%,+3,trend + strength + calm,none,sell vote,+9.82%,89.7%,-0.03,0.83 times,2
+3,HUM,2008-02-08,2008-03-03,-6.26%,+3,trend + strength + dip,none,sell vote,+5.21%,100.0%,-1.84,1.25 times,1
+3,XEL,2008-03-04,2008-03-20,0.36%,+3,strength + dip + calm + heartbeat,trend,sell vote,-6.24%,75.9%,-1.20,0.85 times,0
+3,LMT,2007-10-30,2008-04-07,-6.28%,+3,trend + strength + heartbeat,none,sell vote,+10.69%,89.7%,+0.48,0.98 times,0
+3,LMT,2008-04-15,2008-05-01,1.32%,+3,strength + calm + heartbeat,none,sell vote,-0.15%,86.2%,+0.35,0.80 times,0
+3,DUK,2008-05-05,2008-05-07,-1.93%,+3,trend + strength + calm,none,sell vote,+2.52%,75.9%,+0.94,0.89 times,1
+3,EOG,2008-04-18,2008-05-09,5.74%,+3,trend + strength + calm,none,sell vote,+49.55%,100.0%,+0.22,0.86 times,1
+3,PHM,2008-05-06,2008-05-13,-5.09%,+3,trend + strength + heartbeat,none,sell vote,+2.52%,86.2%,+0.15,1.05 times,0
+3,UPS,2008-05-20,2008-05-22,-1.46%,+3,strength + calm + heartbeat,none,sell vote,-1.65%,69.0%,+0.47,0.87 times,0
+3,DRI,2008-05-14,2008-05-23,-12.32%,+3,trend + calm + heartbeat,none,sell vote,+3.99%,34.5%,+0.05,0.90 times,0
+3,VNO,2008-05-15,2008-06-09,-3.82%,+3,trend + calm + heartbeat,none,sell vote,+3.85%,34.5%,+0.71,0.64 times,0
+3,LMT,2008-05-21,2008-06-18,-7.10%,+3,trend + strength + calm,none,sell vote,+4.14%,72.4%,+0.21,0.86 times,2
+3,XEL,2008-04-21,2008-06-23,-2.53%,+3,strength + calm + heartbeat,none,sell vote,+0.98%,72.4%,+0.79,0.58 times,0
+3,SO,2008-04-10,2008-06-27,-4.71%,+3,trend + strength + heartbeat,none,sell vote,+2.66%,79.3%,+0.09,1.13 times,0
+3,KR,2008-05-30,2008-06-27,2.84%,+3,trend + calm + heartbeat,none,sell vote,+4.67%,62.1%,+0.58,0.87 times,0
+3,AZO,2008-04-18,2008-06-30,-1.38%,+3,trend + strength + heartbeat,none,sell vote,+2.31%,89.7%,+0.76,1.02 times,0
+3,GD,2008-02-25,2008-07-09,0.45%,+3,strength + calm + heartbeat,none,sell vote,+0.84%,72.4%,+0.11,0.81 times,0
+3,EOG,2008-05-29,2008-07-23,-20.55%,+3,trend + strength + dip,none,sell vote,+38.51%,100.0%,-1.05,1.24 times,2
+3,CNP,2008-07-29,2008-08-04,1.79%,+3,strength + dip + calm + heartbeat,trend,sell vote,-4.61%,72.4%,-1.08,0.84 times,0
+3,AZO,2008-07-29,2008-08-11,8.76%,+3,trend + strength + heartbeat,none,sell vote,+6.71%,75.9%,+0.45,1.00 times,0
+3,STZ,2008-08-19,2008-08-27,-4.91%,+3,trend + strength + dip,none,sell vote,+2.31%,69.0%,-1.22,1.11 times,1
+3,PHM,2008-08-15,2008-09-03,10.36%,+3,trend + strength + heartbeat,none,sell vote,+7.64%,96.6%,+0.52,1.23 times,0
+3,DRI,2008-08-22,2008-09-03,-9.46%,+3,strength + dip + heartbeat,none,sell vote,+0.03%,100.0%,-1.30,1.30 times,0
+3,GD,2008-08-25,2008-09-12,-8.58%,+3,trend + strength + calm,none,sell vote,+6.32%,75.9%,-0.40,0.84 times,1
+3,BEN,2008-09-04,2008-09-12,-10.32%,+3,trend + strength + heartbeat,none,sell vote,+4.53%,69.0%,+0.81,0.95 times,0
+3,SANM,2008-08-25,2008-09-23,-18.90%,+3,trend + strength + heartbeat,none,sell vote,+22.67%,96.6%,-0.97,0.94 times,0
+3,PPG,2008-08-18,2008-09-25,-7.95%,+3,trend + strength + heartbeat,none,sell vote,+3.15%,69.0%,+0.46,1.07 times,0
+3,RHI,2008-08-22,2008-09-25,0.30%,+3,trend + dip + heartbeat,none,sell vote,+3.30%,65.5%,-1.17,1.29 times,0
+3,CTAS,2008-09-04,2008-09-29,-6.76%,+3,trend + calm + heartbeat,none,sell vote,+4.71%,34.5%,+0.59,0.84 times,0
+3,VNO,2008-08-22,2008-09-30,-9.25%,+3,trend + strength + heartbeat,none,sell vote,+7.85%,69.0%,-0.90,1.20 times,0
+3,STZ,2008-09-16,2008-09-30,-3.74%,+3,trend + strength + heartbeat,none,sell vote,+7.92%,69.0%,+0.10,1.03 times,0
+3,AZO,2008-09-05,2008-10-07,-13.75%,+3,trend + strength + calm,none,sell vote,+14.49%,96.6%,+0.18,0.83 times,1
+3,SO,2008-10-06,2008-10-07,-0.72%,+3,trend + strength + dip + heartbeat,calm,sell vote,+3.21%,72.4%,-1.19,1.65 times,0
+3,KR,2008-07-25,2008-10-09,-8.18%,+4,trend + strength + dip + calm,none,sell vote,+2.40%,82.8%,-1.29,0.90 times,1
+3,LMT,2008-08-04,2008-10-10,-19.07%,+3,strength + calm + heartbeat,none,stop,-1.17%,72.4%,-0.22,0.89 times,0
+3,BAX,2008-01-08,2008-10-15,-0.57%,+3,trend + strength + heartbeat,none,sell vote,+6.40%,72.4%,+0.41,1.28 times,0
+3,KR,2009-01-12,2009-02-09,-8.09%,+3,strength + dip + calm + heartbeat,trend,sell vote,-7.77%,86.2%,-1.01,0.82 times,0
+3,DRI,2009-02-25,2009-03-03,-8.32%,+3,trend + calm + heartbeat,none,sell vote,+3.34%,65.5%,+0.12,0.81 times,0
+3,KR,2009-04-13,2009-05-13,6.44%,+3,strength + dip + calm + heartbeat,trend,sell vote,-20.60%,86.2%,-1.09,0.89 times,0
+3,ATI,2009-05-12,2009-06-05,6.60%,+3,trend + strength + calm,none,sell vote,+31.59%,89.7%,+0.35,0.89 times,1
+3,CTAS,2009-04-28,2009-06-25,-14.89%,+3,trend + strength + heartbeat,none,sell vote,+6.60%,93.1%,+0.30,0.93 times,0
+3,UPS,2009-06-12,2009-07-09,-6.74%,+3,strength + calm + heartbeat,none,sell vote,+0.50%,79.3%,+0.28,0.83 times,0
+3,LMT,2009-06-02,2009-08-17,-12.15%,+3,trend + calm + heartbeat,none,sell vote,+2.05%,62.1%,+0.77,0.61 times,0
+3,AZO,2009-02-02,2009-09-15,11.71%,+3,trend + strength + heartbeat,none,sell vote,+7.24%,96.6%,-0.02,0.92 times,0
+3,DRI,2009-04-17,2009-10-29,-18.38%,+3,trend + strength + heartbeat,none,sell vote,+41.78%,96.6%,+0.77,0.92 times,0
+3,FHN,2009-06-09,2009-11-03,-7.97%,+4,trend + strength + calm + heartbeat,none,sell vote,+23.04%,69.0%,+0.25,0.65 times,0
+3,SWK,2009-05-27,2009-11-05,37.11%,+4,trend + strength + calm + heartbeat,none,sell vote,+4.46%,72.4%,+0.11,0.76 times,0
+3,RHI,2009-05-20,2009-12-07,13.89%,+3,trend + strength + heartbeat,none,sell vote,+12.12%,82.8%,-0.25,1.21 times,0
+3,ATI,2009-07-02,2009-12-15,7.34%,+3,trend + strength + calm,none,sell vote,+32.73%,96.6%,+0.43,0.73 times,3
+3,CTAS,2009-12-15,2010-01-04,-11.69%,+3,trend + calm + heartbeat,none,sell vote,+14.27%,41.4%,+0.17,0.68 times,0
+3,STZ,2009-10-29,2010-01-22,5.38%,+4,trend + dip + calm + heartbeat,none,sell vote,+15.52%,51.7%,-1.09,0.80 times,0
+3,ROK,2009-05-11,2010-02-12,53.26%,+3,trend + strength + heartbeat,none,sell vote,+13.35%,75.9%,+0.81,1.05 times,0
+3,CNP,2010-01-04,2010-02-17,-3.15%,+3,trend + strength + calm,none,sell vote,+24.95%,82.8%,-0.57,0.64 times,2
+3,ZION,2010-02-17,2010-03-11,11.63%,+3,trend + strength + calm,none,sell vote,+20.76%,69.0%,+0.18,0.81 times,1
+3,UPS,2009-08-17,2010-04-16,32.78%,+3,trend + calm + heartbeat,none,sell vote,+7.30%,65.5%,-0.26,0.46 times,0
+3,EOG,2009-07-17,2010-04-26,66.51%,+3,trend + strength + calm + heartbeat,dip,sell vote,+3.00%,69.0%,+1.48,0.60 times,0
+3,VNO,2009-11-03,2010-04-30,47.41%,+3,trend + strength + calm,none,sell vote,+24.34%,89.7%,-0.07,0.46 times,1
+3,CNP,2010-04-26,2010-05-06,-11.97%,+3,trend + strength + calm,none,stop,+11.28%,69.0%,+0.59,0.87 times,1
+3,SWK,2009-12-07,2010-05-14,24.85%,+4,trend + strength + calm + heartbeat,none,sell vote,+31.24%,89.7%,+0.51,0.53 times,0
+3,DTE,2010-01-22,2010-05-14,12.14%,+4,trend + strength + dip + calm,none,sell vote,+23.68%,75.9%,-1.08,0.73 times,1
+3,BEN,2009-06-01,2010-05-20,55.70%,+3,trend + calm + heartbeat,none,sell vote,+3.09%,62.1%,+0.89,0.80 times,0
+3,GD,2009-07-16,2010-05-21,22.67%,+3,trend + strength + calm,none,sell vote,+3.05%,69.0%,+0.90,0.76 times,1
+3,DRI,2010-04-16,2010-05-25,-14.11%,+4,trend + strength + calm + heartbeat,none,stop,+32.87%,75.9%,+0.43,0.59 times,0
+3,ALL,2009-09-15,2010-05-27,5.46%,+4,trend + strength + calm + heartbeat,none,sell vote,+19.77%,75.9%,+0.10,0.32 times,0
+3,PPG,2009-06-26,2010-05-28,53.44%,+3,trend + calm + heartbeat,none,sell vote,+2.32%,55.2%,+0.35,0.66 times,0
+3,ATI,2010-05-07,2010-05-28,8.19%,+4,trend + strength + dip + calm,none,sell vote,+25.91%,96.6%,-1.17,0.79 times,1
+3,HUM,2010-02-12,2010-06-03,2.43%,+3,trend + strength + heartbeat,none,sell vote,+24.90%,89.7%,-0.17,1.00 times,0
+3,ZION,2010-05-20,2010-06-15,2.36%,+3,trend + strength + dip,none,sell vote,+32.29%,96.6%,-2.05,0.98 times,2
+3,ROK,2010-03-11,2010-06-16,-3.96%,+4,trend + strength + calm + heartbeat,none,sell vote,+33.22%,69.0%,+0.35,0.49 times,0
+3,AZO,2010-04-30,2010-06-18,4.70%,+4,trend + strength + calm + heartbeat,none,sell vote,+18.88%,75.9%,+0.91,0.83 times,0
+3,SWK,2010-05-20,2010-06-30,-10.31%,+3,trend + strength + dip + heartbeat,calm,sell vote,+12.76%,82.8%,-1.77,1.79 times,0
+3,DTE,2010-06-25,2010-07-13,3.02%,+3,trend + strength + dip,none,sell vote,+11.57%,75.9%,-1.21,1.29 times,2
+3,SANM,2009-11-05,2010-07-29,72.83%,+3,trend + strength + calm,none,sell vote,+62.59%,100.0%,-0.17,0.53 times,2
+3,ATI,2010-06-23,2010-08-11,-7.75%,+3,trend + strength + dip,none,sell vote,+15.46%,93.1%,-1.01,1.26 times,3
+3,EOG,2010-07-01,2010-08-16,-5.16%,+3,trend + strength + dip + heartbeat,calm,sell vote,+2.83%,75.9%,-1.16,1.36 times,0
+3,KR,2010-08-16,2010-08-25,-7.20%,+3,trend + calm + heartbeat,none,sell vote,+2.96%,55.2%,-0.13,0.83 times,0
+3,SANM,2010-08-25,2010-08-30,-1.56%,+3,strength + dip + calm + heartbeat,trend,sell vote,-30.24%,100.0%,-1.02,0.63 times,0
+3,HUM,2010-06-08,2010-09-02,6.33%,+3,trend + calm + heartbeat,none,sell vote,+7.09%,58.6%,+0.27,0.88 times,0
+3,ZION,2010-07-06,2010-09-03,-5.45%,+3,trend + strength + dip + calm,heartbeat,sell vote,+6.68%,96.6%,-1.58,0.77 times,5
+3,ROK,2010-07-13,2010-09-14,14.69%,+3,trend + strength + heartbeat,none,sell vote,+2.36%,79.3%,+0.69,1.15 times,0
+3,ZION,2010-09-14,2010-09-24,-3.59%,+3,trend + strength + calm,none,sell vote,+3.37%,75.9%,+0.68,0.82 times,2
+3,DTE,2010-07-27,2010-09-27,-4.40%,+3,trend + strength + heartbeat,none,sell vote,+12.29%,79.3%,+0.46,1.19 times,0
+3,STZ,2010-07-21,2010-11-24,22.43%,+3,trend + calm + heartbeat,none,sell vote,+2.03%,58.6%,+0.52,0.75 times,0
+3,UPS,2010-08-31,2010-11-26,9.15%,+3,trend + strength + calm,none,sell vote,+5.06%,75.9%,-0.52,0.87 times,1
+3,CTAS,2010-09-16,2010-11-26,-0.47%,+3,trend + strength + heartbeat,none,sell vote,+5.85%,75.9%,+1.00,1.01 times,0
+3,VNO,2010-05-14,2011-01-18,7.57%,+3,trend + strength + heartbeat,none,sell vote,+23.96%,75.9%,+0.94,1.12 times,0
+3,DUK,2010-08-17,2011-01-20,6.65%,+3,trend + strength + heartbeat,none,sell vote,+5.58%,69.0%,-0.66,1.08 times,0
+3,AEP,2010-09-16,2011-02-14,1.32%,+3,trend + strength + calm,none,sell vote,+7.53%,69.0%,+0.11,0.89 times,1
+3,BAX,2010-11-24,2011-02-15,4.53%,+4,trend + strength + calm + heartbeat,none,sell vote,+2.53%,69.0%,-0.61,0.78 times,0
+3,HUM,2011-02-14,2011-02-24,4.82%,+4,trend + strength + dip + heartbeat,none,sell vote,+12.26%,75.9%,-1.05,1.23 times,0
+3,SO,2010-08-27,2011-03-09,8.10%,+3,trend + strength + calm,none,sell vote,+10.07%,82.8%,+0.86,0.86 times,2
+3,GD,2011-02-15,2011-03-10,-0.53%,+4,trend + strength + calm + heartbeat,none,sell vote,+17.30%,72.4%,+0.25,0.86 times,0
+3,CNP,2010-09-28,2011-03-21,10.14%,+3,trend + strength + heartbeat,none,sell vote,+12.47%,89.7%,+0.78,1.03 times,0
+3,SANM,2011-03-09,2011-03-21,-30.11%,+4,trend + strength + calm + heartbeat,none,sell vote,+16.82%,89.7%,+0.10,0.88 times,0
+3,CTAS,2011-02-24,2011-03-24,7.91%,+3,trend + dip + heartbeat,none,sell vote,+2.77%,55.2%,-1.26,1.23 times,0
+3,ATI,2011-03-10,2011-03-25,7.71%,+3,trend + strength + calm,none,sell vote,+19.50%,96.6%,-0.25,0.90 times,3
+3,UPS,2011-01-18,2011-03-31,2.80%,+4,trend + strength + calm + heartbeat,none,sell vote,+9.95%,75.9%,+0.26,0.31 times,0
+3,PPG,2010-07-22,2011-04-01,48.83%,+3,trend + strength + heartbeat,none,sell vote,+4.57%,72.4%,+0.09,1.29 times,0
+3,DRI,2010-06-07,2011-04-05,16.95%,+3,trend + strength + heartbeat,none,sell vote,+12.81%,86.2%,-0.90,1.18 times,0
+3,ALL,2011-03-21,2011-04-21,-0.80%,+3,trend + calm + heartbeat,none,sell vote,+3.61%,34.5%,-0.97,0.75 times,0
+3,VNO,2011-03-29,2011-04-21,7.51%,+3,trend + calm + heartbeat,none,sell vote,+2.41%,34.5%,-0.70,0.77 times,0
+3,LMT,2011-04-21,2011-04-27,1.35%,+4,trend + strength + calm + heartbeat,none,sell vote,+6.37%,69.0%,-0.25,0.84 times,0
+3,GD,2011-04-21,2011-06-01,1.13%,+3,trend + strength + heartbeat,none,sell vote,+7.43%,75.9%,+0.25,1.10 times,0
+3,RHI,2010-11-29,2011-06-09,-4.22%,+3,trend + calm + heartbeat,none,sell vote,+5.67%,41.4%,+0.45,0.71 times,0
+3,ZION,2011-03-21,2011-06-14,-1.72%,+4,trend + strength + calm + heartbeat,none,sell vote,+3.27%,69.0%,-0.60,0.70 times,0
+3,BEN,2010-10-01,2011-06-15,15.75%,+3,trend + calm + heartbeat,none,sell vote,+4.18%,44.8%,+0.92,0.84 times,0
+3,AZO,2010-06-25,2011-06-17,47.84%,+3,trend + strength + calm,none,sell vote,+19.78%,86.2%,+0.08,0.81 times,1
+3,PPG,2011-06-09,2011-06-22,3.41%,+3,trend + strength + heartbeat,none,sell vote,+3.20%,79.3%,-0.88,1.05 times,0
+3,SWK,2011-01-20,2011-07-05,12.80%,+3,trend + calm + heartbeat,none,sell vote,+11.94%,65.5%,-0.90,0.74 times,0
+3,EOG,2011-04-01,2011-07-05,-13.37%,+3,trend + strength + calm,none,sell vote,+20.21%,69.0%,+0.62,0.86 times,1
+3,ATI,2011-04-01,2011-07-06,-8.37%,+3,trend + strength + calm,none,sell vote,+27.58%,93.1%,+0.62,0.84 times,3
+3,PHM,2011-07-05,2011-07-12,-5.32%,+3,trend + strength + heartbeat,none,sell vote,+2.62%,79.3%,+0.75,1.00 times,0
+3,EOG,2011-07-13,2011-07-21,4.95%,+3,strength + dip + calm + heartbeat,trend,sell vote,-3.07%,93.1%,-1.19,0.85 times,0
+3,CTAS,2011-04-27,2011-07-22,11.68%,+3,trend + calm + heartbeat,none,sell vote,+10.48%,48.3%,+0.84,0.76 times,0
+3,SO,2011-06-15,2011-07-22,3.11%,+3,trend + calm + heartbeat,none,sell vote,+5.88%,37.9%,+0.60,0.88 times,0
+3,GD,2011-06-30,2011-07-22,-3.54%,+3,trend + calm + heartbeat,none,sell vote,+5.49%,44.8%,+0.54,0.62 times,0
+3,LMT,2011-07-08,2011-08-04,-11.03%,+3,trend + strength + calm,none,stop,+8.78%,75.9%,+0.58,0.81 times,1
+3,DTE,2011-06-14,2011-08-08,-9.62%,+3,trend + strength + calm,none,stop,+5.91%,82.8%,-0.36,0.69 times,2
+3,VNO,2011-07-14,2011-08-08,-15.52%,+3,trend + strength + dip,none,stop,+5.67%,79.3%,-1.27,1.00 times,1
+3,AZO,2011-07-21,2011-08-08,-10.34%,+3,trend + calm + heartbeat,none,stop,+10.55%,55.2%,-0.19,0.64 times,0
+3,BEN,2011-07-25,2011-08-08,-17.44%,+3,trend + strength + heartbeat,none,stop,+9.98%,72.4%,+0.77,1.09 times,0
+3,ROK,2010-11-29,2011-08-12,-5.03%,+3,trend + calm + heartbeat,none,sell vote,+18.80%,65.5%,+0.55,0.85 times,0
+3,BAX,2011-04-05,2011-08-12,-2.00%,+4,trend + strength + calm + heartbeat,none,sell vote,+13.36%,69.0%,+0.61,0.88 times,0
+3,CTAS,2011-07-29,2011-08-16,-7.01%,+3,trend + strength + dip + heartbeat,calm,sell vote,+10.15%,79.3%,-1.13,2.12 times,0
+3,DRI,2011-07-28,2011-08-17,-5.29%,+3,trend + dip + heartbeat,none,sell vote,+7.64%,34.5%,-1.06,1.17 times,0
+3,KR,2011-07-11,2011-08-18,-8.04%,+3,trend + strength + heartbeat,none,sell vote,+10.73%,86.2%,+0.72,1.29 times,0
+3,HUM,2011-03-29,2011-08-30,13.44%,+3,trend + strength + heartbeat,none,sell vote,+21.11%,72.4%,+0.35,0.92 times,0
+3,CNP,2011-06-01,2011-09-15,3.37%,+4,trend + strength + calm + heartbeat,none,sell vote,+20.41%,72.4%,+0.90,0.87 times,0
+3,AZO,2011-09-08,2011-09-30,-0.64%,+3,trend + strength + heartbeat,none,sell vote,+14.52%,86.2%,+0.91,1.29 times,0
+3,SO,2011-09-26,2011-11-08,3.37%,+3,trend + strength + heartbeat,none,sell vote,+10.20%,89.7%,-0.17,1.25 times,0
+3,CNP,2011-11-15,2011-11-25,-2.92%,+3,trend + strength + dip + heartbeat,calm,sell vote,+5.47%,96.6%,-1.19,1.43 times,0
+3,AEP,2011-11-28,2011-12-01,4.21%,+3,trend + strength + dip,none,sell vote,+2.45%,86.2%,-1.12,1.16 times,2
+3,DRI,2011-11-28,2011-12-08,-5.42%,+3,strength + dip + calm + heartbeat,trend,sell vote,-5.43%,72.4%,-1.11,0.72 times,0
+3,STZ,2011-12-30,2012-01-06,-4.58%,+3,trend + calm + heartbeat,none,sell vote,+2.14%,34.5%,+0.30,0.82 times,0
+3,KR,2011-12-30,2012-02-01,-1.92%,+3,trend + calm + heartbeat,none,sell vote,+4.27%,58.6%,-0.04,0.87 times,0
+3,CNP,2011-12-30,2012-02-03,-6.94%,+3,trend + strength + heartbeat,none,sell vote,+7.12%,72.4%,+0.73,1.21 times,0
+3,LMT,2011-12-13,2012-02-27,15.47%,+3,trend + strength + heartbeat,none,sell vote,+2.05%,69.0%,-0.47,1.26 times,0
+3,AEP,2012-01-06,2012-03-02,-7.20%,+3,trend + strength + heartbeat,none,sell vote,+10.32%,82.8%,-0.30,1.19 times,0
+3,SO,2011-12-09,2012-03-28,2.27%,+3,trend + strength + heartbeat,none,sell vote,+10.60%,93.1%,-0.07,1.21 times,0
+3,UPS,2011-12-23,2012-04-17,9.74%,+3,trend + strength + heartbeat,none,sell vote,+5.49%,69.0%,+0.57,1.27 times,0
+3,DUK,2012-01-09,2012-04-18,-2.69%,+3,trend + strength + dip,none,sell vote,+13.31%,93.1%,-1.11,1.20 times,2
+3,XEL,2012-02-27,2012-04-18,1.03%,+3,trend + strength + calm,none,sell vote,+6.49%,82.8%,+0.23,0.60 times,2
+3,DTE,2012-02-01,2012-04-23,4.13%,+4,trend + strength + calm + heartbeat,none,sell vote,+6.80%,86.2%,+0.18,0.90 times,0
+3,AZO,2011-11-01,2012-04-27,23.83%,+3,trend + strength + heartbeat,none,sell vote,+12.26%,100.0%,-0.64,1.04 times,0
+3,SANM,2012-04-23,2012-05-02,-15.52%,+3,trend + strength + heartbeat,none,sell vote,+11.84%,93.1%,-0.04,0.90 times,0
+3,HUM,2011-12-29,2012-05-07,-9.49%,+3,trend + strength + calm,none,sell vote,+13.68%,89.7%,+0.35,0.86 times,2
+3,RHI,2011-12-30,2012-05-14,2.87%,+3,trend + calm + heartbeat,none,sell vote,+9.04%,55.2%,+0.41,0.89 times,0
+3,SWK,2012-04-17,2012-05-17,-16.16%,+4,trend + strength + calm + heartbeat,none,stop,+16.69%,86.2%,+0.39,0.65 times,0
+3,GD,2012-04-27,2012-05-25,-6.87%,+4,trend + dip + calm + heartbeat,none,sell vote,+2.43%,62.1%,-1.20,0.86 times,0
+3,ALL,2012-04-18,2012-05-30,3.40%,+3,trend + strength + calm + heartbeat,dip,sell vote,+18.90%,79.3%,+1.30,0.73 times,0
+3,EOG,2012-05-14,2012-06-06,-9.77%,+3,trend + strength + calm,none,sell vote,+4.98%,75.9%,-0.28,0.74 times,1
+3,ROK,2012-01-05,2012-06-12,-7.59%,+3,trend + calm + heartbeat,none,sell vote,+3.17%,37.9%,+0.38,0.90 times,0
+3,PHM,2012-03-28,2012-06-12,-7.23%,+4,trend + strength + calm + heartbeat,none,sell vote,+41.62%,100.0%,-0.23,0.89 times,0
+3,BEN,2012-05-07,2012-06-12,-10.68%,+4,trend + dip + calm + heartbeat,none,sell vote,+7.69%,58.6%,-2.21,0.88 times,0
+3,ALL,2012-06-06,2012-06-13,2.05%,+3,trend + strength + calm,none,sell vote,+16.09%,89.7%,-0.97,0.88 times,2
+3,FHN,2012-04-18,2012-07-03,-13.12%,+3,trend + strength + heartbeat,none,sell vote,+23.95%,96.6%,+0.99,1.04 times,0
+3,LMT,2012-03-02,2012-07-06,-1.24%,+3,trend + strength + calm,none,sell vote,+16.07%,79.3%,+0.60,0.89 times,1
+3,PPG,2012-01-04,2012-07-23,31.64%,+3,trend + strength + heartbeat,none,sell vote,+2.29%,69.0%,+0.40,0.99 times,0
+3,RHI,2012-07-03,2012-07-25,-3.43%,+3,trend + calm + heartbeat,none,sell vote,+3.78%,41.4%,+0.95,0.88 times,0
+3,AEP,2012-06-20,2012-07-31,6.47%,+3,trend + calm + heartbeat,none,sell vote,+4.95%,34.5%,+0.50,0.53 times,0
+3,UPS,2012-05-18,2012-08-01,0.66%,+4,trend + dip + calm + heartbeat,none,sell vote,+4.92%,55.2%,-1.31,0.65 times,0
+3,CTAS,2012-02-03,2012-08-06,8.11%,+4,trend + strength + calm + heartbeat,none,sell vote,+19.95%,72.4%,-0.14,0.53 times,0
+3,AZO,2012-07-31,2012-09-18,-5.16%,+3,trend + strength + heartbeat,none,sell vote,+4.55%,72.4%,-0.14,0.94 times,0
+3,DRI,2012-06-04,2012-09-24,14.87%,+3,trend + dip + heartbeat,none,sell vote,+5.71%,44.8%,-1.98,1.18 times,0
+3,SO,2012-06-04,2012-09-25,0.74%,+3,trend + calm + heartbeat,none,sell vote,+6.31%,48.3%,+0.68,0.54 times,0
+3,ZION,2012-05-02,2012-10-12,8.45%,+3,trend + strength + calm,none,sell vote,+14.85%,82.8%,+0.60,0.66 times,1
+3,XEL,2012-09-25,2012-11-12,-3.96%,+3,trend + strength + calm,none,sell vote,+2.54%,72.4%,+0.02,0.83 times,2
+3,LMT,2012-08-06,2012-11-15,-0.89%,+3,trend + calm + heartbeat,none,sell vote,+7.90%,62.1%,-0.41,0.90 times,0
+3,VNO,2012-06-15,2012-11-19,-8.15%,+3,trend + strength + heartbeat,none,sell vote,+2.19%,69.0%,-0.23,1.03 times,0
+3,CNP,2012-06-15,2012-11-21,-3.55%,+3,trend + calm + heartbeat,none,sell vote,+6.04%,41.4%,+0.20,0.67 times,0
+3,AEP,2012-09-18,2012-12-05,-1.77%,+4,trend + strength + calm + heartbeat,none,sell vote,+10.82%,82.8%,+0.27,0.57 times,0
+3,DRI,2012-11-13,2012-12-05,-8.19%,+3,strength + dip + heartbeat,none,sell vote,+1.00%,75.9%,-1.11,1.04 times,0
+3,KR,2012-11-21,2012-12-06,8.65%,+3,trend + calm + heartbeat,none,sell vote,+6.78%,65.5%,-0.40,0.76 times,0
+3,PPG,2012-10-12,2012-12-21,15.23%,+3,trend + strength + calm,none,sell vote,+14.60%,93.1%,-0.37,0.52 times,1
+3,BAX,2012-11-15,2012-12-21,4.38%,+3,trend + strength + heartbeat,none,sell vote,+14.51%,82.8%,-0.38,1.14 times,0
+3,DTE,2012-06-12,2012-12-24,7.53%,+3,trend + strength + calm + heartbeat,dip,sell vote,+10.66%,72.4%,+1.45,0.82 times,0
+3,SANM,2012-12-05,2013-01-08,14.48%,+3,trend + calm + heartbeat,none,sell vote,+8.11%,44.8%,+0.71,0.67 times,0
+3,ALL,2012-07-23,2013-01-15,26.78%,+3,trend + strength + calm,none,sell vote,+13.96%,93.1%,+0.55,0.82 times,1
+3,STZ,2012-08-03,2013-01-17,30.30%,+3,trend + strength + heartbeat,none,sell vote,+34.25%,96.6%,+0.15,1.02 times,0
+3,SANM,2013-01-15,2013-02-06,-9.31%,+3,trend + strength + heartbeat,none,sell vote,+24.05%,93.1%,-0.37,1.03 times,0
+3,FHN,2012-12-07,2013-02-12,13.37%,+3,trend + calm + heartbeat,none,sell vote,+2.56%,34.5%,-0.49,0.70 times,0
+3,KR,2012-12-21,2013-03-08,14.97%,+3,trend + strength + heartbeat,none,sell vote,+14.42%,69.0%,+0.41,1.28 times,0
+3,CTAS,2012-09-24,2013-04-03,5.80%,+4,trend + dip + calm + heartbeat,none,sell vote,+6.45%,58.6%,-1.04,0.74 times,0
+3,EOG,2012-11-19,2013-04-18,-2.31%,+3,trend + strength + heartbeat,none,sell vote,+9.68%,69.0%,+0.52,1.09 times,0
+3,FHN,2013-02-26,2013-04-25,0.44%,+3,trend + strength + calm,none,sell vote,+11.91%,72.4%,-0.87,0.65 times,1
+3,ROK,2012-12-06,2013-04-26,8.76%,+3,trend + calm + heartbeat,none,sell vote,+10.68%,37.9%,+0.53,0.65 times,0
+3,SWK,2012-12-21,2013-05-06,4.68%,+3,trend + calm + heartbeat,none,sell vote,+7.34%,44.8%,+0.92,0.87 times,0
+3,ZION,2013-01-24,2013-05-06,11.27%,+3,trend + calm + heartbeat,none,sell vote,+12.43%,48.3%,+0.70,0.71 times,0
+3,PHM,2012-07-06,2013-05-15,122.10%,+3,trend + strength + calm + heartbeat,dip,sell vote,+48.32%,100.0%,+1.42,0.83 times,0
+3,STZ,2013-04-03,2013-05-17,5.78%,+4,trend + strength + calm + heartbeat,none,sell vote,+41.30%,93.1%,+0.34,0.84 times,0
+3,BAX,2012-12-26,2013-05-20,9.41%,+3,trend + strength + calm,none,sell vote,+15.89%,93.1%,+0.38,0.79 times,1
+3,DUK,2013-05-07,2013-06-03,-7.37%,+3,trend + dip + heartbeat,none,sell vote,+10.33%,51.7%,-1.92,1.19 times,0
+3,AEP,2013-05-07,2013-06-03,-9.48%,+3,trend + dip + heartbeat,none,stop,+14.19%,48.3%,-1.04,1.18 times,0
+3,AEP,2013-06-04,2013-06-06,-1.02%,+3,trend + strength + dip + heartbeat,calm,sell vote,+3.68%,69.0%,-1.70,1.43 times,0
+3,ALL,2013-03-14,2013-06-13,-1.82%,+3,trend + strength + calm,none,sell vote,+22.43%,69.0%,+0.54,0.89 times,3
+3,ROK,2013-05-03,2013-06-14,3.02%,+3,trend + strength + dip,none,sell vote,+5.30%,82.8%,-1.53,1.28 times,1
+3,BEN,2012-07-25,2013-06-17,40.98%,+3,strength + dip + heartbeat,none,sell vote,-0.97%,79.3%,-1.31,0.95 times,0
+3,FHN,2013-06-06,2013-06-27,0.96%,+3,trend + calm + heartbeat,none,sell vote,+11.91%,55.2%,-0.71,0.87 times,0
+3,LMT,2013-06-21,2013-06-28,1.32%,+3,trend + dip + heartbeat,none,sell vote,+13.50%,58.6%,-1.25,1.20 times,0
+3,CNP,2013-06-24,2013-06-28,3.69%,+3,trend + strength + dip + heartbeat,calm,sell vote,+6.64%,69.0%,-1.65,1.37 times,0
+3,UPS,2013-05-03,2013-07-02,1.61%,+3,trend + strength + heartbeat,none,sell vote,+11.10%,69.0%,-0.06,0.98 times,0
+3,SWK,2013-05-20,2013-07-02,-2.86%,+3,trend + calm + heartbeat,none,sell vote,+10.06%,41.4%,+0.55,0.80 times,0
+3,PHM,2013-05-17,2013-07-08,-20.67%,+3,trend + strength + calm,none,sell vote,+31.19%,69.0%,+0.40,0.88 times,1
+3,KR,2013-04-18,2013-07-11,13.38%,+3,trend + strength + heartbeat,none,sell vote,+30.06%,96.6%,+0.94,1.04 times,0
+3,FHN,2013-07-16,2013-07-22,-3.29%,+3,trend + strength + heartbeat,none,sell vote,+19.04%,69.0%,+0.02,1.27 times,0
+3,BAX,2013-07-24,2013-08-12,-1.31%,+3,trend + calm + heartbeat,none,sell vote,+9.97%,41.4%,+0.76,0.72 times,0
+3,CNP,2013-07-22,2013-09-23,-2.80%,+3,trend + strength + calm,none,sell vote,+13.72%,72.4%,+0.42,0.84 times,1
+3,ALL,2013-07-24,2013-10-07,-0.21%,+3,trend + strength + calm,none,sell vote,+15.70%,79.3%,+0.93,0.86 times,3
+3,SWK,2013-10-07,2013-10-16,-12.15%,+4,trend + strength + calm + heartbeat,none,stop,+14.21%,69.0%,+0.26,0.75 times,0
+3,AZO,2013-07-22,2013-12-11,7.89%,+3,trend + calm + heartbeat,none,sell vote,+12.44%,65.5%,-0.26,0.89 times,0
+3,ATI,2013-12-11,2013-12-30,8.30%,+4,trend + strength + calm + heartbeat,none,sell vote,+12.56%,72.4%,+0.73,0.69 times,0
+3,RHI,2013-01-09,2013-12-31,30.30%,+3,trend + calm + heartbeat,none,end of test,+16.38%,37.9%,+0.90,0.66 times,0
+3,SANM,2013-02-28,2013-12-31,65.08%,+3,trend + strength + calm,none,end of test,+13.69%,93.1%,-0.09,0.68 times,1
+3,PPG,2013-05-15,2013-12-31,22.18%,+3,trend + strength + heartbeat,none,end of test,+23.79%,69.0%,+0.78,1.21 times,0
+3,GD,2013-06-03,2013-12-31,25.21%,+3,trend + calm + heartbeat,none,end of test,+13.63%,34.5%,+0.06,0.83 times,0
+3,STZ,2013-06-17,2013-12-31,34.18%,+3,trend + strength + calm,none,end of test,+28.51%,93.1%,-0.80,0.87 times,2
+3,HUM,2013-06-28,2013-12-31,21.76%,+3,trend + strength + calm,none,end of test,+17.04%,72.4%,+0.66,0.77 times,1
+3,LMT,2013-07-23,2013-12-31,27.92%,+3,trend + strength + heartbeat,none,end of test,+22.04%,82.8%,+0.50,1.18 times,0
+3,CTAS,2013-07-23,2013-12-31,26.11%,+3,trend + calm + heartbeat,none,end of test,+9.89%,41.4%,-0.06,0.81 times,0
+3,UPS,2013-08-12,2013-12-31,21.50%,+4,trend + strength + calm + heartbeat,none,end of test,+8.08%,69.0%,-0.05,0.64 times,0
+3,EOG,2013-09-23,2013-12-31,-0.53%,+4,trend + strength + calm + heartbeat,none,end of test,+25.74%,72.4%,+0.50,0.72 times,0
+3,ROK,2013-11-05,2013-12-31,8.67%,+3,trend + strength + heartbeat,none,end of test,+18.21%,72.4%,+0.03,1.13 times,0
+3,KR,2013-12-30,2013-12-31,-0.38%,+3,trend + strength + calm,none,end of test,+5.64%,82.8%,-0.13,0.88 times,1

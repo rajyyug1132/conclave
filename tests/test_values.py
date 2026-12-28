@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from fivevotes import v3
 from fivevotes.factors import all_votes
 from fivevotes.settings import Settings
 from fivevotes.v2 import BASE, candidates
@@ -36,6 +37,15 @@ def test_values_give_the_votes_of_version_2(market, facts):  # noqa: F811
     value = measure(market, BASE, facts)["profit growth"]
     assert votes_from("profit growth", value, market, BASE).equals(votes)
     assert set(np.unique(votes)) == {-1, 0, 1}
+
+
+def test_values_give_the_votes_of_version_3(market):  # noqa: F811
+    """Version 3 counts the SEC reports from another first day."""
+    first_day, levels = "2012-01-02", Settings()
+    values = measure(market, levels, first_day=first_day)
+    for name, votes in v3.all_votes(market, first_day).items():
+        found = votes_from(name, values[name], market, levels, first_day)
+        assert np.array_equal(found.to_numpy(), votes.to_numpy()), name
 
 
 def test_values_know_no_future(market, facts):  # noqa: F811

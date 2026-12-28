@@ -4,7 +4,13 @@ from pathlib import Path
 
 import pandas as pd
 
-COLORS = {"Version 2": "#0f8a5f", "Buy and hold": "#b07d1a", "Version 1": "#6c86a8"}
+COLORS = {
+    "Version 3": "#0f8a5f",
+    "Version 2": "#0f8a5f",
+    "Buy and hold": "#b07d1a",
+    "Version 1": "#6c86a8",
+    "Rules of version 2": "#6c86a8",
+}
 WIDTH, PANEL, LEFT, TOP = 860, 210, 52, 34
 
 
@@ -50,9 +56,9 @@ def _panel(title: str, lines: dict[str, pd.Series], top: float) -> list[str]:
 def growth(file: Path, panels: dict[str, dict[str, pd.Series]]) -> None:
     """One panel for each group: the value of one dollar."""
     parts = []
-    for i, (name, color) in enumerate(COLORS.items()):
-        x = LEFT + i * 150
-        parts.append(f'<rect x="{x}" y="12" width="14" height="4" fill="{color}"/>')
+    for i, name in enumerate(next(iter(panels.values()))):
+        x = LEFT + i * 170
+        parts.append(f'<rect x="{x}" y="12" width="14" height="4" fill="{COLORS[name]}"/>')
         parts.append(_text(x + 20, 19, name))
     for i, (title, lines) in enumerate(panels.items()):
         parts += _panel(title, lines, TOP + 24 + i * PANEL)
