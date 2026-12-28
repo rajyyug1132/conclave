@@ -1,0 +1,1187 @@
+{
+"members_from": "github.com/fja05680/sp500, Historical Components and Ticker Intervals, commit 6dbde3d",
+"ids_from": "github.com/jadchaar/sec-cik-mapper, commit 7883b83",
+"day": "2006-12-27",
+"members": 500,
+"no_sec_id": [
+"ABC",
+"ABI",
+"ABK",
+"ACE",
+"ACS",
+"AET",
+"AGN",
+"AOC",
+"APC",
+"APCC",
+"APOL",
+"ASD",
+"ASN",
+"AT",
+"AV",
+"AVP",
+"AW",
+"AYE",
+"BBBY",
+"BBT",
+"BCR",
+"BDK",
+"BHI",
+"BIG",
+"BJS",
+"BLL",
+"BLS",
+"BMC",
+"BMET",
+"BMS",
+"BNI",
+"BOL",
+"BRCM",
+"BRL",
+"BSC",
+"CA",
+"CBE",
+"CBG",
+"CBH",
+"CBS",
+"CBSS",
+"CCE",
+"CELG",
+"CFC",
+"CHK",
+"CIT",
+"CMVT",
+"CMX",
+"COH",
+"COL",
+"CPWR",
+"CSC",
+"CTL",
+"CTX",
+"CTXS",
+"CVG",
+"CVH",
+"CZN",
+"DF",
+"DJ",
+"DTV",
+"EDS",
+"EK",
+"EMC",
+"EOP",
+"ERTS",
+"ESRX",
+"ETFC",
+"FD",
+"FDC",
+"FDO",
+"FII",
+"FISV",
+"FNM",
+"FO",
+"FPL",
+"FRE",
+"FRX",
+"GAS",
+"GENZ",
+"GPS",
+"GR",
+"HAR",
+"HCR",
+"HET",
+"HMA",
+"HNZ",
+"HOT",
+"HPC",
+"HSP",
+"IACI",
+"JCP",
+"JDSU",
+"JNS",
+"JNY",
+"KG",
+"KSE",
+"LEH",
+"LIZ",
+"LLL",
+"LLTC",
+"LM",
+"LSI",
+"LTD",
+"LTR",
+"LXK",
+"MDP",
+"MEDI",
+"MEL",
+"MER",
+"MHP",
+"MHS",
+"MIL",
+"MOLX",
+"MON",
+"MOT",
+"MRO",
+"MWV",
+"MXIM",
+"MYL",
+"NCC",
+"NCR",
+"NOVL",
+"NSM",
+"NVLS",
+"NWS.A",
+"OMX",
+"PBG",
+"PCL",
+"PGL",
+"PGN",
+"PKI",
+"PMCS",
+"PMTC",
+"PTV",
+"Q",
+"QLGC",
+"RAI",
+"RDC",
+"ROH",
+"RRD",
+"RSH",
+"RTN",
+"RX",
+"SAF",
+"SBL",
+"SGP",
+"SHLD",
+"SIAL",
+"SLR",
+"SOV",
+"SPLS",
+"STA",
+"STJ",
+"SUNW",
+"SVU",
+"SWY",
+"SYMC",
+"TE",
+"TEK",
+"TIF",
+"TIN",
+"TLAB",
+"TMK",
+"TRB",
+"TSG",
+"TWX",
+"TXU",
+"TYC",
+"UST",
+"UTX",
+"UVN",
+"VIA.B",
+"WAG",
+"WFMI",
+"WFT",
+"WIN",
+"WLP",
+"WMI",
+"WPI",
+"WWY",
+"WYE",
+"WYN",
+"XL",
+"XLNX",
+"XTO",
+"YHOO",
+"ZMH"
+],
+"used_before": [
+"A",
+"ABT",
+"AEE",
+"AFL",
+"AMZN",
+"AN",
+"APD",
+"AXP",
+"BA",
+"BBY",
+"BDX",
+"CAG",
+"CAT",
+"CCL",
+"CLX",
+"CME",
+"CNX",
+"COF",
+"COST",
+"CSCO",
+"CVX",
+"DE",
+"DG",
+"DIS",
+"DVN",
+"EIX",
+"EL",
+"ETR",
+"F",
+"FCX",
+"FE",
+"FIS",
+"GE",
+"GILD",
+"GNW",
+"GPC",
+"GS",
+"GWW",
+"HD",
+"HPQ",
+"HSY",
+"IBM",
+"INTC",
+"JCI",
+"JNJ",
+"JPM",
+"KEY",
+"KMI",
+"KO",
+"KSS",
+"LH",
+"LLY",
+"MAT",
+"MCD",
+"MKC",
+"MMM",
+"MRK",
+"MSFT",
+"MUR",
+"NKE",
+"NSC",
+"ORCL",
+"OXY",
+"PBI",
+"PEP",
+"PFE",
+"PG",
+"PNW",
+"SBUX",
+"SLB",
+"SLM",
+"SPG",
+"SRE",
+"SYY",
+"T",
+"THC",
+"TROW",
+"TXN",
+"UNH",
+"UNM",
+"VLO",
+"VZ",
+"WFC",
+"WMB",
+"WMT",
+"WY",
+"XOM"
+],
+"companies": {
+"AA": [
+1675149,
+"Alcoa Inc."
+],
+"AAPL": [
+320193,
+"Apple Inc."
+],
+"ADBE": [
+796343,
+"Adobe Systems"
+],
+"ADCT": [
+1771910,
+"ADC Telecommunications"
+],
+"ADI": [
+6281,
+"Analog Devices"
+],
+"ADM": [
+7084,
+"Archer Daniels Midland"
+],
+"ADP": [
+8670,
+"Automatic Data Processing"
+],
+"ADSK": [
+769397,
+"Autodesk"
+],
+"AEP": [
+4904,
+"American Electric Power"
+],
+"AES": [
+874761,
+"AES Corporation"
+],
+"AIG": [
+5272,
+"American International Group"
+],
+"AIV": [
+922864,
+"Apartment Investment and Management"
+],
+"ALL": [
+899051,
+"Allstate"
+],
+"ALTR": [
+1701732,
+"Altera"
+],
+"AMAT": [
+6951,
+"Applied Materials"
+],
+"AMD": [
+2488,
+"Advanced Micro Devices"
+],
+"AMGN": [
+318154,
+"Amgen"
+],
+"AMP": [
+820027,
+"Ameriprise Financial"
+],
+"APA": [
+1841666,
+"Apache"
+],
+"ASH": [
+1674862,
+"Ashland"
+],
+"ATI": [
+1018963,
+"Allegheny Technologies"
+],
+"AVY": [
+8818,
+"Avery Dennison"
+],
+"AZO": [
+866787,
+"AutoZone"
+],
+"BAC": [
+70858,
+"Bank of America"
+],
+"BAX": [
+10456,
+"Baxter International"
+],
+"BC": [
+14930,
+"Brunswick Corporation"
+],
+"BEN": [
+38777,
+"Franklin Resources"
+],
+"BF.B": [
+14693,
+"Brown\u2013Forman"
+],
+"BIIB": [
+875045,
+"Biogen Idec"
+],
+"BK": [
+1390777,
+"BNY"
+],
+"BMY": [
+14272,
+"Bristol Myers Squibb"
+],
+"BSX": [
+885725,
+"Boston Scientific"
+],
+"BTU": [
+1064728,
+"Peabody Energy"
+],
+"BUD": [
+1668717,
+"Anheuser-Busch"
+],
+"BXP": [
+1037540,
+"Boston Properties"
+],
+"C": [
+831001,
+"Citigroup"
+],
+"CAH": [
+721371,
+"Cardinal Health"
+],
+"CB": [
+896159,
+"Chubb Limited"
+],
+"CC": [
+1627223,
+"Circuit City"
+],
+"CCU": [
+888746,
+"Clear Channel Communications"
+],
+"CEG": [
+1868275,
+"Constellation Energy Group"
+],
+"CI": [
+1739940,
+"Cigna"
+],
+"CIEN": [
+936395,
+"Ciena"
+],
+"CINF": [
+20286,
+"Cincinnati Financial"
+],
+"CL": [
+21665,
+"Colgate-Palmolive"
+],
+"CMA": [
+28412,
+"Comerica"
+],
+"CMCSA": [
+1166691,
+"Comcast"
+],
+"CMI": [
+26172,
+"Cummins"
+],
+"CMS": [
+811156,
+"CMS Energy"
+],
+"CNP": [
+1130310,
+"CenterPoint Energy"
+],
+"COP": [
+1163165,
+"ConocoPhillips"
+],
+"CPB": [
+16732,
+"Campbell's"
+],
+"CSX": [
+277948,
+"CSX Corporation"
+],
+"CTAS": [
+723254,
+"Cintas"
+],
+"CTSH": [
+1058290,
+"Cognizant Technology Solutions"
+],
+"CVS": [
+64803,
+"CVS Corporation"
+],
+"D": [
+715957,
+"Dominion Energy"
+],
+"DD": [
+1666700,
+"DuPont"
+],
+"DDS": [
+28917,
+"Dillard's"
+],
+"DELL": [
+1571996,
+"Dell Computer"
+],
+"DGX": [
+1022079,
+"Quest Diagnostics"
+],
+"DHI": [
+882184,
+"D.R. Horton"
+],
+"DHR": [
+313616,
+"Danaher"
+],
+"DOV": [
+29905,
+"Dover Corporation"
+],
+"DOW": [
+1751788,
+"The Dow Chemical Company"
+],
+"DRI": [
+940944,
+"Darden Restaurants"
+],
+"DTE": [
+936340,
+"DTE Energy"
+],
+"DUK": [
+1326160,
+"Duke Energy"
+],
+"DYN": [
+1818794,
+"Dynegy"
+],
+"EBAY": [
+1065088,
+"eBay"
+],
+"ECL": [
+31462,
+"Ecolab"
+],
+"ED": [
+1047862,
+"Consolidated Edison"
+],
+"EFX": [
+33185,
+"Equifax"
+],
+"EMN": [
+915389,
+"Eastman Chemical Co."
+],
+"EMR": [
+32604,
+"Emerson Electric"
+],
+"EOG": [
+821189,
+"EOG Resources"
+],
+"EP": [
+887396,
+"El Paso Corporation"
+],
+"EQ": [
+1746466,
+"Embarq"
+],
+"EQR": [
+906107,
+"Equity Residential"
+],
+"ETN": [
+1551182,
+"Eaton Corporation"
+],
+"EXC": [
+1109357,
+"Exelon"
+],
+"FDX": [
+1048911,
+"FedEx"
+],
+"FHN": [
+36966,
+"First Horizon National"
+],
+"FITB": [
+35527,
+"Fifth Third Bancorp"
+],
+"FLR": [
+1124198,
+"Fluor"
+],
+"GCI": [
+1579684,
+"Gannett"
+],
+"GD": [
+40533,
+"General Dynamics"
+],
+"GIS": [
+40704,
+"General Mills"
+],
+"GLW": [
+24741,
+"Corning Inc."
+],
+"GM": [
+1467858,
+"General Motors"
+],
+"GOOG": [
+1652044,
+"Google"
+],
+"GT": [
+42582,
+"The Goodyear Tire & Rubber Company"
+],
+"H": [
+1468174,
+"Realogy"
+],
+"HAL": [
+45012,
+"Halliburton"
+],
+"HAS": [
+46080,
+"Hasbro"
+],
+"HBAN": [
+49196,
+"Huntington Bancshares"
+],
+"HES": [
+4447,
+"Hess Corporation"
+],
+"HIG": [
+874766,
+"Hartford (The)"
+],
+"HLT": [
+1585689,
+"Hilton Hotels"
+],
+"HOG": [
+793952,
+"Harley-Davidson"
+],
+"HON": [
+773840,
+"Honeywell Technologies"
+],
+"HRB": [
+12659,
+"H&R Block"
+],
+"HUM": [
+49071,
+"Humana"
+],
+"IFF": [
+51253,
+"International Flavors & Fragrances"
+],
+"IGT": [
+1619762,
+"International Game Technology"
+],
+"INTU": [
+896878,
+"Intuit"
+],
+"IP": [
+51434,
+"International Paper"
+],
+"IPG": [
+51644,
+"Interpublic Group"
+],
+"IR": [
+1699150,
+"Ingersoll-Rand"
+],
+"ITT": [
+216228,
+"ITT Industries"
+],
+"ITW": [
+49826,
+"Illinois Tool Works"
+],
+"JBL": [
+898293,
+"Jabil Circuit"
+],
+"JNPR": [
+1043604,
+"Juniper Networks"
+],
+"JWN": [
+72333,
+"Nordstrom"
+],
+"K": [
+55067,
+"Kellanova"
+],
+"KBH": [
+795266,
+"KB Home"
+],
+"KIM": [
+879101,
+"Kimco Realty"
+],
+"KLAC": [
+319201,
+"KLA-Tencor"
+],
+"KMB": [
+55785,
+"Kimberly-Clark"
+],
+"KR": [
+56873,
+"Kroger"
+],
+"LEG": [
+58492,
+"Leggett & Platt"
+],
+"LEN": [
+920760,
+"Lennar"
+],
+"LMT": [
+936468,
+"Lockheed Martin"
+],
+"LNC": [
+59558,
+"Lincoln National Corporation"
+],
+"LOW": [
+60667,
+"Lowe's"
+],
+"LUV": [
+92380,
+"Southwest Airlines"
+],
+"MAR": [
+1048286,
+"Marriott International"
+],
+"MAS": [
+62996,
+"Masco"
+],
+"MBI": [
+814585,
+"MBIA"
+],
+"MCK": [
+927653,
+"McKesson HBOC"
+],
+"MCO": [
+1059556,
+"Moody's"
+],
+"MDT": [
+1613103,
+"Medtronic"
+],
+"MET": [
+1099219,
+"MetLife"
+],
+"MI": [
+1958713,
+"Marshall & Ilsley"
+],
+"MMC": [
+62709,
+"Marsh McLennan"
+],
+"MNST": [
+865752,
+"Monster Worldwide"
+],
+"MO": [
+764180,
+"Altria"
+],
+"MS": [
+895421,
+"Morgan Stanley"
+],
+"MTB": [
+36270,
+"M&T Bank"
+],
+"MTG": [
+876437,
+"MGIC Investment"
+],
+"MU": [
+723125,
+"Micron Technology"
+],
+"NBR": [
+1163739,
+"Nabors Industries"
+],
+"NE": [
+1895262,
+"Noble Drilling"
+],
+"NEM": [
+1164727,
+"Newmont"
+],
+"NI": [
+1111711,
+"NiSource"
+],
+"NOC": [
+1133421,
+"Northrop Grumman"
+],
+"NOV": [
+1021860,
+"National Oilwell Varco"
+],
+"NTAP": [
+1002047,
+"Network Appliance"
+],
+"NTRS": [
+73124,
+"Northern Trust"
+],
+"NUE": [
+73309,
+"Nucor"
+],
+"NVDA": [
+1045810,
+"Nvidia"
+],
+"NWL": [
+814453,
+"Newell Brands"
+],
+"NYT": [
+71691,
+"The New York Times Company"
+],
+"ODP": [
+800240,
+"Office Depot"
+],
+"OMC": [
+29989,
+"Omnicom Group"
+],
+"PAYX": [
+723531,
+"Paychex"
+],
+"PCAR": [
+75362,
+"Paccar"
+],
+"PCG": [
+1004980,
+"Pacific Gas & Electric Company"
+],
+"PD": [
+1568100,
+"Phelps Dodge"
+],
+"PDCO": [
+891024,
+"Patterson Companies"
+],
+"PEG": [
+788784,
+"Public Service Enterprise Group"
+],
+"PFG": [
+1126328,
+"Principal Financial Group"
+],
+"PGR": [
+80661,
+"Progressive Corporation"
+],
+"PH": [
+76334,
+"Parker Hannifin"
+],
+"PHM": [
+822416,
+"PulteGroup"
+],
+"PLD": [
+1045609,
+"ProLogis"
+],
+"PLL": [
+1728205,
+"Pall Corporation"
+],
+"PNC": [
+713676,
+"PNC Financial Services"
+],
+"PPG": [
+79879,
+"PPG Industries"
+],
+"PPL": [
+922224,
+"PPL Corporation"
+],
+"PRU": [
+1137774,
+"Prudential Financial"
+],
+"PSA": [
+1393311,
+"Public Storage"
+],
+"PX": [
+1841968,
+"Praxair"
+],
+"QCOM": [
+804328,
+"Qualcomm"
+],
+"R": [
+85961,
+"Ryder System"
+],
+"RF": [
+1281761,
+"Regions Financial"
+],
+"RHI": [
+315213,
+"Robert Half International"
+],
+"RIG": [
+1451505,
+"Transocean Sedco Forex"
+],
+"ROK": [
+1024478,
+"Rockwell Automation"
+],
+"S": [
+1583708,
+"Sprint Nextel"
+],
+"SANM": [
+897723,
+"Sanmina"
+],
+"SCHW": [
+316709,
+"The Charles Schwab Corporation"
+],
+"SEE": [
+1012100,
+"Sealed Air"
+],
+"SHW": [
+89800,
+"Sherwin-Williams"
+],
+"SII": [
+1512920,
+"Smith International"
+],
+"SLE": [
+1621672,
+"Sara Lee"
+],
+"SNA": [
+91440,
+"Snap-on"
+],
+"SNDK": [
+2023554,
+"SanDisk"
+],
+"SNV": [
+18349,
+"Synovus Financial"
+],
+"SO": [
+92122,
+"Southern Company"
+],
+"SSP": [
+832428,
+"The E.W. Scripps Company"
+],
+"STI": [
+1881551,
+"SunTrust Banks"
+],
+"STR": [
+1949543,
+"Questar"
+],
+"STT": [
+93751,
+"State Street"
+],
+"STZ": [
+16918,
+"Constellation Brands"
+],
+"SUN": [
+1552275,
+"Sunoco"
+],
+"SWK": [
+93556,
+"Stanley Black & Decker"
+],
+"SYK": [
+310764,
+"Stryker"
+],
+"TAP": [
+24545,
+"Molson Coors Brewing Company"
+],
+"TER": [
+97210,
+"Teradyne"
+],
+"TEX": [
+97216,
+"Terex"
+],
+"TGT": [
+27419,
+"Target Corporation"
+],
+"TJX": [
+109198,
+"TJX Companies"
+],
+"TMO": [
+97745,
+"Thermo Electron"
+],
+"TSN": [
+100493,
+"Tyson Foods"
+],
+"TXT": [
+217346,
+"Textron"
+],
+"UIS": [
+746838,
+"Unisys"
+],
+"UNP": [
+100885,
+"Union Pacific Corporation"
+],
+"UPS": [
+1090727,
+"United Parcel Service"
+],
+"USB": [
+36104,
+"U.S. Bancorp"
+],
+"VFC": [
+103379,
+"VF Corporation"
+],
+"VMC": [
+1396009,
+"Vulcan Materials"
+],
+"VNO": [
+899689,
+"Vornado Realty Trust"
+],
+"VRSN": [
+1014473,
+"VeriSign"
+],
+"WAT": [
+1000697,
+"Waters Corporation"
+],
+"WB": [
+1595761,
+"Wachovia"
+],
+"WEN": [
+30697,
+"Wendy's International"
+],
+"WHR": [
+106640,
+"Whirlpool Corporation"
+],
+"WM": [
+823768,
+"Washington Mutual"
+],
+"WU": [
+1365135,
+"Western Union"
+],
+"X": [
+1163302,
+"United States Steel"
+],
+"XEL": [
+72903,
+"Xcel Energy"
+],
+"XRX": [
+1770450,
+"Xerox"
+],
+"YUM": [
+1041061,
+"Tricon Global Restaurants"
+],
+"ZION": [
+109380,
+"Zions Bancorporation"
+]
+}
+}

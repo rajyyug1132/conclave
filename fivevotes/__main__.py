@@ -11,13 +11,17 @@ v2-open            show the saved result of version 2
 v2-repeat          download the 87 new stocks and run version 2 again
 audit              the known weak points of version 2 in numbers, about 1 minute
 report             write BACKTEST.md, BACKTEST.json, trades_v2.csv and web/data.json
-freeze, v2-freeze  used one time, before each sealed test
+v3-check           version 3 on the 87 stocks of version 2, in years that we already knew
+v3-open            show the saved result of version 3 (the first call was the test)
+v3-repeat          download the stocks of 2007 to 2013 and run version 3 again
+freeze, v2-freeze, v3-freeze  used one time, before each sealed test
 """
 
+import json
 import subprocess
 import sys
 
-from . import audit, data, extra, page, report, seal, v2
+from . import analysis, audit, data, extra, page, report, seal, v2, v3_open
 from .experiments import Lab, curve_numbers, numbers
 from .factors import NAMES, all_votes
 from .settings import DESIGNS, MAIN, OPEN_PERIOD, SEALED_PERIOD, STOCKS
@@ -142,6 +146,32 @@ def v2_repeat() -> None:
             raise SystemExit("The repeated result is DIFFERENT from the saved result.")
 
 
+def v3_check() -> None:
+    """Version 3 on the groups of version 2. We knew these years, so this is not a test."""
+    for period in (SEALED_PERIOD, OPEN_PERIOD):
+        for number in range(1, v2.GROUPS + 1):
+            result = analysis.version_3_known(number, period).test()
+            show(f"{period[0][:4]} to {period[1][:4]}, group {number}", numbers(result))
+
+
+def v3_show(again: bool = False) -> None:
+    saved = json.loads(v3_open.RESULT.read_text()) if v3_open.RESULT.exists() else None
+    result = v3_open.open_test(again)
+    for number, group in enumerate(result["test"], 1):
+        show(f"group {number}: version 3", group["v3"])
+        show(f"group {number}: buy and hold", group["hold"])
+    if again and saved:
+        pairs = zip(result["test"], saved["test"], strict=True)
+        gaps = [abs(new["v3"]["yearly"] - old["v3"]["yearly"]) for new, old in pairs]
+        same = result["groups"] == saved["groups"] and max(gaps) < 0.005
+        print(f"The result is {'the same' if same else 'DIFFERENT'}.")
+        if not same:
+            raise SystemExit(1)
+    beaten = result["random"]["together"]["sharpe"]
+    print(f"Better Sharpe than {beaten:.0%} of the runs with moved votes. Proof needs 95%.")
+    print(f"Risk passed: {result['passed']['risk']}. Edge passed: {result['passed']['edge']}.")
+
+
 def main(args: list[str]) -> None:
     match args:
         case ["all"]:
@@ -168,6 +198,14 @@ def main(args: list[str]) -> None:
             report.build()
         case ["freeze"]:
             seal.freeze()
+        case ["v3-check"]:
+            v3_check()
+        case ["v3-freeze"]:
+            v3_open.freeze()
+        case ["v3-open"]:
+            v3_show()
+        case ["v3-repeat"]:
+            v3_show(again=True)
         case ["v2-freeze"]:
             v2.freeze()
         case _:

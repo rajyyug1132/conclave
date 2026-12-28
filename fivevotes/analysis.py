@@ -3,12 +3,14 @@
 The rules are frozen. Nothing here is used to choose a rule.
 """
 
+import json
+import time
 from dataclasses import dataclass, replace
 
 import numpy as np
 import pandas as pd
 
-from . import data, v2
+from . import data, v2, v3
 from .backtest import Result
 from .experiments import Lab, numbers, sharpe
 from .settings import MAIN, OPEN_PERIOD, SEALED_PERIOD
@@ -115,6 +117,27 @@ def factors_and_rules(number: int, period) -> dict[str, dict]:
         "new factors, old rules": numbers(new.test(MAIN)),
         "version 2": numbers(new.test(v2.MAIN_V2)),
     }
+
+
+def industry_codes() -> dict[str, str]:
+    """The SEC industry code (SIC) of the 87 stocks of version 2."""
+    file = data.DATA / "sic.json"
+    if not file.exists():
+        ids, codes = json.loads(v2.UNIVERSE.read_text())["companies"], {}
+        for name in sum(v2.open_new()["groups"], []):
+            company = data._get(f"https://data.sec.gov/submissions/CIK{ids[name]:010d}.json")
+            codes[name] = company["sic"]
+            time.sleep(0.15)
+        file.write_text(json.dumps(codes))
+    return json.loads(file.read_text())
+
+
+def version_3_known(number: int, period) -> v3.Lab3:
+    """Version 3 on a group of version 2, in years that we already knew."""
+    market = data.load(data.DATA / f"new{number}")
+    codes = industry_codes()
+    sectors = {name: codes[name][:2] for name in market.close.columns}
+    return v3.Lab3(market, sectors, period, "2011-06-01")
 
 
 def stops(result: Result) -> list[dict]:
