@@ -1,0 +1,32 @@
+{
+  "frozen_at": "2026-12-28T04:58:53+00:00",
+  "rules": "71f575095a726419",
+  "period": [
+    "2007-01-03",
+    "2013-12-31"
+  ],
+  "seed": 2007,
+  "covers": [
+    "settings.py",
+    "factors.py",
+    "backtest.py",
+    "experiments.py",
+    "v2.py",
+    "v3.py",
+    "v3_open.py",
+    "universe_v3.json",
+    "V3_PLAN.md"
+  ],
+  "first_drawn": [
+    "NI",
+    "BUD",
+    "HBAN",
+    "MNST",
+    "AAPL",
+    "PEG",
+    "CL",
+    "AVY",
+    "BSX",
+    "NBR"
+  ]
+}
