@@ -6,6 +6,8 @@ A trading decision system for large US stocks. Each day, five factors vote **+1,
 
 **Live demo:** https://conclave-votes.vercel.app
 
+**Video (under 2 minutes):** https://conclave-votes.vercel.app/demo.mp4 · **One page:** https://conclave-votes.vercel.app/one-page.pdf
+
 Dumroo Hackathon 2026, Problem 1. Historical data only, no real money.
 
 ![The first page of the demo](docs/dashboard.png)
