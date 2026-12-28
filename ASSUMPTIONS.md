@@ -22,6 +22,8 @@ Yyug gave the rules of version 3 ([V3_PLAN.md](V3_PLAN.md)). These details were 
 | Fixed random number | 2007 | It is the first year of the test. We drew one time |
 | Moved votes | All shifts of at least 60 trading days from both ends, the same shift in all groups: 1,642 runs | A very small shift is almost the real system |
 | First page of the demo | Version 3 | It is the last frozen version, also if the rules of version 2 look better in the same years |
+| Demo video | The same link now shows version 3. The video of version 2 stays at `demo-version-2.mp4` | The link is in the submission, and the site now starts with version 3 |
+| Later studies | We added three papers that are less positive for trend, strength and calm | A reader must see them next to the papers that support our factors |
 
 **Three rules never acted in the test:** the sale of a part of a stock, the sale of a part of a sector, and the 20% limit. So the test does not show that they work. We tested them only on small made-up markets (`tests/test_v3.py`).
 
