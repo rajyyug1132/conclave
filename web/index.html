@@ -9,9 +9,10 @@
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
   <script>
-    // If one of the files does not load, try one more time, and then tell the user.
+    // If one of the files does not load, try up to three more times, and then tell the user.
     function loadAgain() {
-      if (location.search !== "?again") location.search = "again";
+      const tries = Number(new URLSearchParams(location.search).get("try")) + 1;
+      if (tries <= 3) setTimeout(() => (location.search = `try=${tries}`), 1000 * tries);
       else document.getElementById("status").textContent = "The page did not load completely. Load it again.";
     }
   </script>
