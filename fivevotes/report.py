@@ -186,7 +186,7 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
     """The main result of version 2, and what the lower risk cost."""
     saved = result["new_2023_2026"]
     invested = between([n["v2"]["invested"] for n in saved], 0)
-    luckier = between([1 - n["beats_random_drop"] for n in saved], 1)
+    drops = [f"{audit.moved_together(group.number)[1]:.0%}" for group in groups]
     names, part = audit.best_two(groups[2])
     ours, theirs = (curve_numbers(audit.together(groups, key)) for key in ("v2", "hold"))
     better = sum(n["v2"]["sharpe"] > n["hold"]["sharpe"] for n in saved)
@@ -202,7 +202,9 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
         *table(head, comparison_rows(result, groups)),
         "",
         "*Buy and hold with the same share of the money in stocks as version 2. The rest is cash. "
-        "**For version 2, the trades that made a profit. For buy and hold, the stocks that rose.",
+        "We set this share again each day, without cost, so it has the same Sharpe as buy and "
+        "hold. **For version 2, the trades that made a profit. For buy and hold, the stocks that "
+        "rose.",
         "",
         "![The value of one dollar in each group](docs/growth.svg)",
         "",
@@ -215,8 +217,9 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
         "**What this does not mean.** Version 2 has a better Sharpe than buy and hold in "
         f"{better} of 3 groups, so it did not pay better for the risk that it took. Buy and hold "
         "with the same money in stocks had a smaller worst month in all three groups. So the "
-        f"smaller falls come from small positions, and not from good timing: {luckier} of the "
-        "runs with votes on random dates had a smaller worst drop than version 2.",
+        "smaller falls come mainly from small positions. We have no proof of good timing: if we "
+        f"move all votes together to other dates, version 2 has a smaller worst drop than "
+        f"{drops[0]}, {drops[1]} and {drops[2]} of the runs. Proof needs 95%.",
         "",
         "**All three groups together,** with equal money in each: version 2 made "
         f"{ours['yearly']:.1%} per year with a worst drop of {-ours['drawdown']:.1%}. Buy and hold "
@@ -230,10 +233,90 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
     ]
 
 
-def luck_text(result: dict) -> list[str]:
+WHY = {
+    "strength": "Stocks that rose more than others often continue for some months",
+    "calm": "Stocks with small moves often gave a better return for their risk",
+    "dip": "After a large fall in one week, a price often recovers a part of it",
+    "trend": "Long falls often happen below the long average, so stay out there",
+    "profit growth": "Prices often need time to follow good or bad profit news",
+}
+
+
+def targets_text(result: dict, groups: list[Group]) -> list[str]:
+    """The targets and limits of version 2 against its result."""
+    saved, rules = [n["v2"] for n in result["new_2023_2026"]], v2.MAIN_V2
+    stops = sum(len(analysis.stops(group.result)) for group in groups)
+
+    def met(limit: float, name: str, digits: int) -> list[str]:
+        worst = [-n[name] for n in saved]
+        return [f"{w:.{digits}%}, {'met' if w <= limit else '**missed**'}" for w in worst]
+
+    profits, months = [], []
+    for n, group in zip(saved, groups, strict=True):
+        average = (1 + n["yearly"]) ** (1 / 12) - 1
+        word = "met" if average >= rules.month_target else "**missed**"
+        profits.append(f"average {average:.2%}, {word}; reached in {n['month_hits']:.0%} of months")
+        acted = sum("month" in text for _, text in group.result.events)
+        months.append(f"{-n['worst_month']:.1%}; the rule acted {acted} times")
+    risk, month, total = rules.risk_per_trade, rules.month_loss_limit, rules.total_loss_limit
+    rows = [
+        [f"Profit in one month: {rules.month_target:.0%}", *profits],
+        [f"Loss on one trade: {risk:.0%} of the account", *met(risk, "worst_trade", 2)],
+        [f"Loss in one month: no new buys after {month:.0%}", *months],
+        [f"Total drop: sell all at {total:.0%}", *met(total, "drawdown", 1)],
+    ]
+    return [
+        "",
+        "## Results against our targets and limits",
+        "",
+        *table(["Target or limit", "Group 1", "Group 2", "Group 3"], rows),
+        "",
+        "We set the size of a trade so that the fall to the stop costs 1% of the account. The cost "
+        f"of the buy and the sale comes on top. So each of the {stops} stops lost a little more "
+        "than 1%.",
+    ]
+
+
+def factors_text(groups: list[Group]) -> list[str]:
+    """Why we chose each factor, and if it helped."""
+    labs = [analysis.old_stocks(), *(group.lab for group in groups)]
+    own = [sharpe(lab.test().equity) for lab in labs]
+    rows, always = [], []
+    for k, name in enumerate(v2.CHOSEN):
+        alone = [f"{analysis.factor_alone(lab, k):+.1f}" for lab in labs]
+        without = [analysis.sharpe_without(lab, k) for lab in labs]
+        changes = [full - less for full, less in zip(own, without, strict=True)]
+        helped = [f"{change:+.2f}" for change in changes]
+        if min(changes[1:]) > 0.005:
+            always.append(name)
+        row = [f"**{name.capitalize()}**", f"{WHY[name]}.", alone[0], ", ".join(alone[1:])]
+        rows.append([*row, helped[0], ", ".join(helped[1:])])
+    head = ["Factor", "Why we chose it", "Alone, old stocks", "Alone, groups 1, 2, 3"]
+    head += ["Helped, old stocks", "Helped, groups 1, 2, 3"]
+    return [
+        "",
+        "## Did each factor help?",
+        "",
+        "**Alone:** did stocks with a higher vote have a better next month? The number is a "
+        "t-value, and about 2 is normal proof. **Helped:** the Sharpe of version 2, minus its "
+        "Sharpe if this factor always votes 0. A positive number means that the factor helped. "
+        "Old stocks are 2014 to 2022, and the groups are 2023 to 2026.",
+        "",
+        *table(head, rows),
+        "",
+        f"**Helped in all three groups:** {', '.join(always)}. This is only a rough sign. If one "
+        "factor votes 0, fewer stocks reach +3, so the system also buys less.",
+        "",
+        "We chose the factors only with the scores on the old stocks. We calculated the other "
+        "columns after the test, and we change no rule with them.",
+    ]
+
+
+def luck_text(result: dict, groups: list[Group]) -> list[str]:
     """Is the edge real? Random dates, and other cut-offs."""
     saved = result["new_2023_2026"]
     cut_offs = list(saved[0]["cut_offs"])
+    moved = [audit.moved_together(group.number) for group in groups]
     lines = [
         "",
         "## Is it luck?",
@@ -247,8 +330,14 @@ def luck_text(result: dict) -> list[str]:
             [
                 ["Better Sharpe than", *(f"{n['beats_random']:.0%}" for n in saved)],
                 ["Smaller worst drop than", *(f"{n['beats_random_drop']:.1%}" for n in saved)],
+                ["All votes together: better Sharpe than", *(f"{a:.0%}" for a, _ in moved)],
+                ["All votes together: smaller worst drop than", *(f"{b:.0%}" for _, b in moved)],
             ],
         ),
+        "",
+        "In the first two rows, each factor moves by a different time. Then fewer stocks reach +3, "
+        "so these runs have less money in stocks, and that alone makes their drops smaller. In the "
+        "last two rows, all five votes move together, to all possible dates. That is fairer.",
         "",
         "**Other cut-offs.** Profit per year, with the Sharpe. We chose +3 and 0 on the old "
         "stocks, before we had the new stocks.",
@@ -291,8 +380,9 @@ def friction_text(groups: list[Group]) -> list[str]:
         "",
         *table(["Cost for each side", "Group 1", "Group 2", "Group 3"], rows),
         "",
-        f"The system buys {turnovers} times the account in one year, so costs do not decide the "
-        "result. All buys happened at the open of the trading day after the decision.",
+        f"The system buys {turnovers} times the account in one year, so the cost of 0.10% takes "
+        "about 0.5% of profit per year. All buys happened at the open of the trading day after the "
+        "decision.",
         "",
         "## When the limits acted",
         "",
@@ -383,7 +473,22 @@ def version2_text(result: dict) -> list[str]:
                 "",
             ]
             lines += table(["Year", *years], [["Version 2", *(f"{v:.1%}" for v in years.values())]])
-    return lines
+    lines += [
+        "",
+        "## The 29 old stocks",
+        "",
+        "We used 2014 to 2022 of these stocks to choose the factors and the cut-offs. So this is "
+        "not a test. Also here, version 2 did not have a better Sharpe than buy and hold.",
+        "",
+    ]
+    old = {"old_2014_2022": "2014 to 2022", "old_2023_2026": "2023 to 2026"}
+    names = {"v2": "**Version 2**", "v1": "Version 1", "hold": "Buy and hold"}
+    rows = [
+        [title, *row(name, result[key][curve])]
+        for key, title in old.items()
+        for curve, name in names.items()
+    ]
+    return lines + table(["Years", "", "Profit per year", "Worst drop", "Sharpe"], rows)
 
 
 # ---- Write all files ----
@@ -399,7 +504,8 @@ def build() -> None:
     groups = analysis.load_all() if second else []
     text = []
     if second:
-        text += summary_text(second, groups) + luck_text(second) + friction_text(groups)
+        text += summary_text(second, groups) + targets_text(second, groups)
+        text += factors_text(groups) + luck_text(second, groups) + friction_text(groups)
         text += version2_text(second)
         lines = {"Version 1": "v1", "Buy and hold": "hold", "Version 2": "v2"}
         panels = {

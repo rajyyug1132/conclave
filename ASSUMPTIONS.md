@@ -27,7 +27,20 @@ We found these after the freeze. We do not correct them, because a correction wo
 | Two trades made group 3 | WDC and STX made 92% of its profit. Without these two stocks: 1.7% per year, against 13.4% for buy and hold |
 | Version 2 knew the years | Its fixed stop was a rejected design of version 1, and we had seen that design make 13.0% in the sealed years |
 | The votes are related | Trend and strength have a correlation of 0.55 on the old stocks and 0.57 on the new stocks. Trend voted for 97% of the buys |
-| The random test is not a perfect copy | It moves each factor by a different time, so fewer days reach +3, and the random runs have 42% to 50% of the money in stocks against our 55% to 64%. So we also moved all five factors together, to all 879 possible dates: version 2 beats 56%, 19% and 34% of these runs. The answer is the same: no proof |
+| The random test is not a perfect copy | It moves each factor by a different time, so fewer days reach +3, and the random runs have 42% to 50% of the money in stocks against our 55% to 64%. So we also moved all five factors together, to all 879 possible dates: version 2 beats 56%, 19% and 34% of these runs in Sharpe, and 85%, 72% and 2% in worst drop. The answer is the same: no proof |
+
+**Smaller details of the simulation (`backtest.py`).** A second review found these. We checked each one in the data.
+
+| Detail | What it means |
+|---|---|
+| The size of a trade does not count the cost | The fall to the stop is 1% of the account, and the cost comes on top. All 20 stops in 2023 to 2026 lost 1.01% to 1.04%. In 2014 to 2022, price jumps made the worst trade 1.68% |
+| No waiting time after a stop | A stock can be bought again on the next day. This happened within 5 trading days after 6 of the 20 stops |
+| The size uses the value of the account at the last close | The prices at the open are not used, because we decide after the close |
+| Money from a sale is used at the same open | We sell first and buy then. A real account needs a broker that allows this |
+| The total loss limit acts at the next open | A price jump in the night can make the loss larger than 20%, also before a restart |
+| The month limit stays on until the end of the month | Also if the account recovers |
+| A stop has no lower bound of 0 | The stop is 8 average daily ranges below the price. In all trades of the three groups, the lowest stop was at 17% of the price, so this never happened |
+| Two profit numbers in SEC reports | "Net income" and "profit" with minority owners can differ. In 3 of 5,820 comparisons we compared one with the other, and no vote changed |
 
 **The Sharpe with a real risk-free rate.** With Treasury bills (about 4.5%) as the risk-free rate, the distance to buy and hold is larger:
 
@@ -54,7 +67,7 @@ Two common factors are not in our system: volume and market regime. We had never
 | Volume | -0.26 | No help. A move with high volume did not continue |
 | Market regime | -2.05 | The opposite of what we expected. The next month was better after a weak market than after a strong one |
 
-By the rule in `V2_PLAN.md`, a factor with a negative score is not chosen. So neither of them would be in version 2. We do not turn the regime vote around to use its -2.05. That would be a new rule made from the answer, and with 12 factors tested, one score near 2 can come from luck.
+By the rule in `V2_PLAN.md`, a factor with a negative score is chosen only if there are no five others. There were five with a positive score, so neither of them would be in version 2. We do not turn the regime vote around to use its -2.05. That would be a new rule made from the answer, and with 12 factors tested, one score near 2 can come from luck.
 
 ## Other choices in the report
 

@@ -41,8 +41,8 @@ Version 1 looked good on the years that we used to build it, and then **failed**
 | Part | Where |
 |---|---|
 | Decision system and factors | [How version 2 decides](#how-version-2-decides), `fivevotes/factors.py`, `fivevotes/v2.py`, and the "Decisions" page of the demo |
-| Backtest | [BACKTEST.md](BACKTEST.md): the comparison, luck tests, costs, each limit that acted, each year and month. `trades_v2.csv`: all 509 trades with their five values and votes |
-| Code | [Files](#files), and 20 tests in `tests/` that need no download |
+| Backtest | [BACKTEST.md](BACKTEST.md): the comparison, the targets, if each factor helped, luck tests, costs, each limit that acted, each year and month. `trades_v2.csv`: all 509 trades with their five values and votes |
+| Code | [Files](#files), and 21 tests in `tests/` that need no download |
 | Risk rules | [Risk limits](#risk-limits), with the worst result for each limit |
 | Limits, and the AI log | [ONE_PAGE.md](ONE_PAGE.md) |
 | Choices that we made alone | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
@@ -88,7 +88,7 @@ python -m fivevotes all                      # everything: download, sealed test
 Or one step at a time:
 
 ```bash
-python -m pytest                             # 20 tests, no download
+python -m pytest                             # 21 tests, no download
 python -m http.server -d web                 # the demo page, with the saved numbers
 
 python -m fivevotes fetch                    # Yahoo Finance prices and SEC EDGAR filing dates, about 1.5 minutes
@@ -113,7 +113,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 |---|---|---|---|---|---|---|---|---|---|
 | **+1.5** | **+1.3** | **+1.1** | **+0.9** | +0.4 | **+0.1** | 0.0 | -0.2 | -0.9 | -1.3 |
 
-**Kept:** the five in bold. Year high is left out, because its votes are too similar to those of trend. **No factor reaches 2, so the evidence is weak.** Our filing heartbeat did not pass. Later we also tested **volume** (-0.3) and **market regime** (-2.1), with a plan that we wrote first ([ASSUMPTIONS.md](ASSUMPTIONS.md)). By our rule, neither of them would be chosen.
+**Kept:** the five in bold. Year high is left out, because its votes are too similar to those of trend. **No factor reaches 2, so the evidence is weak.** Our filing heartbeat did not pass. Later we also tested **volume** (-0.3) and **market regime** (-2.1), with a plan that we wrote first ([ASSUMPTIONS.md](ASSUMPTIONS.md)). By our rule, neither of them would be chosen. [BACKTEST.md](BACKTEST.md) shows why we chose each factor, and if it helped on the new stocks.
 
 **The five votes are not fully separate.** Trend and strength have a correlation of 0.55 on the old stocks, just below our limit of 0.6, and 0.57 on the new stocks. Trend voted for 97% of the buys. Profit growth had a score of only +0.1. The rule took it because it needed five.
 
@@ -127,7 +127,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 
 - **The votes are not proven.** Version 2 has a better Sharpe than only 24% to 46% of 500 runs with votes on random dates. Below 50% means that the typical random run was better than our system. Proof needs 95%.
 - **Other cut-offs are better in groups 2 and 3.** We do not switch to them, because we would choose with knowledge of the answer.
-- **The smaller falls do not come from good timing.** In groups 1, 2 and 3, 22%, 56% and 99.8% of the random runs had a smaller worst drop than version 2. Buy and hold with the same share of the money in stocks had similar drops (11.0%, 10.3%, 20.7%), more profit, and a smaller worst month.
+- **We have no proof that the smaller falls come from good timing.** If all five votes move together to other dates, version 2 has a smaller worst drop than 85%, 72% and 2% of the runs in groups 1, 2 and 3. Proof needs 95%. Buy and hold with the same share of the money in stocks had similar drops (11.0%, 10.3%, 20.7%), more profit, and a smaller worst month.
 - In 2014 to 2022, version 2 beats version 1 in two of the three new groups, and on the old stocks version 1 was better.
 - **This test is less blind than the first one.** The stop that does not move was a rejected design of version 1. We put it in version 2 after we saw that it made 13.0% per year in the sealed years, against 5.2%. The stocks of the final test were new, but the years were not.
 - **Three groups are not three separate proofs.** They have the same years and the same market. The daily moves of buy and hold in the groups have a correlation of 0.57 to 0.85.
@@ -163,6 +163,7 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 - **The seal.** The rules and the predictions were frozen first (`SEAL.json`, `SEAL_V2.json`). If a frozen file changes, the program refuses to run the sealed test, and `tests/test_seal.py` fails.
 - **`fivevotes/v2.py` is intentionally frozen** to preserve the integrity of the sealed backtest. The same is true for `settings.py`, `factors.py`, `backtest.py` and `experiments.py`. So we do not change their style either.
 - **The time of the seal.** We published each seal on Vercel before the download: 15:09:07 UTC for version 1 (first sealed run at 15:10:26) and 15:42:34 UTC for version 2 (download from 15:42:39), on 27 December 2026. Those two pages need our login, so you cannot check the time yourself. We can show it in the live call.
+- **No future data in the choice.** The score of a factor looks 22 trading days ahead, so `v2-factors` first cuts the data at the end of 2022. The last price in the choice is from 6 December 2022.
 - **No future data.** A test cuts the data at random days, and the votes must stay the same. All 509 buys happened at the open of the trading day after the decision, and the report stops if one did not.
 - **The log.** `runs.log` has the runs that we used to build, choose and report the rules. It does not have the shuffled runs, the runs that only draw the page, and repeats in a clean copy.
 - **Small changes between downloads.** Yahoo rounds the prices a little differently each time. In one repeat, the first period of version 1 moved from 7.8% to 7.7%, and the design "votes decide sales" moved from 7.5% to 6.7%. The three groups of version 2 stayed the same.

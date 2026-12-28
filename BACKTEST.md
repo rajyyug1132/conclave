@@ -16,17 +16,44 @@ Made by `python -m fivevotes report`. All results are after costs. No real money
 | 3 | Buy and hold | 25.7% | 24.2% | 35.2% | 8.8% | 1.08 | 72% | 100% |
 | 3 | Same money* | 14.3% | 13.4% | 20.7% | 4.9% | 1.08 | 72% | 55% |
 
-*Buy and hold with the same share of the money in stocks as version 2. The rest is cash. **For version 2, the trades that made a profit. For buy and hold, the stocks that rose.
+*Buy and hold with the same share of the money in stocks as version 2. The rest is cash. We set this share again each day, without cost, so it has the same Sharpe as buy and hold. **For version 2, the trades that made a profit. For buy and hold, the stocks that rose.
 
 ![The value of one dollar in each group](docs/growth.svg)
 
 **What we gave up, and what we got.** Version 2 made less profit than buy and hold. Its volatility, worst drop and worst month were smaller, in all three groups. The main reason is the size of the positions. One trade can lose about 1% of the account, and the stop is far away, so each position is small. Only 55% to 64% of the money was in stocks. The cash missed a strong market, and it also missed the falls.
 
-**What this does not mean.** Version 2 has a better Sharpe than buy and hold in 0 of 3 groups, so it did not pay better for the risk that it took. Buy and hold with the same money in stocks had a smaller worst month in all three groups. So the smaller falls come from small positions, and not from good timing: 21.8% to 99.8% of the runs with votes on random dates had a smaller worst drop than version 2.
+**What this does not mean.** Version 2 has a better Sharpe than buy and hold in 0 of 3 groups, so it did not pay better for the risk that it took. Buy and hold with the same money in stocks had a smaller worst month in all three groups. So the smaller falls come mainly from small positions. We have no proof of good timing: if we move all votes together to other dates, version 2 has a smaller worst drop than 85%, 72% and 2% of the runs. Proof needs 95%.
 
 **All three groups together,** with equal money in each: version 2 made 9.4% per year with a worst drop of 8.8%. Buy and hold made 19.7% with 18.7%.
 
 **Read the numbers with care.** The Sharpe uses a risk-free rate of 0, and cash earns nothing. All stocks still existed in December 2026, so failed companies are missing. In group 3, two trades (WDC and STX) made 92% of the profit. The three groups have the same years, so they are not three separate proofs. [ASSUMPTIONS.md](ASSUMPTIONS.md) has all known weak points.
+
+## Results against our targets and limits
+
+| Target or limit | Group 1 | Group 2 | Group 3 |
+| --- | --- | --- | --- |
+| Profit in one month: 1% | average 0.73%, **missed**; reached in 52% of months | average 0.49%, **missed**; reached in 50% of months | average 1.01%, met; reached in 50% of months |
+| Loss on one trade: 1% of the account | 1.02%, **missed** | 1.03%, **missed** | 1.04%, **missed** |
+| Loss in one month: no new buys after 5% | 3.7%; the rule acted 0 times | 4.6%; the rule acted 3 times | 6.4%; the rule acted 4 times |
+| Total drop: sell all at 20% | 7.1%, met | 9.2%, met | 21.3%, **missed** |
+
+We set the size of a trade so that the fall to the stop costs 1% of the account. The cost of the buy and the sale comes on top. So each of the 20 stops lost a little more than 1%.
+
+## Did each factor help?
+
+**Alone:** did stocks with a higher vote have a better next month? The number is a t-value, and about 2 is normal proof. **Helped:** the Sharpe of version 2, minus its Sharpe if this factor always votes 0. A positive number means that the factor helped. Old stocks are 2014 to 2022, and the groups are 2023 to 2026.
+
+| Factor | Why we chose it | Alone, old stocks | Alone, groups 1, 2, 3 | Helped, old stocks | Helped, groups 1, 2, 3 |
+| --- | --- | --- | --- | --- | --- |
+| **Strength** | Stocks that rose more than others often continue for some months. | +1.5 | +1.1, -2.0, +0.3 | -0.02 | -0.07, -0.41, +0.00 |
+| **Calm** | Stocks with small moves often gave a better return for their risk. | +1.3 | +1.0, -2.7, -1.1 | +0.09 | +0.26, +0.06, +0.02 |
+| **Dip** | After a large fall in one week, a price often recovers a part of it. | +1.1 | +0.9, +3.3, +1.1 | +0.03 | +0.19, +0.02, +0.03 |
+| **Trend** | Long falls often happen below the long average, so stay out there. | +0.9 | -0.3, -1.3, -0.3 | -0.00 | +0.12, -0.27, +0.03 |
+| **Profit growth** | Prices often need time to follow good or bad profit news. | +0.1 | +0.6, +0.1, +1.1 | +0.06 | +0.14, +0.23, +0.39 |
+
+**Helped in all three groups:** calm, dip, profit growth. This is only a rough sign. If one factor votes 0, fewer stocks reach +3, so the system also buys less.
+
+We chose the factors only with the scores on the old stocks. We calculated the other columns after the test, and we change no rule with them.
 
 ## Is it luck?
 
@@ -36,6 +63,10 @@ Made by `python -m fivevotes report`. All results are after costs. No real money
 | --- | --- | --- | --- |
 | Better Sharpe than | 46% | 24% | 32% |
 | Smaller worst drop than | 78.2% | 43.8% | 0.2% |
+| All votes together: better Sharpe than | 56% | 19% | 34% |
+| All votes together: smaller worst drop than | 85% | 72% | 2% |
+
+In the first two rows, each factor moves by a different time. Then fewer stocks reach +3, so these runs have less money in stocks, and that alone makes their drops smaller. In the last two rows, all five votes move together, to all possible dates. That is fairer.
 
 **Other cut-offs.** Profit per year, with the Sharpe. We chose +3 and 0 on the old stocks, before we had the new stocks.
 
@@ -59,7 +90,7 @@ Profit per year of version 2 if each buy and each sell costs this share of its v
 | 0.20% | 8.6% | 5.5% | 12.5% |
 | 0.50% | 7.1% | 3.8% | 11.0% |
 
-The system buys 2.4, 2.6, 2.3 times the account in one year, so costs do not decide the result. All buys happened at the open of the trading day after the decision.
+The system buys 2.4, 2.6, 2.3 times the account in one year, so the cost of 0.10% takes about 0.5% of profit per year. All buys happened at the open of the trading day after the decision.
 
 ## When the limits acted
 
@@ -194,6 +225,19 @@ Three groups of 29 new stocks. The rules were frozen before the download.
 | Year | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Version 2 | 4.3% | -10.5% | 7.1% | 24.9% | -1.5% | 14.6% | -2.6% | 18.4% | -10.2% |
+
+## The 29 old stocks
+
+We used 2014 to 2022 of these stocks to choose the factors and the cut-offs. So this is not a test. Also here, version 2 did not have a better Sharpe than buy and hold.
+
+| Years |  | Profit per year | Worst drop | Sharpe |
+| --- | --- | --- | --- | --- |
+| 2014 to 2022 | **Version 2** | 6.0% | 12.9% | 0.63 |
+| 2014 to 2022 | Version 1 | 7.7% | 13.3% | 0.71 |
+| 2014 to 2022 | Buy and hold | 11.4% | 34.2% | 0.71 |
+| 2023 to 2026 | **Version 2** | 9.1% | 9.2% | 1.01 |
+| 2023 to 2026 | Version 1 | 5.2% | 14.7% | 0.46 |
+| 2023 to 2026 | Buy and hold | 18.5% | 14.8% | 1.35 |
 
 # Version 1: the first system
 

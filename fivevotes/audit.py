@@ -1,5 +1,7 @@
 """Known weak points of the frozen version 2, in numbers. See ASSUMPTIONS.md. No rule changes."""
 
+from functools import cache
+
 import numpy as np
 import pandas as pd
 
@@ -50,19 +52,23 @@ def without(group: Group, stocks: list[str]) -> tuple[float, float]:
     return tuple(float(curve_numbers(curve)["yearly"]) for curve in curves)
 
 
-def moved_together(group: Group) -> float:
+@cache
+def moved_together(number: int) -> tuple[float, float]:
     """Move all five factors by the same time, so that they stay together. All possible moves.
 
-    The result is the share of these runs that version 2 beats in Sharpe.
+    The result is the share of these runs that version 2 beats: in Sharpe, and in worst drop.
     """
-    lab, own = group.lab, sharpe(group.result.equity)
+    group = analysis.load(number)
+    lab, own = group.lab, curve_numbers(group.result.equity)
     length = lab.window.stop - lab.window.start
-    beaten = []
+    runs = []
     for days in range(60, length - 60):
         votes = lab.votes.copy()
         votes[:, lab.window] = np.roll(votes[:, lab.window], days, axis=1)
-        beaten.append(sharpe(lab.test(votes=votes).equity) < own)
-    return float(np.mean(beaten))
+        runs.append(curve_numbers(lab.test(votes=votes).equity))
+    better = [run["sharpe"] < own["sharpe"] for run in runs]
+    smaller = [run["drawdown"] < own["drawdown"] for run in runs]
+    return float(np.mean(better)), float(np.mean(smaller))
 
 
 def together(groups: list[Group], key: str) -> pd.Series:
@@ -93,9 +99,9 @@ def show() -> None:
         print(f"  Largest position:         {stock}, {share:.0%} of the account")
         print(f"  Best two trades:          {names[0]} and {names[1]}, {part:.0%} of the profit")
         print(f"  Without these stocks:     version 2 {ours:.1%} a year, hold {theirs:.1%}")
-        print(
-            f"  All votes moved together: beats {moved_together(group):.0%} of the runs", flush=True
-        )
+        sharpes, drops = moved_together(group.number)
+        print(f"  All votes moved together: better Sharpe than {sharpes:.0%} of the runs", end="")
+        print(f", smaller worst drop than {drops:.0%}", flush=True)
     print("\nAll three groups together, equal money in each")
     for name, key in {"version 2": "v2", "buy and hold": "hold"}.items():
         line(name, together(groups, key))

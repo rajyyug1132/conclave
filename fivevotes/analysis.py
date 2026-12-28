@@ -10,8 +10,8 @@ import pandas as pd
 
 from . import data, v2
 from .backtest import Result
-from .experiments import Lab
-from .settings import MAIN, SEALED_PERIOD
+from .experiments import Lab, sharpe
+from .settings import MAIN, OPEN_PERIOD, SEALED_PERIOD
 
 COSTS = (0.0005, 0.001, 0.002, 0.005)
 
@@ -81,6 +81,28 @@ def with_costs(group: Group) -> dict[float, float]:
         equity = group.lab.test(replace(v2.MAIN_V2, cost_per_side=cost)).equity
         found[cost] = float(equity.iloc[-1] ** (1 / years(equity)) - 1)
     return found
+
+
+def old_stocks() -> v2.Lab2:
+    """Version 2 on the 29 old stocks in 2014 to 2022. The data stops at the end of 2022."""
+    market, facts = v2.load(data.DATA)
+    last_day = OPEN_PERIOD[1]
+    market, facts = market.cut(last_day), facts[facts.date <= last_day]
+    return v2.Lab2(market, facts, v2.CHOSEN, OPEN_PERIOD, v2.MAIN_V2)
+
+
+def factor_alone(lab: v2.Lab2, k: int) -> float:
+    """The score of one factor, as in V2_PLAN.md: does a higher vote mean a higher next month?"""
+    close = lab.market.close
+    votes = pd.DataFrame(lab.votes[k], index=close.index, columns=close.columns)
+    return v2.t_value(v2.alone(lab.market, votes, lab.period))
+
+
+def sharpe_without(lab: v2.Lab2, k: int) -> float:
+    """The Sharpe of version 2 if one factor always votes 0."""
+    votes = lab.votes.copy()
+    votes[k] = 0
+    return sharpe(lab.test(votes=votes).equity)
 
 
 def stops(result: Result) -> list[dict]:
