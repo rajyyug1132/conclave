@@ -40,6 +40,7 @@ We made three versions. Version 3 is the last one, and its test is the main resu
 **Read this test with care.**
 
 - **Only companies that still exist are in the test.** Banks such as Lehman Brothers and Washington Mutual are missing. So 2008 looks better than it was, for all rows.
+- All 867 buys happened at the open of the trading day after the decision. The report stops if one did not.
 - We and the AI know that 2008 was a crash. A trend factor and loss limits usually look good in a crash.
 - The three groups have the same years, so they are not three separate proofs. The industry codes are from today. The Sharpe uses a risk-free rate of 0, and cash earns nothing.
 - The rules of version 2 look better here. We do not go back to them, because we would choose with knowledge of the answer.
@@ -61,7 +62,7 @@ We wrote the predictions and the pass lines in [V3_PLAN.md](V3_PLAN.md) before t
 | Target or limit | Group 1 | Group 2 | Group 3 |
 | --- | --- | --- | --- |
 | Profit in one month: 1% | average 0.37%, **missed**; reached in 39% of months | average 0.24%, **missed**; reached in 29% of months | average 0.39%, **missed**; reached in 39% of months |
-| Loss on one trade: 1% of the account, with costs | 1.09%, **missed** | 1.00%, met | 1.05%, **missed** |
+| Loss on one trade: 1% of the account, with costs | 1.09%, **missed**; the stop acted 26 times | 1.00%, met; the stop acted 18 times | 1.05%, **missed**; the stop acted 14 times |
 | One stock: 10% at a buy, back to 10% above 12% | largest 10.7% | largest 11.2% | largest 11.1% |
 | One sector: 25% at a buy, back to 25% above 30% | largest 25.2% | largest 25.4% | largest 25.5% |
 | Loss in one month: no new buys after 5% | worst 6.8%; acted 4 times | worst 7.0%; acted 2 times | worst 6.4%; acted 3 times |
@@ -241,12 +242,15 @@ These 28 drawn names did not pass:
 | 1 | **Version 2** | 9.1% | 8.2% | 7.1% | 3.7% | 1.10 | 54% | 57% |
 | 1 | Buy and hold | 18.1% | 14.8% | 18.6% | 6.0% | 1.22 | 83% | 100% |
 | 1 | Same money* | 10.3% | 8.5% | 11.0% | 3.5% | 1.22 | 83% | 57% |
+| 1 | Version 1 | 6.8% | 13.0% | 11.6% | 7.0% | 0.57 | 40% | 81% |
 | 2 | **Version 2** | 6.0% | 8.4% | 9.2% | 4.6% | 0.73 | 50% | 64% |
 | 2 | Buy and hold | 14.4% | 13.9% | 15.8% | 5.7% | 1.05 | 83% | 100% |
 | 2 | Same money* | 9.2% | 8.9% | 10.3% | 3.7% | 1.05 | 83% | 64% |
+| 2 | Version 1 | -0.4% | 12.3% | 16.5% | 6.7% | 0.03 | 39% | 80% |
 | 3 | **Version 2** | 12.8% | 15.8% | 21.3% | 6.4% | 0.84 | 46% | 55% |
 | 3 | Buy and hold | 25.7% | 24.2% | 35.2% | 8.8% | 1.08 | 72% | 100% |
 | 3 | Same money* | 14.3% | 13.4% | 20.7% | 4.9% | 1.08 | 72% | 55% |
+| 3 | Version 1 | 1.6% | 13.4% | 16.3% | 7.5% | 0.19 | 36% | 73% |
 
 *Buy and hold with the same share of the money in stocks as version 2. The rest is cash. We set this share again each day, without cost, so it has the same Sharpe as buy and hold. **For version 2, the trades that made a profit. For buy and hold, the stocks that rose.
 
@@ -353,6 +357,8 @@ The month limit stops new buys, but it does not sell. The total limit sells all,
 | 3 | 2026-07-02 | month loss limit: no new buys this month |
 | 3 | 2026-08-07 | month loss limit: no new buys this month |
 | 3 | 2026-09-15 | total loss limit: sell all and wait |
+
+**The total limit is not a floor.** In group 3, the drop was 20.9% at the close of 2026-09-15. The system sold all, waited, bought again, and reached the worst drop of 21.3% on 2026-11-20.
 
 **Stops.** A stop is far away, so it acts only after a large fall:
 
@@ -494,6 +500,34 @@ It failed its sealed test. All its numbers are also in `BACKTEST.json`.
 
 ## Built on: 2014 to 2022
 
+|  | Profit per year | Worst drop | Sharpe |
+| --- | --- | --- | --- |
+| **Version 1** | 7.7% | 13.3% | 0.71 |
+| Buy and hold | 11.4% | 34.2% | 0.71 |
+| Same money | 9.2% | 27.9% | 0.71 |
+| Cost of 0.05% on each side | 8.4% | 13.9% | 0.76 |
+| Cost of 0.10% on each side | 7.7% | 13.3% | 0.71 |
+| Cost of 0.20% on each side | 5.7% | 16.8% | 0.54 |
+| Design 1 first design | 7.7% | 13.3% | 0.71 |
+| Design 2 serious filings | 4.6% | 22.0% | 0.49 |
+| Design 3 votes decide sales | 7.5% | 15.0% | 0.61 |
+| Design 4 both | 5.3% | 21.8% | 0.48 |
+| Buy and sell at +2/+0 | 5.5% | 23.9% | 0.50 |
+| Buy and sell at +2/-1 | 5.8% | 18.6% | 0.52 |
+| Buy and sell at +2/-2 | 5.7% | 17.6% | 0.52 |
+| Buy and sell at +3/+0 | 6.0% | 15.7% | 0.57 |
+| Buy and sell at +3/-1 | 7.7% | 13.3% | 0.71 |
+| Buy and sell at +3/-2 | 7.1% | 13.9% | 0.65 |
+| Buy and sell at +4/+0 | 4.9% | 17.6% | 0.58 |
+| Buy and sell at +4/-1 | 6.1% | 13.5% | 0.69 |
+| Buy and sell at +4/-2 | 5.4% | 15.3% | 0.62 |
+
+**Luck test.** The share of 500 runs with votes on random dates that version 1 beats in Sharpe. The last one is for the worst drop. Proof needs 95%.
+
+| Trend | Strength | Dip | Calm | Heartbeat | All five | All five, worst drop |
+| --- | --- | --- | --- | --- | --- | --- |
+| 50% | 73% | 83% | 81% | 85% | 74% | 99% |
+
 | Target or limit | Rule | Result |  |
 | --- | --- | --- | --- |
 | Monthly profit | 1% | reached in 50% of 108 months; average month 0.68% | **missed** |
@@ -516,6 +550,34 @@ It failed its sealed test. All its numbers are also in `BACKTEST.json`.
 | 2022 | **-3.1%** | -7.2% | -2.2% | 1.6% | 3.3% | -1.3% | 2.8% | -2.8% | -0.4% | -3.7% | -4.4% | 4.3% | 2.8% | -2.7% |
 
 ## Sealed test: 2023 to 2026
+
+|  | Profit per year | Worst drop | Sharpe |
+| --- | --- | --- | --- |
+| **Version 1** | 5.2% | 14.7% | 0.46 |
+| Buy and hold | 18.5% | 14.8% | 1.35 |
+| Same money | 15.2% | 12.4% | 1.35 |
+| Cost of 0.05% on each side | 6.2% | 14.3% | 0.54 |
+| Cost of 0.10% on each side | 5.2% | 14.7% | 0.46 |
+| Cost of 0.20% on each side | 4.3% | 15.6% | 0.39 |
+| Design 1 first design | 5.2% | 14.7% | 0.46 |
+| Design 2 serious filings | 2.0% | 20.5% | 0.23 |
+| Design 3 votes decide sales | 13.0% | 14.6% | 0.94 |
+| Design 4 both | 7.2% | 16.5% | 0.61 |
+| Buy and sell at +2/+0 | 3.7% | 14.8% | 0.35 |
+| Buy and sell at +2/-1 | 5.1% | 14.0% | 0.44 |
+| Buy and sell at +2/-2 | 7.8% | 14.4% | 0.63 |
+| Buy and sell at +3/+0 | 2.5% | 14.8% | 0.26 |
+| Buy and sell at +3/-1 | 5.2% | 14.7% | 0.46 |
+| Buy and sell at +3/-2 | 4.1% | 14.2% | 0.38 |
+| Buy and sell at +4/+0 | 6.3% | 11.5% | 0.64 |
+| Buy and sell at +4/-1 | 10.2% | 13.8% | 0.95 |
+| Buy and sell at +4/-2 | 10.0% | 14.0% | 0.91 |
+
+**Luck test.** The share of 500 runs with votes on random dates that version 1 beats in Sharpe. The last one is for the worst drop. Proof needs 95%.
+
+| Trend | Strength | Dip | Calm | Heartbeat | All five | All five, worst drop |
+| --- | --- | --- | --- | --- | --- | --- |
+| 27% | 10% | 18% | 27% | 19% | 4% | 27% |
 
 | Target or limit | Rule | Result |  |
 | --- | --- | --- | --- |

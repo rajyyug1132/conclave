@@ -14,7 +14,145 @@ Dumroo Hackathon 2026, Problem 1. Historical data only, no real money.
 
 ## The result
 
-Version 1 looked good on the years that we used to build it, and then **failed** its sealed test. We learned why, built version 2, froze it, and tested it **one time on 87 stocks that we had never used**, in three groups.
+**We have no proof that the votes can predict prices. The losses stayed inside our limit, also in the crash of 2008.**
+
+We made three versions. Version 3 is the last one. We froze its rules, pushed them to GitHub, and then tested it **one time on 87 stocks that we had never used, in 2007 to 2013, with the crash of 2008**. We wrote the two pass lines before the test:
+
+| Pass line | Result | |
+|---|---|---|
+| **Edge:** a better Sharpe than 95% of 1,642 runs with the votes moved to other dates | 86% | **did not pass** |
+| **Risk:** a worst drop below 20% in all three groups | 15.2%, 16.3%, 14.9% | passed |
+
+| 2007 to 2013 | | Profit per year | Worst drop | Fall in the crash¹ | Sharpe | Money in stocks |
+|---|---|---|---|---|---|---|
+| Group 1 | **Version 3** | **4.5%** | **15.2%** | **13.1%** | **0.58** | 40% |
+| | Same factors, rules of version 2 | 7.2% | 17.2% | 14.7% | 0.75 | 49% |
+| | Buy and hold | 7.8% | 65.0% | 64.6% | 0.42 | 100% |
+| Group 2 | **Version 3** | **2.9%** | **16.3%** | **10.4%** | **0.44** | 40% |
+| | Same factors, rules of version 2 | 4.5% | 20.3% | 13.7% | 0.52 | 54% |
+| | Buy and hold | 9.5% | 52.0% | 50.7% | 0.51 | 100% |
+| Group 3 | **Version 3** | **4.7%** | **14.9%** | **9.6%** | **0.57** | 47% |
+| | Same factors, rules of version 2 | 6.5% | 17.4% | 10.1% | 0.68 | 56% |
+| | Buy and hold | 7.9% | 52.0% | 50.2% | 0.45 | 100% |
+| All, equal money | **Version 3** | **4.1%** | **15.1%** | **11.1%** | **0.57** | |
+| | Same factors, rules of version 2 | 6.1% | 17.7% | 12.9% | 0.69 | |
+| | Buy and hold | 8.4% | 55.6% | 55.2% | 0.46 | |
+
+¹ From the highest close of the S&P 500 index on 9 October 2007 to its lowest close on 9 March 2009.
+
+**What went wrong**
+
+- **It made less profit than buy and hold** in all three groups.
+- **The new limits did not make a better system.** The same factors with the rules of version 2 made more profit and had a better Sharpe in all three groups. We do not go back to those rules, because we would choose with knowledge of the answer.
+- **No factor helped in all three groups.** Strength made the result worse in all three.
+- **Only companies that still exist are in the test.** Lehman Brothers and Washington Mutual, for example, are missing. So 2008 looks better than it was, for all rows.
+- **One of our five predictions was wrong.** We expected almost the same Sharpe as with the rules of version 2.
+
+**What went right.** In the crash, version 3 lost 10% to 13%, and buy and hold lost 50% to 65%. A part of this comes only from the cash: buy and hold with the same share of the money in stocks lost 23% to 32%. The rest comes from the days when the system stayed out. On 10 October 2008, no stock had a buy vote, and the three accounts held 2 stocks in total. But we cannot prove that this is skill: version 3 has a smaller worst drop than 85% of the runs with moved votes, and proof needs 95%.
+
+**All three versions, each tested one time after the freeze**
+
+| | Version 1 | Version 2 | **Version 3** |
+|---|---|---|---|
+| Test | 29 large stocks, 2023 to 2026 | 87 new stocks, 2023 to 2026 | 87 new stocks, 2007 to 2013 |
+| Profit per year (buy and hold) | 5.2% (18.5%) | 9.4% (19.7%) | **4.1% (8.4%)** |
+| Worst drop (buy and hold) | 14.7% (14.8%) | 8.8% (18.7%) | **15.1% (55.6%)** |
+| Sharpe (buy and hold) | 0.46 (1.35) | 1.05 (1.20) | **0.57 (0.46)** |
+| Better Sharpe than this share of random runs² | 4% | 56%, 19% and 34% | **86%** |
+| In one sentence | It failed | Less risk, but not better paid for it | It limited the losses, with no proof of an edge |
+
+² Proof needs 95%. For version 1, each factor moves by a different time. For versions 2 and 3, all five votes move together, which is fairer. Version 2 has one number for each group. We would not trade any of the three.
+
+## Where to find each part
+
+| Part | Where |
+|---|---|
+| Decision system and factors | [How version 3 decides](#how-version-3-decides), `fivevotes/factors.py`, `fivevotes/v3.py`, and the "Decisions" page of the demo. [BACKTEST.md](BACKTEST.md) shows why we chose each factor, one source for each, and if it helped |
+| Backtest | [BACKTEST.md](BACKTEST.md): the comparison, predictions, targets, luck tests, costs, each limit that acted, each year. `trades_v3.csv` and `trades_v2.csv`: all 867 and 509 trades with their five values and votes |
+| Code | [Files](#files), and 46 tests in `tests/` that need no download |
+| Risk rules | [Risk limits of version 3](#risk-limits-of-version-3), with the worst result for each limit |
+| Limits, and the AI log | [ONE_PAGE.md](ONE_PAGE.md) |
+| Choices that we made alone | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
+
+## How version 3 decides
+
+| Factor | +1 | -1 |
+|---|---|---|
+| Trend | more than 2% above the 200-day average | more than 2% below |
+| Strength | 6-month return in the top third of the group (without the last month) | in the bottom third |
+| Dip | the price fell more than one normal weekly move | rose more than one |
+| Calm | price moves are smaller than normal for that stock | larger than normal |
+| **Filing heartbeat** (our own factor) | no unplanned SEC report (8-K) in 30 days | 2 or more, and far above the normal rate of that company |
+
+All other cases are 0. All votes have the same weight. The system decides after the close and trades at the next open.
+
+- **Buy** at +3 or more. **Sell** at 0 or less. For example, three votes for and one against is +2, and that is not enough to buy. If votes are equal, the stock with the higher strength rank goes first.
+- **See why.** `python -m fivevotes explain AAPL 2008-10-10` prints the five values, the levels and the votes. The "Decisions" page shows the same for each stock and day. If a stock had a buy vote and was not bought, the page says why.
+- An SEC report counts from the day after its filing date, so we never use it too early.
+- **Where the heartbeat came from.** The AI assistant proposed it in its first plan, and named no source. One day later, we found a close idea in a paper from 2017. [BACKTEST.md](BACKTEST.md) has the details.
+
+## Risk limits of version 3
+
+| Rule | Worst result: group 1, 2, 3 | What it did |
+|---|---|---|
+| One trade loses at most 1% of the account, with both costs. The stop is fixed, 8 average daily ranges below the buy price | 1.09%, 1.00%, 1.05% | the stop acted 26, 18 and 14 times |
+| At most 10% in one stock at a buy. Above 12% at the close, sell back to 10% | 10.7%, 11.2%, 11.1% | the sale never acted |
+| At most 25% in one sector at a buy. Above 30% at the close, sell back to 25% | 25.2%, 25.4%, 25.5% | the sale never acted |
+| No new buys for the rest of the month after a 5% loss | 6.8%, 7.0%, 6.4% | acted 4, 2 and 3 times |
+| 10% below the highest value: new buys are half size | | started 13, 16 and 16 times |
+| 20% below the highest value: sell all, and stay out until the end. The highest value never resets | 15.2%, 16.3%, 14.9% | never acted |
+
+At most 12 stocks. No borrowing and no short selling. Each buy and each sell costs 0.1%, for commission and slippage together. The system acts after a limit is reached, so a loss can go past it: a price can jump past a stop, and the month limit does not sell.
+
+**Three rules never acted in this test:** the two partial sales and the 20% limit. So the test says nothing about them. **Half size cost the most profit** (2% to 3% per year in groups 1 and 3), and it kept group 2 above the 20% limit. [BACKTEST.md](BACKTEST.md) shows the result without each limit.
+
+## Can you check that we did not cheat?
+
+- **The freeze of version 3 is public.** `SEAL_V3.json` has the hash of the rules, the plan and the list of names. We pushed it at 04:58:54 UTC on 28 December 2026 ([public activity of the repository](https://github.com/rajyyug1132/conclave/activity), commit `8758cb5`). The download started after that, and the test at 05:02:15 UTC. The result came with the next push.
+- **The plan came first.** [V3_PLAN.md](V3_PLAN.md) has the rules, five predictions, the luck test and the pass lines. We did not change them after the result.
+- **What was not blind.** A reviewer (another AI session) tried the rules of version 3 on 2014 to 2026 first, and counted which companies have full prices for 2005 to 2013. It calculated no result for the test years. But we and the AI know that 2008 was a crash.
+- **For versions 1 and 2, you cannot check the times.** The first push to GitHub came after both sealed tests (created at 16:06 UTC on 27 December). We published each seal on Vercel before the download: 15:09:07 UTC for version 1 (first run at 15:10:26) and 15:42:34 UTC for version 2 (download from 15:42:39). Those two pages need our login. We can show them in the live call.
+- **If a frozen file changes,** the program refuses to run that test, and `tests/test_seal.py` fails. `settings.py`, `factors.py`, `backtest.py`, `experiments.py`, `v2.py`, `v3.py` and `v3_open.py` are frozen. So we do not change their style either. The seals do not cover `data.py`, which downloads the prices.
+- **No future data.** A test cuts the data at random days, and the votes must stay the same. All 867 buys of version 3 and all 509 buys of version 2 happened at the open of the trading day after the decision, and the report stops if one did not.
+- **A second simulator.** `tests/second_simulator.py` is written only from the text of `V3_PLAN.md`. It gives the same account value on each day.
+- **The log.** `runs.log` has the backtest runs that we used to build, choose and report versions 1 and 2. It does not have the scores of single factors (`v2-factors` prints them), the shuffled runs, the runs that only draw the page, repeats in a clean copy, and version 3.
+- **Small changes between downloads.** Yahoo rounds the prices a little differently each time. In one repeat, the first period of version 1 moved from 7.8% to 7.7% per year. The groups of versions 2 and 3 stayed the same.
+
+## Run it
+
+Python 3.12 or newer. We used 3.13.
+
+```bash
+pip install -r requirements.txt
+python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 20 minutes)
+```
+
+`all` writes the reports again with new downloads. It downloads about 240 stocks, and shows nothing for some minutes.
+
+Or one step at a time:
+
+```bash
+python -m pytest                             # 46 tests, no download
+python -m http.server -d web                 # the demo page, with the saved numbers
+
+python -m fivevotes fetch                    # Yahoo Finance prices and SEC EDGAR filing dates, about 1.5 minutes
+python -m fivevotes v3-open                  # the saved result of version 3
+python -m fivevotes v3-repeat                # download the stocks of 2007 to 2013, run version 3 again, about 6 minutes
+python -m fivevotes v2-open                  # the saved result of version 2
+python -m fivevotes v2-repeat                # download the 87 stocks, run version 2 again, about 3 minutes
+python -m fivevotes v3-check                 # version 3 on the years that we already knew, after v2-repeat
+python -m fivevotes explain AAPL 2008-10-10  # why did the system decide this? After fetch, v2-repeat or v3-repeat
+python -m fivevotes test                     # version 1 and its comparisons, 2014 to 2022
+python -m fivevotes open                     # repeat the sealed test of version 1, about 3 minutes
+python -m fivevotes v2-factors               # the score of each of the ten factors
+python -m fivevotes extra-factors            # the score of volume and market regime
+python -m fivevotes audit                    # the known weak points of version 2, after v2-repeat, about 1 minute
+python -m fivevotes report                   # write all reports and the page data, after fetch, v2-repeat and v3-repeat
+```
+
+## Version 2: less risk, but not better paid for it
+
+We froze it and tested it **one time on 87 stocks that we had never used**, in three groups, on 2023 to 2026.
 
 | 2023 to 2026 | | Profit per year | Volatility | Worst drop | Worst month | Sharpe | Money in stocks |
 |---|---|---|---|---|---|---|---|
@@ -28,149 +166,26 @@ Version 1 looked good on the years that we used to build it, and then **failed**
 | | Buy and hold | 25.7% | 24.2% | 35.2% | 8.8% | 1.08 | 100% |
 | | Version 1 | 1.6% | 13.4% | 16.3% | 7.5% | 0.19 | 73% |
 
-**Why it earns less than buy and hold.** The risk rules keep each position small: one trade can lose about 1% of the account, so a position is 5% to 6% of the money. About 40% of the money stayed in cash. The cash missed a strong market, and it also missed the falls. We gave up profit, and we got a smaller worst drop and a smaller worst month in all three groups.
+- **It was not better paid for its risk.** The Sharpe is lower than that of buy and hold in all three groups. About 40% of the money stayed in cash. The cash missed a strong market, and it also missed the falls.
+- **Group 3 depends on two trades.** 2 of its 169 trades (WDC and STX) made 92% of its profit, and the two stocks together grew to 52% of the account. Without them, version 2 makes 1.7% per year in group 3, and buy and hold makes 13.4%. This is the reason for the stock and sector limits of version 3.
+- **The total limit was not a floor.** In group 3 the drop was 20.9% at the close of 15 September 2026. The system sold all at the next open, waited 21 trading days, started again with a new 20%, and then reached the worst drop of 21.3% on 20 November. In version 3, the system stays out until the end.
+- **The factors are different.** In place of the filing heartbeat, version 2 has **profit growth**: the last SEC report shows more than 10% more profit than one year before (+1), or more than 10% less (-1). A yearly report (10-K) compares one full year with the year before, and a quarterly report (10-Q) compares one quarter with the same quarter of the year before. Both numbers come from the same report.
+- **Its limits:** 1% of the account at risk in each trade (without the cost), at most 12 stocks with 10% in each at the buy, no new buys after a 5% loss in a month, and sell all after a 20% drop.
 
-**All three groups together,** with equal money in each: version 2 made 9.4% per year with a worst drop of 8.8%. Buy and hold made 19.7% with 18.7%.
+[EARLIER_VERSIONS.md](EARLIER_VERSIONS.md) has the ten factors that we tested, how we chose five, the predictions, and all known weak points of version 2.
 
-**Group 3 depends on two trades.** 2 of its 169 trades (WDC and STX) made 92% of its profit. Without these two stocks, version 2 makes 1.7% per year in group 3, and buy and hold makes 13.4%.
+## Version 1: it failed
 
-**What this does not mean.** The Sharpe is lower than that of buy and hold in all three groups. So version 2 took less risk, but it was **not better paid for its risk**. The votes are not proven to predict prices, and we would not trade this system.
+Version 1 has the same five factors as version 3, with other rules: sell at -1, a stop that moves up, at most 8 stocks with 15% in each. On the years that we used to build it, it seemed to protect money. On the unseen years, it did not.
 
-## Where to find each part
-
-| Part | Where |
-|---|---|
-| Decision system and factors | [How version 2 decides](#how-version-2-decides), `fivevotes/factors.py`, `fivevotes/v2.py`, and the "Decisions" page of the demo |
-| Backtest | [BACKTEST.md](BACKTEST.md): the comparison, the targets, if each factor helped, luck tests, costs, each limit that acted, each year and month. `trades_v2.csv`: all 509 trades with their five values and votes |
-| Code | [Files](#files), and 23 tests in `tests/` that need no download |
-| Risk rules | [Risk limits](#risk-limits), with the worst result for each limit |
-| Limits, and the AI log | [ONE_PAGE.md](ONE_PAGE.md) |
-| Choices that we made alone | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
-
-## How version 2 decides
-
-| Factor | +1 | -1 |
-|---|---|---|
-| Strength | 6-month return in the top third of the group (without the last month) | in the bottom third |
-| Calm | price moves are smaller than normal for that stock | larger than normal |
-| Dip | the price fell more than one normal weekly move | rose more than one |
-| Trend | more than 2% above the 200-day average | more than 2% below |
-| Profit growth | the last SEC report shows more than 10% more profit than one year before | more than 10% less |
-
-All other cases are 0. All votes have the same weight. The system decides after the close and trades at the next open.
-
-- **Buy** at +3 or more. **Sell** at 0 or less. For example, three votes for and one against is +2, and that is not enough to buy.
-- **See why.** `python -m fivevotes explain COF 2026-12-11` prints the five values, the levels and the votes. The "Decisions" page shows the same for each stock and day. If a stock had a buy vote and was not bought, the page says why.
-- Profit growth compares one full year with the year before in a yearly report (10-K), and one quarter with the same quarter of the year before in a quarterly report (10-Q). Both numbers come from the same report.
-- An SEC report counts from the day after it became public, so we never use it too early.
-
-## Risk limits
-
-| Rule | Limit | Worst result: group 1, 2, 3 | What it did |
-|---|---|---|---|
-| Loss on one trade | 1% of the account | 1.02%, 1.03%, 1.04% | the stop acted 5, 9 and 6 times |
-| Loss in one month, before a stop of new buys | 5% | 3.7%, 4.6%, 6.4% | stopped new buys 0, 3 and 4 times |
-| Total drop, before a restart | 20% | 7.1%, 9.2%, 21.3% | sold all 0, 0 and 1 time, waited 21 trading days, and then started again with a new 20% |
-| Size when we buy | 12 stocks, 10% in each | 12 stocks; the largest position grew to 11%, 17% and 32% | nothing: the limit acts only at the buy |
-
-The system acts after a limit is reached, so a loss can go past it. **The total limit is not a floor.** In group 3 the drop was 20.9% at the close of 15 September 2026. The system sold all at the next open, waited, bought again, and then reached the worst drop of 21.3% on 20 November. After each restart, the system can lose 20% again. The month limit stops new buys, but it does not sell: one month in group 3 ended at -6.4%. The monthly limit counts from the end of the last month, so it can stop new buys in a month that ends with a smaller loss. No borrowing and no short selling. Each buy and each sell costs 0.1%, for commission and slippage together. [BACKTEST.md](BACKTEST.md) has each day when a limit or a stop acted.
-
-## Run it
-
-Python 3.12 or newer. We used 3.13.
-
-```bash
-pip install -r requirements.txt
-python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 11 minutes)
-```
-
-`all` writes the reports again with new downloads. Yahoo rounds a little differently each time, so the first period of version 1 can change by about one trade. `v2-repeat` downloads about 100 stocks and shows nothing for some minutes.
-
-Or one step at a time:
-
-```bash
-python -m pytest                             # 23 tests, no download
-python -m http.server -d web                 # the demo page, with the saved numbers
-
-python -m fivevotes fetch                    # Yahoo Finance prices and SEC EDGAR filing dates, about 1.5 minutes
-python -m fivevotes test                     # version 1 and its comparisons, 2014 to 2022
-python -m fivevotes explain BA 2020-02-28    # why did the system decide this?
-python -m fivevotes open                     # repeat the sealed test of version 1, about 3 minutes
-python -m fivevotes v2-factors               # the score of each of the ten factors
-python -m fivevotes extra-factors            # the score of volume and market regime
-python -m fivevotes v2-open                  # the saved result of version 2
-python -m fivevotes v2-repeat                # download the 87 stocks, run version 2 again, about 3 minutes
-python -m fivevotes audit                    # the known weak points in numbers, after v2-repeat, about 1 minute
-python -m fivevotes report                   # write all reports and the page data again, after v2-repeat
-```
-
-## How we built version 2
-
-The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
-
-**1. Test each factor alone.** Each month, we measured if stocks with a higher vote had a higher return in the next 21 trading days. Old stocks, 2014 to 2022 only. A t-value of about 2 is normal proof.
-
-| Strength | Calm | Dip | Trend | Year high | Profit growth | Filing heartbeat | Share shrink | Steady | Serious filings |
-|---|---|---|---|---|---|---|---|---|---|
-| **+1.5** | **+1.3** | **+1.1** | **+0.9** | +0.4 | **+0.1** | 0.0 | -0.2 | -0.9 | -1.3 |
-
-**Kept:** the five in bold. Year high is left out, because its votes are too similar to those of trend. **No factor reaches 2, so the evidence is weak.** Our filing heartbeat did not pass. Later we also tested **volume** (-0.3) and **market regime** (-2.1), with a plan that we wrote first ([ASSUMPTIONS.md](ASSUMPTIONS.md)). By our rule, neither of them would be chosen. [BACKTEST.md](BACKTEST.md) shows why we chose each factor, and if it helped on the new stocks.
-
-**The five votes are not fully separate.** Trend and strength have a correlation of 0.55 on the old stocks, just below our limit of 0.6, and 0.57 on the new stocks. Trend voted for 97% of the buys. Profit growth had a score of only +0.1. The rule took it because it needed five.
-
-**Where did the gain come from?** Mainly from the new rules, and not from the new factor. In 2023 to 2026, the factors of version 1 with the rules of version 2 had a better Sharpe than version 2 in two of three groups ([BACKTEST.md](BACKTEST.md)).
-
-**2. Let the votes decide the sales.** In version 1, a moving stop made more than 90% of the sales. In version 2, the stop does not move and is far away, and the votes made 84% to 92% of the sales.
-
-**3. Test on new stocks.** We drew 87 names by a fixed random number from the S&P 500 members of January 2014 (the list of 23 December 2013). The rules were frozen before the download (`SEAL_V2.json`).
-
-**What we predicted, and what happened:** less profit than buy and hold (correct, 3 of 3 groups), a smaller worst drop than buy and hold (correct, 3 of 3), and a better Sharpe than version 1 (correct, 3 of 3).
-
-**What we do not claim**
-
-- **The votes are not proven.** Version 2 has a better Sharpe than only 24% to 46% of 500 runs with votes on random dates. In this test, each factor moves by a different time. If all five votes move together, which is fairer, version 2 beats 56%, 19% and 34%: the typical run was better in two of three groups. Proof needs 95%.
-- **Other cut-offs are better in groups 2 and 3.** We do not switch to them, because we would choose with knowledge of the answer.
-- **We have no proof that the smaller falls come from good timing.** If all five votes move together to other dates, version 2 has a smaller worst drop than 85%, 72% and 2% of the runs in groups 1, 2 and 3. Proof needs 95%. Buy and hold with the same share of the money in stocks had similar drops (11.0%, 10.3%, 20.7%), more profit, and a smaller worst month.
-- In 2014 to 2022, version 2 beats version 1 in two of the three new groups, and on the old stocks version 1 was better.
-- **This test is less blind than the first one.** The stop that does not move was a rejected design of version 1. We put it in version 2 after we saw that it made 13.0% per year in the sealed years, against 5.2%. The stocks of the final test were new, but the years were not.
-- **Three groups are not three separate proofs.** They have the same years and the same market. The daily moves of buy and hold in the groups have a correlation of 0.57 to 0.85.
-- 122 of the 470 possible names have no SEC id in the list that we used, and 11 drawn names had no full data. Many of those companies were bought or failed. Our groups contain only survivors, which helps all systems in the table. It can help our dip factor more, because a stock that survives has also recovered from its falls.
-
-## Version 1, and why it failed
-
-**Five factors:** trend, strength, dip and calm as above, and our own **filing heartbeat**. It counts the unplanned 8-K reports of a company in 30 days: none is +1, and many more than normal is -1. **Rules:** buy at +3, sell at -1, and a stop that starts 3 average daily ranges below the price and only moves up. At most 8 stocks, 15% in each. No new buys after a 3% loss in a month, and sell all after a 15% total loss.
-
-| | Built on: 2014 to 2022 | | **Sealed test: 2023 to 2026** | |
+| 29 large stocks | Built on: 2014 to 2022 | | **Sealed test: 2023 to 2026** | |
 |---|---|---|---|---|
-| 29 large stocks | Version 1 | Buy and hold | **Version 1** | **Buy and hold** |
+| | Version 1 | Buy and hold | **Version 1** | **Buy and hold** |
 | Profit per year | 7.7% | 11.4% | **5.2%** | **18.5%** |
 | Worst drop | 13.3% | 34.2% | **14.7%** | **14.8%** |
 | Sharpe | 0.71 | 0.71 | **0.46** | **1.35** |
-| Trades, won | 560, 42% | | 306, 43% | |
-| Months at the 1% target | 50% | 55% | 44% | 60% |
 
-**On the first period it seemed to protect money. On the unseen period it did not.** The warning was already there: none of the five factors passed the luck test.
-
-| Runs with votes on random dates that version 1 beats | Trend | Strength | Dip | Calm | Heartbeat | All five | All five, worst drop |
-|---|---|---|---|---|---|---|---|
-| 2014 to 2022 | 50% | 73% | 83% | 81% | 85% | 74% | 99% |
-| 2023 to 2026 | 27% | 10% | 18% | 27% | 19% | 4% | 27% |
-
-- **Nine cut-offs,** fixed before the first run. First period: 4.9% to 7.7% per year. Sealed period: 2.5% to 10.2%. None of them beats buy and hold.
-- **Four designs.** After the first result we tried three corrections. All had a lower Sharpe, so we rejected them with a rule that we wrote before the runs. In the sealed period, one rejected design ("votes decide sales") made 13.0% per year. That is still below buy and hold, and we did not change the result of version 1 to it. But version 2 uses the same idea, so version 2 had knowledge of these years.
-- **Cost.** In the sealed period: 6.2% per year with 0.05% cost, 5.2% with 0.1%, and 4.3% with 0.2%.
-
-## Can you trust the tests?
-
-- **What the seal covers.** The rules, the simulation and the list of names. It does not cover `data.py`, which downloads the prices. We cleaned that file after the freeze, and a repeat gave the same results for version 2.
-- **The seal.** The rules and the predictions were frozen first (`SEAL.json`, `SEAL_V2.json`). If a frozen file changes, the program refuses to run the sealed test, and `tests/test_seal.py` fails.
-- **`fivevotes/v2.py` is intentionally frozen** to preserve the integrity of the sealed backtest. The same is true for `settings.py`, `factors.py`, `backtest.py` and `experiments.py`. So we do not change their style either.
-- **What you can and cannot check.** The first push to GitHub came after both sealed tests (created at 16:06 UTC). So the commit times of the two seals come only from our computer.
-- **The time of the seal.** We published each seal on Vercel before the download: 15:09:07 UTC for version 1 (first sealed run at 15:10:26) and 15:42:34 UTC for version 2 (download from 15:42:39), on 27 December 2026. Those two pages need our login, so you cannot check the time yourself. We can show it in the live call.
-- **No future data in the choice.** The score of a factor looks 22 trading days ahead, so `v2-factors` first cuts the data at the end of 2022. The last price in the choice is from 6 December 2022.
-- **No future data.** A test cuts the data at random days, and the votes must stay the same. All 509 buys happened at the open of the trading day after the decision, and the report stops if one did not.
-- **The log.** `runs.log` has the backtest runs that we used to build, choose and report the rules. It does not have the scores of single factors (`v2-factors` prints them), the shuffled runs, the runs that only draw the page, and repeats in a clean copy.
-- **Small changes between downloads.** Yahoo rounds the prices a little differently each time. In one repeat, the first period of version 1 moved from 7.8% to 7.7%, and the design "votes decide sales" moved from 7.5% to 6.7%. The three groups of version 2 stayed the same.
+The warning was already there: none of its five factors passed the luck test. [EARLIER_VERSIONS.md](EARLIER_VERSIONS.md) has the nine cut-offs, the four designs and the costs.
 
 ## Files
 
@@ -178,18 +193,20 @@ The plan is in `V2_PLAN.md`, and we saved it before any result of version 2.
 |---|---|
 | `settings.py` | all rules of version 1, in one place |
 | `data.py` | download and load prices and SEC filing dates |
-| `factors.py` | the five votes of version 1 |
-| `backtest.py` | the day-by-day simulation, with stops and limits |
+| `factors.py` | the five votes of version 1, also used by version 3 |
+| `backtest.py` | the day-by-day simulation of versions 1 and 2, with stops and limits |
 | `experiments.py` | fair comparisons, random dates, and the numbers |
 | `seal.py` | the sealed test of version 1 |
 | `v2.py` | version 2: ten factors, the choice, the new stocks, the test |
+| `v3.py` | version 3: the votes, the limits and the simulation |
+| `v3_open.py` | the stocks of 2007 to 2013, the seal, the one test and the luck test |
 | `values.py` | the measured value behind each vote |
 | `analysis.py` | costs, turnover, volatility, limits, and why a buy vote did not buy |
-| `audit.py` | the known weak points in numbers |
+| `audit.py` | the known weak points of version 2 in numbers |
 | `extra.py` | volume and market regime, tested alone |
-| `chart.py` | the chart in `BACKTEST.md` |
-| `report.py` | runs all tests and writes `BACKTEST.md` and `BACKTEST.json` |
-| `page.py` | writes the data of the demo page and `trades_v2.csv` |
+| `chart.py` | the charts in `BACKTEST.md` |
+| `report.py`, `report_v3.py` | run all comparisons and write `BACKTEST.md` |
+| `page.py` | writes the data of the demo page, `trades_v2.csv` and `trades_v3.csv` |
 | `__main__.py` | the commands |
 | `web/` | the demo page: plain HTML, CSS and JavaScript, one file in `web/js` for each page |
 

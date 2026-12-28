@@ -251,6 +251,22 @@ def result_row(first: str, name: str, equity: pd.Series, invested: float | None)
     ]
 
 
+def buys_at_the_next_open() -> int:
+    """The number of buys. Each one must be at the open of the trading day after the decision."""
+    count = 0
+    for lab in labs():
+        opens, days = lab.market.open, lab.market.close.index
+        for trade in lab.test().trades:
+            next_day = days[days.get_loc(trade["signal"]) + 1]
+            if (trade["bought"], trade["buy_price"]) != (
+                next_day,
+                opens.at[next_day, trade["stock"]],
+            ):
+                raise RuntimeError(f"Not at the next open: {trade}")
+            count += 1
+    return count
+
+
 def main_text() -> list[str]:
     result = saved()
     rows = []
@@ -293,6 +309,8 @@ def main_text() -> list[str]:
         "",
         "- **Only companies that still exist are in the test.** Banks such as Lehman Brothers and "
         "Washington Mutual are missing. So 2008 looks better than it was, for all rows.",
+        f"- All {buys_at_the_next_open()} buys happened at the open of the trading day after the "
+        "decision. The report stops if one did not.",
         "- We and the AI know that 2008 was a crash. A trend factor and loss limits usually look "
         "good in a crash.",
         "- The three groups have the same years, so they are not three separate proofs. The "
@@ -384,9 +402,13 @@ def limits() -> list[dict]:
         for lab, share in zip(labs(), shares, strict=True)
     ]
     halves = [f"started {n} times" for n in acted("half size starts")]
+    losses = [
+        f"{text}; the stop acted {group['sold_by']['stop']} times"
+        for text, group in zip(met("worst_trade", 0.01, 2), saved()["test"], strict=True)
+    ]
     rows = [
         ["Profit in one month: 1%", *profit],
-        ["Loss on one trade: 1% of the account, with costs", *met("worst_trade", 0.01, 2)],
+        ["Loss on one trade: 1% of the account, with costs", *losses],
         ["One stock: 10% at a buy, back to 10% above 12%", *stocks],
         ["One sector: 25% at a buy, back to 25% above 30%", *sectors],
         ["Loss in one month: no new buys after 5%", *months],

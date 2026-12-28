@@ -156,11 +156,12 @@ def between(values: list[float], digits: int = 1) -> str:
 
 
 def comparison_rows(result: dict, groups: list[Group]) -> list[list[str]]:
-    """Version 2 against buy and hold, and against buy and hold with the same money in stocks."""
+    """Version 2, buy and hold, buy and hold with the same money in stocks, and version 1."""
     names = {
         "**Version 2**": ("v2", "v2"),
         "Buy and hold": ("hold", "hold"),
         "Same money*": ("hold_same_share", "same"),
+        "Version 1": ("v1", "v1"),
     }
     rows = []
     for saved, group in zip(result["new_2023_2026"], groups, strict=True):
@@ -176,7 +177,9 @@ def comparison_rows(result: dict, groups: list[Group]) -> list[list[str]]:
                     f"{-n['worst_month']:.1%}",
                     f"{n['sharpe']:.2f}",
                     f"{group.winners[curve]:.0%}",
-                    "100%" if key == "hold" else f"{saved['v2']['invested']:.0%}",
+                    "100%"
+                    if key == "hold"
+                    else f"{n.get('invested', saved['v2']['invested']):.0%}",
                 ]
             )
     return rows
@@ -425,6 +428,17 @@ def friction_text(groups: list[Group]) -> list[str]:
         for day, text in group.result.events
     ]
     lines += table(["Group", "Day", "Limit"], events)
+    for group in groups:
+        fall = 1 - group.result.equity / group.result.equity.cummax()
+        for day, text in group.result.events:
+            if "total" in text:
+                lines += [
+                    "",
+                    f"**The total limit is not a floor.** In group {group.number}, the drop was "
+                    f"{fall[day]:.1%} at the close of {day:%Y-%m-%d}. The system sold all, waited, "
+                    f"bought again, and reached the worst drop of {fall.max():.1%} on "
+                    f"{fall.idxmax():%Y-%m-%d}.",
+                ]
     lines += ["", "**Stops.** A stop is far away, so it acts only after a large fall:", ""]
     stops = [
         [
@@ -442,6 +456,33 @@ def friction_text(groups: list[Group]) -> list[str]:
     return lines + table(head, stops)
 
 
+def version1_comparisons(result: dict) -> list[str]:
+    """Version 1 against buy and hold, the luck test, and each other version that we tried."""
+
+    def row(name: str, n: dict) -> list[str]:
+        return [name, f"{n['yearly']:.1%}", f"{-n['drawdown']:.1%}", f"{n['sharpe']:.2f}"]
+
+    names = {"**Version 1**": "main", "Buy and hold": "hold", "Same money": "hold_same_share"}
+    rows = [row(name, result[key]) for name, key in names.items()]
+    rows += [row(f"Cost of {cost} on each side", n) for cost, n in result["costs"].items()]
+    rows += [row(f"Design {name}", n) for name, n in result["designs"].items()]
+    rows += [row(f"Buy and sell at {name}", n) for name, n in result["versions"].items()]
+    luck = {"all_five": "All five", "all_five_drop": "All five, worst drop"}
+    found = [
+        [luck.get(name, name.capitalize()), f"{share:.0%}"]
+        for name, share in result["shuffle"].items()
+    ]
+    return [
+        *table(["", "Profit per year", "Worst drop", "Sharpe"], rows),
+        "",
+        "**Luck test.** The share of 500 runs with votes on random dates that version 1 beats in "
+        "Sharpe. The last one is for the worst drop. Proof needs 95%.",
+        "",
+        *table([name for name, _ in found], [[share for _, share in found]]),
+        "",
+    ]
+
+
 def version1_text(periods: dict) -> list[str]:
     """Profit by year and month, win rate, worst drop, and the results against the targets."""
     lines = [
@@ -452,7 +493,7 @@ def version1_text(periods: dict) -> list[str]:
     ]
     for title, result in periods.items():
         main = result["main"]
-        lines += ["", f"## {title}", ""]
+        lines += ["", f"## {title}", "", *version1_comparisons(result)]
         lines += table(["Target or limit", "Rule", "Result", ""], target_rows(result))
         lines += [
             "",
