@@ -136,6 +136,10 @@ export function overview(data, version, openDecision) {
     ]),
   );
   groupTable(v3);
+  const { stocks, size, invested } = v3.held_2009;
+  byId("yearsNote").textContent =
+    `Version 3 missed the recovery of 2009. It held about ${stocks.toFixed(0)} stocks each day, but a new position was only ` +
+    `${percent(size, 0)} of the account, because prices moved a lot. Only ${percent(invested, 0)} of the money was in stocks (average of the three groups).`;
   choice(
     byId("group"),
     v3.groups.map((_, i) => `Group ${i + 1}`),

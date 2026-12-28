@@ -279,6 +279,7 @@ def version3() -> dict:
             name: curve_numbers(report_v3.together(name)) for name in ("v3", "v2_rules", "hold")
         },
         "predictions": report_v3.predictions(),
+        "held_2009": report_v3.holdings()["2009"],
         "limits": report_v3.limits(),
         "limits_off": report_v3.limits_off(),
         "factors": [

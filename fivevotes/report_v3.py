@@ -188,8 +188,8 @@ def no_buys(lab: Lab3) -> dict[str, dict[int, str]]:
 
 # ---- Text for BACKTEST.md ----
 
-# For each factor: why we chose it, and one source. We opened the page with the summary of each
-# source, and not the full paper. We looked for the sources after the factors were chosen.
+# For each factor: why we chose it, and one source. We read the summary of each paper, and not the
+# full paper. We looked for the sources after the factors were chosen.
 SOURCES = {
     "trend": (
         "Stay out of long falls",
@@ -267,6 +267,35 @@ def buys_at_the_next_open() -> int:
     return count
 
 
+def holdings() -> dict[str, dict[str, float]]:
+    """For each year: stocks held, size of a buy and money in stocks, average of the groups."""
+    found: dict[str, list[dict]] = {}
+    for lab in labs():
+        result = lab.test()
+        count = (held_values(lab, result) > 0).sum(axis=1)
+        buys = pd.Series(
+            [trade["account"] / trade["result"] for trade in result.trades],
+            [trade["bought"] for trade in result.trades],
+        )
+        for year in saved()["test"][0]["years"]:
+            row = {
+                "stocks": count[count.index.year == int(year)].mean(),
+                "size": buys[buys.index.year == int(year)].mean(),
+                "invested": result.invested[result.invested.index.year == int(year)].mean(),
+            }
+            found.setdefault(year, []).append(row)
+    return {
+        year: {key: float(np.mean([row[key] for row in rows])) for key in rows[0]}
+        for year, rows in found.items()
+    }
+
+
+def span(name: str, year: str) -> str:
+    """The lowest and the highest result of the three groups in one year."""
+    found = [year_changes(curves(g)[name])[year] for g in range(3)]
+    return f"{min(found):.0%} to {max(found):.0%}"
+
+
 def main_text() -> list[str]:
     result = saved()
     rows = []
@@ -280,6 +309,7 @@ def main_text() -> list[str]:
     head += ["Fall in the crash**", "Sharpe", "In stocks"]
     beaten = result["random"]["together"]["sharpe"]
     ours, old, hold = (curve_numbers(together(name)) for name in ("v3", "v2_rules", "hold"))
+    before, crash = (holdings()[year] for year in ("2007", "2009"))
     return [
         "## Main result: version 3, tested one time on 2007 to 2013",
         "",
@@ -299,6 +329,13 @@ def main_text() -> list[str]:
         f"**What we got, and what it cost.** With equal money in the three groups, version 3 fell "
         f"{-ours['drawdown']:.0%} at worst, and buy and hold fell {-hold['drawdown']:.0%}. But it "
         f"made {ours['yearly']:.1%} per year, and buy and hold made {hold['yearly']:.1%}.",
+        "",
+        f"**It missed the recovery.** In 2009, buy and hold made {span('hold', '2009')}, and "
+        f"version 3 made {span('v3', '2009')}. It held about {crash['stocks']:.0f} stocks on each "
+        f"day of 2009, but a new position was only {crash['size']:.0%} of the account "
+        f"({before['size']:.0%} in 2007). Prices moved a lot, so a fixed risk of 1% gave small "
+        f"positions, and half size made them smaller still. Only {crash['invested']:.0%} of the "
+        "money was in stocks.",
         "",
         "**The new limits of version 3 did not make a better system.** The same five factors with "
         f"the rules of version 2 made more profit ({old['yearly']:.1%} per year) and had a better "
@@ -511,9 +548,21 @@ def factors_text() -> list[str]:
         f"than the others in each year from {bad[0]} to {bad[-1]}, in all three groups. So the "
         "factor with the most famous source was our worst one in this test.",
         "",
+        "**Later studies are less positive for three of these factors.**",
+        "",
+        "- *Trend:* the best simple rule on the Dow Jones index did not repeat its result in the "
+        "next ten years ([Sullivan, Timmermann and White, 1998]("
+        "https://www.fmg.ac.uk/sites/default/files/2020-11/dp303.pdf)).",
+        "- *Strength:* it can lose a lot after a market fall, when prices move a lot and the "
+        "market recovers ([Daniel and Moskowitz, 2016](https://www.nber.org/papers/w20439)). Our "
+        f"test years look the same: the score was negative from {bad[0]} to {bad[-1]}.",
+        "- *Calm:* less risk when prices move a lot did not give a better result in general "
+        "([Cederburg, O'Doherty, Wang and Yan, 2020]("
+        "https://www.lehigh.edu/~xuy219/research/COWY.pdf)).",
+        "",
         "**About the sources.** We looked for them on 28 December, after we chose the factors. So "
-        "they explain the ideas, but they were not the reason for our choice. We opened the page "
-        "with the summary of each paper, and not the full paper. Their rules are not the same as "
+        "they explain the ideas, but they were not the reason for our choice. We read the "
+        "summary of each paper, and not the full paper. Their rules are not the same as "
         "ours.",
         "",
         "**Where our own factor came from.** The AI assistant proposed the filing heartbeat in its "
@@ -571,7 +620,22 @@ def years_text() -> list[str]:
         "days on average"
         for g, n in enumerate(trades, 1)
     )
-    return [*lines, *_table(["Group", "", *years], rows), "", counts[0].upper() + counts[1:] + "."]
+    held = holdings()
+    average = [
+        ["Stocks held at a close", *(f"{held[year]['stocks']:.1f}" for year in years)],
+        ["Size of a new position", *(f"{held[year]['size']:.1%}" for year in years)],
+        ["Money in stocks", *(f"{held[year]['invested']:.0%}" for year in years)],
+    ]
+    return [
+        *lines,
+        *_table(["Group", "", *years], rows),
+        "",
+        "**What version 3 held,** as an average of the three groups:",
+        "",
+        *_table(["", *years], average),
+        "",
+        counts[0].upper() + counts[1:] + ".",
+    ]
 
 
 def no_buys_text() -> list[str]:

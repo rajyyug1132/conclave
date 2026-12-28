@@ -42,7 +42,7 @@ We made three versions. Version 3 is the last one. We froze its rules, pushed th
 
 **What went wrong**
 
-- **It made less profit than buy and hold** in all three groups.
+- **It made less profit than buy and hold** in all three groups. It missed the recovery: in 2009, buy and hold made 20% to 43%, and version 3 made 2% to 4%. It held about 8 stocks each day, but a new position was only 2% of the account, because prices moved a lot and the size was cut in half.
 - **The new limits did not make a better system.** The same factors with the rules of version 2 made more profit and had a better Sharpe in all three groups. We do not go back to those rules, because we would choose with knowledge of the answer.
 - **No factor helped in all three groups.** Strength made the result worse in all three.
 - **Only companies that still exist are in the test.** Lehman Brothers and Washington Mutual, for example, are missing. So 2008 looks better than it was, for all rows.
@@ -116,7 +116,7 @@ At most 12 stocks. No borrowing and no short selling. Each buy and each sell cos
 - **No future data.** A test cuts the data at random days, and the votes must stay the same. All 867 buys of version 3 and all 509 buys of version 2 happened at the open of the trading day after the decision, and the report stops if one did not.
 - **A second simulator.** `tests/second_simulator.py` is written only from the text of `V3_PLAN.md`. It gives the same account value on each day.
 - **The log.** `runs.log` has the backtest runs that we used to build, choose and report versions 1 and 2. It does not have the scores of single factors (`v2-factors` prints them), the shuffled runs, the runs that only draw the page, repeats in a clean copy, and version 3.
-- **Small changes between downloads.** Yahoo rounds the prices a little differently each time. In one repeat, the first period of version 1 moved from 7.8% to 7.7% per year. The groups of versions 2 and 3 stayed the same.
+- **Small changes between downloads.** Yahoo rounds the prices a little differently each time (at most 0.00015% in our two downloads for version 3). That can change one vote when two stocks are almost equal. In our repeat, one strength vote changed on 7 June 2012 (SSP). One sale did not happen, and some later trades of group 2 changed: 295 trades and not 296, a Sharpe of 0.43 and not 0.44, and the same profit of 2.9% per year. Both pass lines had the same result. The groups of version 2 stayed the same. In version 1, the first period moved from 7.8% to 7.7% per year, and the rejected design "votes decide sales" from 7.5% to 6.7%.
 
 ## Run it
 
@@ -124,10 +124,10 @@ Python 3.12 or newer. We used 3.13.
 
 ```bash
 pip install -r requirements.txt
-python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 20 minutes)
+python -m fivevotes all                      # everything: download, sealed tests again, reports, tests (about 17 minutes)
 ```
 
-`all` writes the reports again with new downloads. It downloads about 240 stocks, and shows nothing for some minutes.
+`all` writes the reports again with new downloads. It downloads about 240 stocks, and shows nothing for some minutes. A few numbers can change in the last digit (see "Small changes between downloads" above).
 
 Or one step at a time:
 

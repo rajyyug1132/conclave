@@ -35,6 +35,8 @@ We made three versions. Version 3 is the last one, and its test is the main resu
 
 **What we got, and what it cost.** With equal money in the three groups, version 3 fell 15% at worst, and buy and hold fell 56%. But it made 4.1% per year, and buy and hold made 8.4%.
 
+**It missed the recovery.** In 2009, buy and hold made 20% to 43%, and version 3 made 2% to 4%. It held about 8 stocks on each day of 2009, but a new position was only 2% of the account (7% in 2007). Prices moved a lot, so a fixed risk of 1% gave small positions, and half size made them smaller still. Only 14% of the money was in stocks.
+
 **The new limits of version 3 did not make a better system.** The same five factors with the rules of version 2 made more profit (6.1% per year) and had a better Sharpe (0.69 against 0.57) in all three groups. The new limits made the worst drop smaller. Without them, it was above 20% in group 2.
 
 **Read this test with care.**
@@ -102,7 +104,13 @@ We switch off one limit and keep the others. Each cell shows the profit per year
 
 **Helped in all three groups: none. No factor has proof here.** Strength made the result worse in all three groups. Stocks with a high strength vote had a worse next month than the others in each year from 2008 to 2011, in all three groups. So the factor with the most famous source was our worst one in this test.
 
-**About the sources.** We looked for them on 28 December, after we chose the factors. So they explain the ideas, but they were not the reason for our choice. We opened the page with the summary of each paper, and not the full paper. Their rules are not the same as ours.
+**Later studies are less positive for three of these factors.**
+
+- *Trend:* the best simple rule on the Dow Jones index did not repeat its result in the next ten years ([Sullivan, Timmermann and White, 1998](https://www.fmg.ac.uk/sites/default/files/2020-11/dp303.pdf)).
+- *Strength:* it can lose a lot after a market fall, when prices move a lot and the market recovers ([Daniel and Moskowitz, 2016](https://www.nber.org/papers/w20439)). Our test years look the same: the score was negative from 2008 to 2011.
+- *Calm:* less risk when prices move a lot did not give a better result in general ([Cederburg, O'Doherty, Wang and Yan, 2020](https://www.lehigh.edu/~xuy219/research/COWY.pdf)).
+
+**About the sources.** We looked for them on 28 December, after we chose the factors. So they explain the ideas, but they were not the reason for our choice. We read the summary of each paper, and not the full paper. Their rules are not the same as ours.
 
 **Where our own factor came from.** The AI assistant proposed the filing heartbeat in its first plan on 27 December 2026, and named no source. On the same evening, it had read notes about StockRAG, an earlier project of Yyug that works with SEC reports. That is probably the origin, but we cannot prove it. **The idea is not new:** one day later, we found that Zhao had published a close idea in 2017. That paper compares companies by how often they file. Our factor compares a company with its own normal rate, and it leaves out planned reports.
 
@@ -131,6 +139,14 @@ We moved all five votes of all stocks together, to all 1642 possible dates. The 
 | 3 | **Version 3** | 2.2% | -8.5% | 3.9% | 10.6% | -1.7% | 5.0% | 24.4% |
 | 3 | Version 3 without half size | 2.2% | -8.5% | 8.2% | 15.3% | -2.1% | 9.4% | 26.4% |
 | 3 | Buy and hold | -4.5% | -25.9% | 20.4% | 18.8% | 10.0% | 14.8% | 32.9% |
+
+**What version 3 held,** as an average of the three groups:
+
+|  | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Stocks held at a close | 8.8 | 4.3 | 8.1 | 10.8 | 7.9 | 11.6 | 11.6 |
+| Size of a new position | 6.7% | 3.8% | 1.8% | 4.1% | 5.4% | 4.5% | 6.9% |
+| Money in stocks | 59% | 19% | 14% | 39% | 42% | 48% | 74% |
 
 Group 1: 288 trades, 56% with a profit, 81 days on average; group 2: 296 trades, 53% with a profit, 78 days on average; group 3: 283 trades, 53% with a profit, 80 days on average.
 
