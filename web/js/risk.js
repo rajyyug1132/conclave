@@ -1,4 +1,4 @@
-// Risk on the first page: the limits, and the price of lower risk.
+// Risk of version 2: the limits, and the price of lower risk.
 import { byId, capital, percent } from "./format.js";
 
 const whole = (value) => percent(value, 0);
@@ -33,11 +33,11 @@ export function riskLimits(limits, result, reached) {
     ],
   ];
   const head = "<tr><th>Rule</th><th>Limit</th><th>Worst in test</th><th>Action</th></tr>";
-  byId("limits").innerHTML =
+  byId("limits2").innerHTML =
     head + rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("");
   const events = reached.events.map(([day, text]) => `<li><span>${day}</span>${capital(text)}</li>`);
-  byId("events").innerHTML = events.join("") || "<li>No monthly or total limit acted in this group.</li>";
-  byId("limitsNote").textContent =
+  byId("events2").innerHTML = events.join("") || "<li>No monthly or total limit acted in this group.</li>";
+  byId("limitsNote2").textContent =
     "Percentages are of the account. The system acts after a limit is reached, so a loss can go past it. The month limit does not sell. After a sale of all stocks, the total limit starts again from the new value. We never borrow, and we never sell short.";
 }
 

@@ -146,6 +146,53 @@ This is not a test. We made version 3 with knowledge of these years.
 | 2014 to 2022 | 2 | 2.2% | 15.8% | 0.29 |
 | 2014 to 2022 | 3 | 4.3% | 13.7% | 0.48 |
 
+## Version 3: other costs
+
+Cost and slippage for each buy and each sell. In a crash, the real cost can be higher than 0.1%. Profit per year, and the Sharpe.
+
+| Cost on each side | Group 1 | Group 2 | Group 3 |
+| --- | --- | --- | --- |
+| 0.05% | 4.8% (0.61) | 3.1% (0.45) | 4.9% (0.59) |
+| 0.10% (our rule) | 4.5% (0.58) | 2.9% (0.44) | 4.7% (0.57) |
+| 0.20% | 4.0% (0.53) | 2.5% (0.39) | 4.1% (0.52) |
+| 0.50% | 2.5% (0.38) | 0.6% (0.12) | 2.4% (0.34) |
+
+## Version 3: buy votes that did not buy
+
+One stock on one day is one case. The system does not save the reason, so the report finds it again from the trades and the limits, and it stops if one case has no reason.
+
+| Reason | Group 1 | Group 2 | Group 3 |
+| --- | --- | --- | --- |
+| The loss limit of the month stopped all new buys. | 63 | 52 | 24 |
+| The system was out of the market after the total loss limit. | 0 | 0 | 0 |
+| All 12 places were in use, or went to stocks with more votes. | 2423 | 2397 | 2085 |
+| The sector already had almost 25% of the account. | 0 | 0 | 28 |
+| The price moves so much that the position was too small: at most 1% of the account. | 19 | 17 | 42 |
+| The test ended on this day. | 9 | 10 | 7 |
+
+## Version 3: when the limits acted
+
+**Group 1**
+
+- No new buys until the end of the month, from: 2008-01-18, 2011-06-15, 2011-08-05, 2012-05-17
+- Half size: 2008-06-26 to 2009-12-23, 2009-12-29 to 2010-01-04, 2010-01-22 to 2010-03-05, 2010-05-07 to 2010-05-10, 2010-05-20 to 2010-05-27, 2010-06-01 to 2010-06-02, 2010-06-04 to 2010-06-16, 2010-06-22 to 2010-09-16, 2011-08-04 to 2012-02-28, 2012-03-05 to 2012-03-08, 2012-05-09 to 2012-07-19, 2012-07-24 to 2012-07-26, 2012-11-14 to 2012-11-16
+- Stops, with the loss of the account: EFX 2007-03-05 (-0.31%), MCO 2007-03-13 (-1.00%), NI 2007-05-30 (-0.99%), NBR 2007-08-06 (-1.00%), WHR 2007-08-09 (-1.00%), TXT 2007-08-10 (-1.00%), BMY 2007-08-16 (-1.00%), TXT 2008-01-22 (-1.09%), PFG 2008-01-23 (-1.00%), TEX 2008-06-26 (-1.00%), OMC 2008-07-07 (-1.03%), NBR 2008-08-04 (-0.50%), AAPL 2008-09-18 (-0.50%), SNA 2008-10-10 (-1.00%), MCO 2010-05-10 (-1.00%), NOC 2010-05-21 (-1.03%), NVDA 2011-07-14 (-1.00%), SNA 2011-08-03 (-1.00%), NBR 2011-08-05 (-1.00%), EMN 2011-08-08 (-1.00%), IP 2011-08-09 (-1.00%), CL 2011-08-09 (-0.95%), MS 2012-05-16 (-1.00%), ADSK 2012-05-18 (-1.00%), EFX 2013-02-26 (-1.00%), GIS 2013-09-30 (-0.90%)
+- Sell all: never. Sell a part of a stock or a sector: never.
+
+**Group 2**
+
+- No new buys until the end of the month, from: 2011-06-10, 2011-08-08
+- Half size: 2008-01-22 to 2008-01-24, 2008-01-25 to 2008-02-01, 2008-02-04 to 2008-05-15, 2008-05-21 to 2008-05-22, 2008-05-23 to 2008-05-29, 2008-06-02 to 2008-06-04, 2008-06-06 to 2010-04-06, 2010-04-07 to 2010-04-08, 2010-05-06 to 2010-05-10, 2010-05-14 to 2010-09-08, 2011-08-04 to 2012-03-26, 2012-03-28 to 2012-04-02, 2012-04-04 to 2012-04-17, 2012-04-18 to 2012-04-26, 2012-05-03 to 2012-09-06, 2012-10-24 to 2013-01-18
+- Stops, with the loss of the account: GT 2007-07-26 (-1.00%), SSP 2008-07-01 (-0.50%), DOV 2008-09-18 (-1.00%), HAS 2008-10-10 (-0.50%), LNC 2011-06-10 (-1.00%), ECL 2011-07-29 (-1.00%), TSN 2011-08-04 (-1.00%), QCOM 2011-08-08 (-1.00%), GT 2011-08-08 (-1.00%), ADP 2011-08-08 (-1.00%), BIIB 2011-08-09 (-1.00%), LNC 2012-06-04 (-1.00%), ADM 2012-07-16 (-0.50%), VRSN 2012-10-26 (-0.71%), MBI 2012-11-13 (-1.00%), SSP 2013-02-26 (-0.51%), TGT 2013-08-22 (-0.88%), SSP 2013-11-08 (-1.00%)
+- Sell all: never. Sell a part of a stock or a sector: never.
+
+**Group 3**
+
+- No new buys until the end of the month, from: 2010-05-20, 2011-08-04, 2012-05-18
+- Half size: 2008-09-17 to 2008-09-18, 2008-09-22 to 2009-12-14, 2009-12-17 to 2009-12-21, 2009-12-23 to 2009-12-24, 2009-12-31 to 2010-01-04, 2010-01-22 to 2010-01-27, 2010-01-28 to 2010-02-01, 2010-02-04 to 2010-02-16, 2010-07-06 to 2010-07-07, 2011-08-08 to 2011-11-07, 2011-11-21 to 2011-11-30, 2011-12-06 to 2011-12-07, 2011-12-08 to 2011-12-20, 2012-01-05 to 2012-01-10, 2012-01-27 to 2012-02-01, 2012-05-14 to 2012-08-03
+- Stops, with the loss of the account: SWK 2007-08-01 (-1.00%), AZO 2007-08-03 (-1.00%), KR 2007-08-08 (-1.00%), LMT 2008-10-10 (-1.00%), CNP 2010-05-06 (-1.00%), DRI 2010-05-25 (-1.00%), LMT 2011-08-04 (-1.00%), DTE 2011-08-08 (-0.96%), VNO 2011-08-08 (-1.00%), AZO 2011-08-08 (-1.00%), BEN 2011-08-08 (-1.00%), SWK 2012-05-17 (-1.00%), AEP 2013-06-03 (-0.95%), SWK 2013-10-16 (-1.05%)
+- Sell all: never. Sell a part of a stock or a sector: never.
+
 ## Version 3: which stocks are in the test, and which are missing
 
 The S&P 500 had 500 members on 2006-12-27. We could not find an SEC id of today for 188 of them: most of these companies were bought, failed or changed their ticker. 87 were in our older groups. From the other 225 names, we drew 115 until 87 passed.
@@ -209,7 +256,7 @@ These 28 drawn names did not pass:
 
 **What this does not mean.** Version 2 has a better Sharpe than buy and hold in 0 of 3 groups, so it did not pay better for the risk that it took. Buy and hold with the same money in stocks had a smaller worst month in all three groups. So the smaller falls come mainly from small positions. We have no proof of good timing: if we move all votes together to other dates, version 2 has a smaller worst drop than 85%, 72% and 2% of the runs. Proof needs 95%.
 
-**All three groups together,** with equal money in each: version 2 made 9.4% per year with a worst drop of 8.8%. Buy and hold made 19.7% with 18.7%.
+**All three groups together,** with equal money in each: version 2 made 9.4% per year with a worst drop of 8.8% and a Sharpe of 1.05. Buy and hold made 19.7% with 18.7% and 1.20.
 
 **Read the numbers with care.** The Sharpe uses a risk-free rate of 0, and cash earns nothing. All stocks still existed in December 2026, so failed companies are missing. In group 3, two trades (WDC and STX) made 92% of the profit. The three groups have the same years, so they are not three separate proofs. [ASSUMPTIONS.md](ASSUMPTIONS.md) has all known weak points.
 

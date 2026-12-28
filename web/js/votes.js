@@ -30,16 +30,29 @@ export function unpack(text, day) {
   return [...votes, Number(text[day * 2 + 1]) - 1];
 }
 
-// One object for each version, with the same shape.
+// One object for each version, with the same shape. start is the first decision that the page shows.
 export function versions(data) {
-  const { open_page: first, sealed_page: sealed, v2_page: second } = data;
+  const { open_page: first, sealed_page: sealed, v2_page: second, v3: third } = data;
   const joined = Object.fromEntries(
     Object.keys(first.votes).map((s) => [s, first.votes[s] + sealed.votes[s]]),
   );
   return [
     {
+      name: "Version 3",
+      number: 3,
+      start: { stock: "GIS", date: "2008-10-10" },
+      factors: third.names,
+      buy: third.buy,
+      sell: third.sell,
+      days: third.all_days,
+      votes: third.votes,
+      trades: third.trades,
+      noBuy: (stock, day) => third.no_buy_reasons[third.no_buys[stock][day]],
+    },
+    {
       name: "Version 2",
       number: 2,
+      start: { stock: "COF", date: "2026-12-11" },
       factors: second.names,
       buy: second.buy,
       sell: second.sell,
@@ -54,6 +67,7 @@ export function versions(data) {
     {
       name: "Version 1",
       number: 1,
+      start: { stock: "BA", date: "2020-02-28" },
       factors: data.names,
       buy: data.buy,
       sell: data.sell,

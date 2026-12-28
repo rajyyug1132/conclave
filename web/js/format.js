@@ -5,7 +5,14 @@ export const signed = (value) => (value > 0 ? `+${value}` : `${value}`);
 export const sum = (values) => values.reduce((a, b) => a + b, 0);
 export const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
-export const COLORS = { v2: "var(--mint)", v1: "var(--steel)", hold: "var(--brass)" };
+// The version that a page shows is mint, and the older one is steel.
+export const COLORS = {
+  v3: "var(--mint)",
+  v2: "var(--mint)",
+  v2_rules: "var(--steel)",
+  v1: "var(--steel)",
+  hold: "var(--brass)",
+};
 const VOTE_COLORS = { 1: "#6fe3b0", 0: "#7d9488", "-1": "#ff8b78" };
 const MARKS = { 1: ["yes", "M4 12l5 5L20 6"], 0: ["zero", "M5 12h14"], "-1": ["no", "M6 6l12 12M18 6L6 18"] };
 

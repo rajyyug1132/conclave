@@ -219,8 +219,9 @@ def summary_text(result: dict, groups: list[Group]) -> list[str]:
         f"{drops[0]}, {drops[1]} and {drops[2]} of the runs. Proof needs 95%.",
         "",
         "**All three groups together,** with equal money in each: version 2 made "
-        f"{ours['yearly']:.1%} per year with a worst drop of {-ours['drawdown']:.1%}. Buy and hold "
-        f"made {theirs['yearly']:.1%} with {-theirs['drawdown']:.1%}.",
+        f"{ours['yearly']:.1%} per year with a worst drop of {-ours['drawdown']:.1%} and a Sharpe "
+        f"of {ours['sharpe']:.2f}. Buy and hold made {theirs['yearly']:.1%} with "
+        f"{-theirs['drawdown']:.1%} and {theirs['sharpe']:.2f}.",
         "",
         "**Read the numbers with care.** The Sharpe uses a risk-free rate of 0, and cash earns "
         "nothing. All stocks still existed in December 2026, so failed companies are missing. In "

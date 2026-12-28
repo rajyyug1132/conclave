@@ -4,6 +4,7 @@ Everything here is calculated after the one test. Nothing changes a rule.
 """
 
 import json
+from collections import Counter
 from functools import cache
 
 import numpy as np
@@ -551,6 +552,69 @@ def years_text() -> list[str]:
     return [*lines, *_table(["Group", "", *years], rows), "", counts[0].upper() + counts[1:] + "."]
 
 
+def no_buys_text() -> list[str]:
+    """How often a stock with a buy vote was not bought, and why."""
+    counts = [Counter(x for days in no_buys(lab).values() for x in days.values()) for lab in labs()]
+    rows = [[text, *(str(count[x]) for count in counts)] for x, text in NO_BUY.items()]
+    return [
+        "",
+        "## Version 3: buy votes that did not buy",
+        "",
+        "One stock on one day is one case. The system does not save the reason, so the report "
+        "finds it again from the trades and the limits, and it stops if one case has no reason.",
+        "",
+        *_table(["Reason", "Group 1", "Group 2", "Group 3"], rows),
+    ]
+
+
+def events_text() -> list[str]:
+    """Each day when a limit of the account acted."""
+    lines = ["", "## Version 3: when the limits acted", ""]
+    for g, group in enumerate(saved()["test"], 1):
+        months = [day for day, text in group["events"] if "month loss" in text]
+        half, start = [], None
+        for day, text in group["events"]:
+            if "half size starts" in text:
+                start = day
+            elif "half size ends" in text:
+                half.append(f"{start} to {day}")
+                start = None
+        half += [f"{start} until the end"] if start else []
+        stops = [trade for trade in labs()[g - 1].test().trades if trade["why"] == "stop"]
+        shown = ", ".join(f"{t['stock']} {t['sold']:%Y-%m-%d} ({t['account']:.2%})" for t in stops)
+        lines += [
+            f"**Group {g}**",
+            "",
+            f"- No new buys until the end of the month, from: {', '.join(months)}",
+            f"- Half size: {', '.join(half)}",
+            f"- Stops, with the loss of the account: {shown}",
+            "- Sell all: never. Sell a part of a stock or a sector: never.",
+            "",
+        ]
+        if group["v3"]["drawdown"] <= -RULES.total_loss or any(
+            trade["parts"] for trade in labs()[g - 1].test().trades
+        ):
+            raise RuntimeError("A limit acted that this text calls never.")
+    return lines[:-1]
+
+
+def costs_text() -> list[str]:
+    rows = []
+    for cost in (0.0005, 0.001, 0.002, 0.005):
+        results = [numbers(lab.test(cost=cost)) for lab in labs()]
+        name = f"{cost:.2%}{' (our rule)' if cost == RULES.cost else ''}"
+        rows.append([name, *(f"{n['yearly']:.1%} ({n['sharpe']:.2f})" for n in results)])
+    return [
+        "",
+        "## Version 3: other costs",
+        "",
+        "Cost and slippage for each buy and each sell. In a crash, the real cost can be higher "
+        "than 0.1%. Profit per year, and the Sharpe.",
+        "",
+        *_table(["Cost on each side", "Group 1", "Group 2", "Group 3"], rows),
+    ]
+
+
 def stocks_text() -> list[str]:
     result, universe = saved(), json.loads(v3_open.UNIVERSE.read_text())
     reasons = [[name, why] for name, why in result["skipped"].items()]
@@ -590,7 +654,9 @@ def known_text(known: list[tuple[str, int, dict]]) -> list[str]:
 
 def text(known: list[tuple[str, int, dict]]) -> list[str]:
     parts = (main_text, plan_text, targets_text, limits_text, factors_text, luck_text, years_text)
-    return [line for part in parts for line in part()] + known_text(known) + stocks_text()
+    details = (costs_text, no_buys_text, events_text, stocks_text)
+    lines = [line for part in parts for line in part()] + known_text(known)
+    return lines + [line for part in details for line in part()]
 
 
 def panels() -> dict[str, dict[str, pd.Series]]:

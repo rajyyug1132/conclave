@@ -47,14 +47,14 @@ def written(name: str, value: float) -> str:
     if pd.isna(value):
         return "no data"
     match MEASURES[name].kind:
+        case "percent" if abs(value) >= 10:
+            return f"{'+' if value > 0 else '-'}999% or more"
         case "percent":
-            return (
-                f"{value:+.2%}" if abs(value) < 10 else f"{'+' if value > 0 else '-'}999% or more"
-            )
+            return f"{value:+z.2%}"  # z: write -0.00 as +0.00
         case "share":
             return f"{value:.1%}"
         case "number":
-            return f"{value:+.2f}"
+            return f"{value:+z.2f}"
         case "times":
             return f"{value:.2f} times"
     return f"{value:.0f}"

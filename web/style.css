@@ -9,8 +9,8 @@
   --rail: #0d4531;
   --text: #edf4ef;
   --soft: #a3b8ad;
-  --mint: #6fe3b0;     /* version 2, and a vote for */
-  --steel: #93aed0;    /* version 1 */
+  --mint: #6fe3b0;     /* the version that the page shows, and a vote for */
+  --steel: #93aed0;    /* an older version */
   --brass: #e6bd6c;    /* buy and hold */
   --coral: #ff8b78;    /* a loss, and a vote against */
   --radius: 14px;
@@ -52,6 +52,7 @@ main { width: 100%; max-width: 1360px; padding: 28px 28px 20px; }
 .card > h2 { margin-bottom: 14px; }
 .note { margin-top: 14px; font-size: 0.875rem; color: var(--soft); max-width: 68ch; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.stack { display: grid; gap: 16px; align-content: start; grid-template-rows: auto 1fr; }
 .wide-left { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
 .board-split { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
 .thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -74,7 +75,7 @@ select, input[type="date"] { min-height: 40px; padding: 0 12px; border: 1px soli
 .button { background: var(--mint); color: #08291c; }
 .button:hover { background: #8becc2; }
 
-/* Figures at the top of the overview */
+/* Figures at the top of a version */
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--radius); background: var(--rail); }
 .figures div { padding: 18px 20px; }
 .figures div + div { border-left: 1px solid #1c6248; }
@@ -129,16 +130,20 @@ th:last-child, td:last-child { padding-right: 0; }
 
 #verdict { font-size: 1.75rem; font-weight: 650; line-height: 1.2; }
 #verdictNote { margin: 6px 0 14px; color: var(--soft); }
-#limitsNote + h3 { margin-top: 20px; }
-#events { margin-top: 6px; font-size: 0.9375rem; }
-#events li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 0; border-top: 1px solid var(--line); }
-#events span { color: var(--soft); }
+.note + h3 { margin-top: 20px; }
+.events { margin-top: 6px; font-size: 0.9375rem; }
+.events li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 0; border-top: 1px solid var(--line); }
+.events span { color: var(--soft); }
 #ballots { margin-bottom: 18px; }
 #ballots li { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
 #ballots small { display: block; font-size: 0.875rem; color: var(--soft); }
 #ballots .value { margin-top: 3px; color: var(--text); }
 #ballots .value strong { font-weight: 650; }
 #ballots b { font-weight: 650; }
+
+td small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--soft); }
+.missed { color: var(--coral); }
+.words a { text-underline-offset: 3px; }
 
 .trades .pips { justify-content: flex-end; }
 .link { min-height: 32px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 4px; }
@@ -150,7 +155,7 @@ th:last-child, td:last-child { padding-right: 0; }
 #smallBoard button:hover { transform: translateY(-2px); }
 .bar .more { min-height: 40px; margin: 0; }
 .limits td { padding-top: 14px; padding-bottom: 14px; white-space: normal; }
-#limits td:nth-child(3) { font-weight: 650; }
+.worst td:nth-child(3) { font-weight: 650; }
 .words td, .words th { white-space: normal; text-align: left; vertical-align: top; }
 .words td { padding-top: 14px; padding-bottom: 14px; }
 .words td:first-child { font-weight: 600; }
@@ -197,7 +202,7 @@ th:last-child, td:last-child { padding-right: 0; }
 @media (max-width: 760px) {
   body { display: block; padding-bottom: 68px; }
   .rail { position: fixed; z-index: 2; inset: auto 0 0; height: 68px; flex-direction: row; gap: 2px; padding: 6px; }
-  .logo, .fine { display: none; }
+  .logo, .fine, .wide { display: none; }
   .item { flex: 1; flex-direction: column; justify-content: center; gap: 3px; padding: 0; font-size: 0.75rem; }
   main { padding: 20px 14px; }
   h1 { font-size: 1.5rem; }
@@ -220,8 +225,8 @@ th:last-child, td:last-child { padding-right: 0; }
   .limits th:first-child, .limits td:first-child { padding-left: 0; }
   body { background: var(--ground); }
   th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
-  #groups th, #groups td { padding-left: 5px; padding-right: 5px; }
-  #groups th:first-child, #groups td:first-child { padding-left: 0; }
+  .tight th, .tight td { padding-left: 5px; padding-right: 5px; }
+  .tight th:first-child, .tight td:first-child { padding-left: 0; }
   #board { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
   #envelope { min-height: 230px; }
 }

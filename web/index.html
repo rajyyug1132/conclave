@@ -16,8 +16,9 @@
     <a class="item" href="#overview"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 6-8"/></svg><span>Overview</span></a>
     <a class="item" href="#decisions"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Decisions</span></a>
     <a class="item" href="#trades"><svg viewBox="0 0 24 24"><path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/></svg><span>Trades</span></a>
+    <a class="item" href="#version2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M16 3l5 0 0 5"/></svg><span>Version 2</span></a>
     <a class="item" href="#version1"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM8 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg><span>Version 1</span></a>
-    <a class="item" href="#sealed"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg><span>Sealed test</span></a>
+    <a class="item" href="#sealed"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg><span>Sealed<span class="wide"> test</span></span></a>
     <p class="fine">Historical data only. No real money. This is not financial advice.</p>
   </nav>
 
@@ -28,7 +29,7 @@
       <header class="top">
         <div>
           <h1>Five factors vote on each stock: buy, sell or stay out</h1>
-          <p>This is version 2 of the system. We froze its rules, and then tested it one time on 87 US stocks that it had never seen, 2023 to 2026. It fell less than buy and hold, and it also earned less. <span id="together"></span></p>
+          <p>This is version 3. We froze its rules, pushed them to GitHub, and then tested it one time on 87 new US stocks in 2007 to 2013, with the crash of 2008. It limited the losses, but we have no proof that the votes can predict prices. <span id="together"></span></p>
         </div>
         <div class="choice" id="group" role="group" aria-label="Group of new stocks"></div>
       </header>
@@ -41,7 +42,7 @@
         <article class="card">
           <h2>What did the test prove?</h2>
           <ul class="checks" id="checks"></ul>
-          <p class="note">The votes are not proven to predict prices, so we would not trade this system.</p>
+          <p class="note">Only companies that still exist are in this test, so 2008 looks better than it was. We would not trade this system.</p>
         </article>
       </div>
       <div class="split">
@@ -56,34 +57,43 @@
             <a class="more" href="#decisions">Open the vote board</a>
           </div>
           <div id="smallBoard"></div>
-          <p class="note">Mint means more votes for, and red means more votes against. Select a stock to see its reasons.</p>
+          <p class="note" id="smallBoardNote"></p>
         </article>
       </div>
       <div class="split">
         <article class="card">
           <h2>Risk limits</h2>
           <div class="scroll"><table class="limits" id="limits"></table></div>
-          <p class="note" id="limitsNote"></p>
-          <h3>Days when a limit acted</h3>
-          <ul id="events"></ul>
+          <p class="note">A sale because of a limit happens at the next open, so a loss can go past it. We never borrow, and we never sell short.</p>
         </article>
         <article class="card">
-          <h2>The price of lower risk</h2>
-          <div class="scroll"><table class="limits" id="price"></table></div>
-          <p class="note" id="priceNote"></p>
+          <h2>What if one limit is off?</h2>
+          <div class="scroll"><table class="limits" id="limitsOff"></table></div>
+          <p class="note">We calculated this after the test, and we changed no rule. Two limits never acted, so the test says nothing about them. Half size cost profit in groups 1 and 3, and it saved group 2.</p>
         </article>
       </div>
       <div class="split">
         <article class="card">
-          <h2>Profit in each year</h2>
-          <div class="chart" id="years"></div>
+          <h2>Why these factors, and did they help?</h2>
+          <div class="scroll"><table class="words" id="sources"></table></div>
+          <p class="note">"Helped" is the change of the Sharpe in groups 1, 2 and 3. No factor helped in all three. We found the sources after we chose the factors. The AI proposed the heartbeat, and a close idea was already published in 2017.</p>
         </article>
-        <article class="card">
-          <h2>Profit per year in all three groups</h2>
-          <div class="scroll"><table id="groups"></table></div>
-          <p class="note">"Same money" is buy and hold with the same share of the money invested. Version 2 often holds cash.</p>
-        </article>
+        <div class="stack">
+          <article class="card">
+            <h2>What we predicted before the test</h2>
+            <ul class="checks" id="predictions3"></ul>
+          </article>
+          <article class="card">
+            <h2>All three groups</h2>
+            <div class="scroll"><table class="tight" id="groups"></table></div>
+            <p class="note">Profit per year, and the worst drop below it. "Older rules" are the same five factors with the rules of version 2. They made more profit here, and we do not go back to them, because we would choose with knowledge of the answer.</p>
+          </article>
+        </div>
       </div>
+      <article class="card">
+        <h2>Profit in each year</h2>
+        <div class="chart" id="years"></div>
+      </article>
     </section>
 
     <section class="page" id="decisions" hidden>
@@ -137,6 +147,58 @@
         </div>
         <div class="scroll"><table class="trades" id="tradeTable"></table></div>
         <button class="more" id="tradeMore">Show 25 more trades</button>
+      </article>
+    </section>
+
+    <section class="page" id="version2" hidden>
+      <header class="top">
+        <div>
+          <h1>Version 2: tested on 87 new stocks, 2023 to 2026</h1>
+          <p>We froze its rules, and then tested it one time on stocks that it had never seen. It fell less than buy and hold, and it also earned less. It has profit growth from SEC reports in place of the filing heartbeat. <span id="together2"></span></p>
+        </div>
+        <div class="choice" id="group2" role="group" aria-label="Group of new stocks"></div>
+      </header>
+      <dl class="figures" id="figures2"></dl>
+      <div class="split wide-left">
+        <article class="card">
+          <h2>Value of $1.00</h2>
+          <div class="chart tall" id="growth2"></div>
+        </article>
+        <article class="card">
+          <h2>What did the test prove?</h2>
+          <ul class="checks" id="checks2"></ul>
+          <p class="note">The votes are not proven to predict prices, so we would not trade this system.</p>
+        </article>
+      </div>
+      <div class="split">
+        <article class="card">
+          <h2>Risk limits</h2>
+          <div class="scroll"><table class="limits worst" id="limits2"></table></div>
+          <p class="note" id="limitsNote2"></p>
+          <h3>Days when a limit acted</h3>
+          <ul class="events" id="events2"></ul>
+        </article>
+        <article class="card">
+          <h2>The price of lower risk</h2>
+          <div class="scroll"><table class="limits" id="price"></table></div>
+          <p class="note" id="priceNote"></p>
+        </article>
+      </div>
+      <div class="split">
+        <article class="card">
+          <h2>Profit in each year</h2>
+          <div class="chart" id="years2"></div>
+        </article>
+        <article class="card">
+          <h2>Profit per year in all three groups</h2>
+          <div class="scroll"><table class="tight" id="groups2"></table></div>
+          <p class="note">"Same money" is buy and hold with the same share of the money invested. Version 2 often holds cash.</p>
+        </article>
+      </div>
+      <article class="card">
+        <h2>What we did next</h2>
+        <p>In group 3, two stocks of one industry (WDC and STX) grew to 52% of the account and made 92% of the profit. So version 3 has a limit for each stock and each sector, and half size after a 10% loss. It also has our own SEC filing factor again.</p>
+        <a class="button" href="#overview">See version 3</a>
       </article>
     </section>
 
@@ -207,7 +269,7 @@
         <article class="card">
           <h2>What we did next</h2>
           <p>Version 1 joined five factors without a test of each one alone, and a moving stop made most of the sales. For version 2, we tested ten factors alone, kept five by a rule that we wrote first, and let the votes decide the sales. Then we froze it and used 87 new stocks.</p>
-          <a class="button" href="#overview">See version 2</a>
+          <a class="button" href="#version2">See version 2</a>
         </article>
       </div>
     </section>

@@ -1,85 +1,70 @@
-// First page: version 2 on the new stocks.
-import { byId, capital, choice, COLORS, mark, percent, signed } from "./format.js";
-import { barChart, lineChart } from "./charts.js";
-import { START } from "./decisions.js";
-import { priceOfRisk, riskLimits } from "./risk.js";
+// First page: version 3 on the new stocks of 2007 to 2013.
+import { byId, capital, choice, percent, signed } from "./format.js";
+import { checks, figures, growthChart, table, yearChart } from "./panels.js";
 import { ranking, tileStyle } from "./votes.js";
 
-const NAMES = { v2: "Version 2", v1: "Version 1", hold: "Buy and hold" };
+const label = (name) => (name === "heartbeat" ? "Filing heartbeat" : capital(name));
+const change = (value) => `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
 
-function figures(result) {
-  const { v2, hold } = result;
-  const rows = [
-    ["Profit per year", percent(v2.yearly), `Buy and hold ${percent(hold.yearly)}`],
-    ["Worst drop", percent(-v2.drawdown), `Buy and hold ${percent(-hold.drawdown)}`],
-    ["Worst month", percent(-v2.worst_month), `Buy and hold ${percent(-hold.worst_month)}`],
-    ["Sharpe", v2.sharpe.toFixed(2), `Buy and hold ${hold.sharpe.toFixed(2)}`],
-  ];
-  byId("figures").innerHTML = rows
-    .map(([name, value, note]) => `<div><dt>${name}</dt><dd>${value}<small>${note}</small></dd></div>`)
-    .join("");
+function headline({ numbers: { v3, hold }, crash }) {
+  figures("figures", [
+    ["Profit per year", percent(v3.yearly), `Buy and hold ${percent(hold.yearly)}`],
+    ["Worst drop", percent(-v3.drawdown), `Buy and hold ${percent(-hold.drawdown)}`],
+    ["Fall in the crash", percent(crash.v3), `Buy and hold ${percent(crash.hold)}. Oct 2007 to Mar 2009`],
+    ["Sharpe", v3.sharpe.toFixed(2), `Buy and hold ${hold.sharpe.toFixed(2)}`],
+  ]);
 }
 
-function checks(results) {
-  const count = (test) => results.filter(test).length;
-  const luck = results.map((r) => r.beats_random * 100);
-  const smaller = (r) => r.v2.drawdown > r.hold.drawdown && r.v2.worst_month > r.hold.worst_month;
-  const cash = 1 - results.reduce((all, r) => all + r.v2.invested, 0) / results.length;
+function proof({ groups, random }) {
+  const count = (test) => groups.filter(({ numbers: n }) => test(n)).length;
+  const beaten = random.together.sharpe;
+  const safe = count((n) => -n.v3.drawdown < 0.2);
   const rows = [
-    [count((r) => r.v2.yearly > r.v1.yearly), "More profit than version 1"],
     [
-      count(smaller),
-      "Smaller worst drop and worst month than buy and hold",
-      `${count(smaller)} of 3 groups, mainly because about ${percent(cash, 0)} of the money was in cash.`,
+      beaten >= 0.95,
+      `Edge: ${beaten >= 0.95 ? "passed" : "did not pass"}`,
+      `Better Sharpe than ${percent(beaten, 0)} of ${random.runs.toLocaleString("en-US")} runs with the votes moved to other dates. Proof needs 95%.`,
     ],
-    [count((r) => r.v2.yearly > r.hold.yearly), "More profit than buy and hold"],
-    [count((r) => r.v2.sharpe > r.hold.sharpe), "Better Sharpe (profit for the risk) than buy and hold"],
     [
-      count((r) => r.beats_random >= 0.95),
-      "Better than votes on random dates",
-      `It beats ${Math.min(...luck).toFixed(0)}% to ${Math.max(...luck).toFixed(0)}% of 500 random runs. Below 50%, the typical random run was better. Proof needs 95%.`,
+      safe === 3,
+      `Risk: ${safe === 3 ? "passed" : "did not pass"}`,
+      `Worst drop below 20% in ${safe} of 3 groups. We set both lines before the test.`,
     ],
   ];
-  byId("checks").innerHTML = rows
-    .map(
-      ([n, text, note]) =>
-        `<li>${mark(n === 3 ? 1 : -1)}<span>${text}<small>${note || `${n} of 3 groups`}</small></span></li>`,
-    )
-    .join("");
-}
-
-function groupTable(results) {
-  const keys = { v2: "Version 2", v1: "Version 1", hold: "Buy and hold", hold_same_share: "Same money" };
-  const head = `<tr><th>Group</th>${Object.values(keys)
-    .map((name) => `<th>${name}</th>`)
-    .join("")}</tr>`;
-  byId("groups").innerHTML =
-    head +
-    results
-      .map(
-        (r, i) =>
-          `<tr><td>${i + 1}</td>${Object.keys(keys)
-            .map((k) => `<td class="${k === "v2" ? "strong" : ""}">${percent(r[k].yearly)}</td>`)
-            .join("")}</tr>`,
-      )
-      .join("");
+  const compare = [
+    [(n) => n.v3.yearly > n.hold.yearly, "More profit than buy and hold"],
+    [(n) => n.v3.sharpe > n.hold.sharpe, "Better Sharpe (profit for the risk) than buy and hold"],
+    [(n) => n.v3.sharpe > n.v2_rules.sharpe, "Better Sharpe than the rules of version 2"],
+  ];
+  checks("checks", [
+    ...rows,
+    ...compare.map(([test, text]) => [count(test) === 3, text, `${count(test)} of 3 groups`]),
+  ]);
 }
 
 // The five factors, and what gives a vote for or against.
 function factorTable(version, reasons) {
-  const rows = version.factors.map(
-    (name) => `<tr><td>${capital(name)}</td><td>${reasons[name][1]}</td><td>${reasons[name][-1]}</td></tr>`,
+  table(
+    "factors",
+    ["Factor", "+1 if", "-1 if"],
+    version.factors.map((name) => [label(name), reasons[name][1], reasons[name][-1]]),
   );
-  byId("factors").innerHTML = "<tr><th>Factor</th><th>+1 if</th><th>-1 if</th></tr>" + rows.join("");
   byId("factorsNote").textContent =
     `All other cases are 0. Add the five votes. At ${signed(version.buy)} or more, buy at the next open. ` +
     `At ${signed(version.sell)} or less, sell. Each vote has the same weight.`;
 }
 
 function smallBoard(version, openDecision) {
-  const day = version.days.indexOf(START.date);
-  byId("smallBoardTitle").textContent = `Votes on ${START.date}`;
-  byId("smallBoard").innerHTML = ranking(version, day)
+  const { date } = version.start;
+  const day = version.days.indexOf(date);
+  const rows = ranking(version, day);
+  const buys = rows.filter((row) => row.action === "buy").length;
+  const held = rows.filter((row) => row.trade).length;
+  byId("smallBoardTitle").textContent = `Votes on ${date}, in the crash`;
+  byId("smallBoardNote").textContent =
+    `${buys === 1 ? "1 stock" : buys ? `${buys} stocks` : "No stock"} had a buy vote on this day, and the three accounts held ${held} stocks in total. ` +
+    "Mint means more votes for, and red means more votes against. Select a stock to see its reasons.";
+  byId("smallBoard").innerHTML = rows
     .map(
       ({ name, total }) =>
         `<button data-stock="${name}" aria-label="${name}, ${signed(total)} votes" style="${tileStyle(total)}">${name}</button>`,
@@ -91,44 +76,79 @@ function smallBoard(version, openDecision) {
   });
 }
 
+function limitTables({ limits, limits_off: off }, group) {
+  const write = (text) => (text.includes("missed") ? `<span class="missed">${text}</span>` : text);
+  table(
+    "limits",
+    ["Target or limit", "In this group"],
+    limits.map((row) => [row.rule, write(capital(row.groups[group]))]),
+  );
+  table(
+    "limitsOff",
+    ["Off", "Per year", "Worst drop", "Sharpe"],
+    off.map(({ name, groups }) => {
+      const { yearly, drawdown, sharpe } = groups[group];
+      return [name, percent(yearly), percent(-drawdown), sharpe.toFixed(2)];
+    }),
+  );
+}
+
+function sourceTable(factors) {
+  table(
+    "sources",
+    ["Factor", "What one source found", "Helped"],
+    factors.map(({ name, why, found, source, link, helped }) => [
+      `${label(name)}<small>${why}</small>`,
+      `${found}. <a href="${link}">${source}</a>`,
+      helped.map(change).join("<br>"),
+    ]),
+  );
+}
+
+function groupTable({ groups, together }) {
+  const names = { v3: "Version 3", v2_rules: "Older rules", hold: "Buy and hold" };
+  const row = (name, numbers) => [
+    name,
+    ...Object.keys(names).map(
+      (key) => `${percent(numbers[key].yearly)}<small>${percent(-numbers[key].drawdown)}</small>`,
+    ),
+  ];
+  const rows = groups.map((group, i) => row(i + 1, group.numbers));
+  table("groups", ["Group", ...Object.values(names)], [...rows, row("All", together)]);
+}
+
 export function overview(data, version, openDecision) {
-  const results = data.v2.new_2023_2026;
-  const { groups, days, limits, together } = data.v2_page;
-  checks(results);
+  const { v3 } = data;
+  const { together } = v3;
   byId("together").textContent =
-    `All groups together: ${percent(together.v2.yearly)} per year against ${percent(together.hold.yearly)}.`;
-  groupTable(results);
+    `All groups together: ${percent(together.v3.yearly)} per year with a worst drop of ${percent(-together.v3.drawdown)}. ` +
+    `Buy and hold: ${percent(together.hold.yearly)} with ${percent(-together.hold.drawdown)}.`;
+  proof(v3);
   factorTable(version, data.reasons);
   smallBoard(version, openDecision);
+  sourceTable(v3.factors);
+  checks(
+    "predictions3",
+    v3.predictions.map(([text, result, correct]) => [
+      correct,
+      text,
+      `${correct ? "Correct" : "Wrong"}: ${result}`,
+    ]),
+  );
+  groupTable(v3);
   choice(
     byId("group"),
-    groups.map((_, i) => capital(`group ${i + 1}`)),
+    v3.groups.map((_, i) => `Group ${i + 1}`),
     (i) => {
-      figures(results[i]);
-      priceOfRisk(results[i], groups[i]);
-      riskLimits(limits, results[i].v2, groups[i].reached);
-      lineChart(
-        byId("growth"),
-        days,
-        ["hold", "v1", "v2"].map((k) => ({
-          name: NAMES[k],
-          color: COLORS[k],
-          values: groups[i][k],
-          width: k === "v2" ? 3 : 2,
-          fill: k === "v2",
-        })),
-      );
-      const years = Object.keys(groups[i].years.v2);
-      barChart(
-        byId("years"),
-        years,
-        ["v2", "hold"].map((k) => ({
-          name: NAMES[k],
-          color: COLORS[k],
-          values: years.map((y) => groups[i].years[k][y]),
-        })),
-        (v) => percent(v, 0),
-      );
+      const { curves, years } = v3.groups[i];
+      headline(v3.groups[i]);
+      limitTables(v3, i);
+      growthChart("growth", v3.days, curves, {
+        hold: "Buy and hold",
+        v2_rules: "Older rules (version 2)",
+        v3: "Version 3",
+      });
+      yearChart("years", years, { v3: "Version 3", hold: "Buy and hold" });
     },
   );
 }

@@ -1,10 +1,11 @@
-// Load the numbers, build the five pages, and show the page that the address names.
+// Load the numbers, build the six pages, and show the page that the address names.
 import { byId } from "./format.js";
 import { decisions, openDecision } from "./decisions.js";
 import { overview } from "./overview.js";
 import { sealedTest } from "./sealed.js";
 import { tradeList } from "./trades.js";
 import { version1 } from "./version1.js";
+import { version2 } from "./version2.js";
 import { versions } from "./votes.js";
 
 const pages = [...document.querySelectorAll(".page")];
@@ -30,6 +31,7 @@ async function start() {
   overview(data, all[0], openDecision);
   decisions(data, all);
   tradeList(all, openDecision);
+  version2(data);
   version1(data);
   sealedTest(data);
   byId("status").hidden = true;

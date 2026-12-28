@@ -5,7 +5,6 @@ import { loadValues, valueOf } from "./values.js";
 import { decide, isBright, ranking, tileStyle, unpack } from "./votes.js";
 
 const LABELS = { heartbeat: "Filing heartbeat" };
-export const START = { stock: "COF", date: "2026-12-11" };
 let version, reasons, day, stock, selectVersion;
 
 function tile({ name, votes, total, trade }) {
@@ -137,8 +136,8 @@ export function decisions(data, all) {
         .join("");
       byId("day").min = version.days[0];
       byId("day").max = version.days.at(-1);
-      stock = i === 0 ? START.stock : "BA";
-      goTo(i === 0 ? START.date : "2020-02-28");
+      stock = version.start.stock;
+      goTo(version.start.date);
     },
   );
 }

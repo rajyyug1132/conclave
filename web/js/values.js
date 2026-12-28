@@ -9,11 +9,11 @@ export async function loadValues(number) {
   return files[number];
 }
 
+const plus = (v) => (v >= 0 ? "+" : "");
 const FORMATS = {
-  percent: (v) =>
-    Math.abs(v) < 10 ? `${v > 0 ? "+" : ""}${(v * 100).toFixed(2)}%` : `${v > 0 ? "+" : "-"}999% or more`,
+  percent: (v) => (Math.abs(v) < 10 ? `${plus(v)}${(v * 100).toFixed(2)}%` : `${plus(v) || "-"}999% or more`),
   share: (v) => `${(v * 100).toFixed(1)}%`,
-  number: (v) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`,
+  number: (v) => `${plus(v)}${v.toFixed(2)}`,
   times: (v) => `${v.toFixed(2)} times`,
   count: (v) => `${v}`,
 };
