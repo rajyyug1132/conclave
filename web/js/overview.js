@@ -1,9 +1,14 @@
 // First page: version 3 on the new stocks of 2007 to 2013.
-import { byId, capital, choice, percent, signed } from "./format.js";
+import { byId, capital, choice, mark, percent, signed } from "./format.js";
 import { checks, figures, growthChart, table, yearChart } from "./panels.js";
+import { dots } from "./dots.js";
+import { gauge, parts, ruler } from "./rulers.js";
 import { ranking, tileStyle } from "./votes.js";
 
 const label = (name) => (name === "heartbeat" ? "Filing heartbeat" : capital(name));
+const LIME = "var(--lime)";
+const PEACH = "var(--peach)";
+const CORAL = "var(--coral)";
 const change = (value) => `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
 
 function headline({ numbers: { v3, hold }, crash }) {
@@ -15,31 +20,54 @@ function headline({ numbers: { v3, hold }, crash }) {
   ]);
 }
 
-function proof({ groups, random }) {
-  const count = (test) => groups.filter(({ numbers: n }) => test(n)).length;
+// Edge: one tick is one percent of the random runs.
+function edge({ groups, random }) {
   const beaten = random.together.sharpe;
-  const safe = count((n) => -n.v3.drawdown < 0.2);
-  const rows = [
-    [
-      beaten >= 0.95,
-      `Edge: ${beaten >= 0.95 ? "passed" : "did not pass"}`,
-      `Better Sharpe than ${percent(beaten, 0)} of ${random.runs.toLocaleString("en-US")} runs with the votes moved to other dates. Proof needs 95%.`,
-    ],
-    [
-      safe === 3,
-      `Risk: ${safe === 3 ? "passed" : "did not pass"}`,
-      `Worst drop below 20% in ${safe} of 3 groups. We set both lines before the test.`,
-    ],
-  ];
+  const good = beaten >= 0.95;
+  const runs = random.runs.toLocaleString("en-US");
+  byId("edgeTitle").innerHTML = `${mark(good ? 1 : -1)}Edge: ${good ? "passed" : "did not pass"}`;
+  gauge(byId("gauge"), {
+    value: beaten,
+    need: 0.95,
+    center: percent(beaten, 0),
+    note: `of ${runs} random runs`,
+  });
+  byId("edgeGroups").innerHTML = groups
+    .map((_, i) => {
+      const { sharpe } = random.groups[i];
+      const scale = ruler(parts(51, [sharpe, LIME], [0.95, CORAL]), 0.95);
+      return `<div class="row"><span>Group ${i + 1}</span><b>${percent(sharpe, 0)}</b>${scale}</div>`;
+    })
+    .join("");
+  byId("edgeNote").textContent =
+    `Version 3 has a better Sharpe than ${percent(beaten, 0)} of ${runs} runs with the votes moved to other dates. Proof needs 95%, the white line. The red ticks are the missing part.`;
+}
+
+// Risk: one tick is one percent of the account.
+function risk({ groups }) {
+  const safe = groups.filter(({ numbers }) => -numbers.v3.drawdown < 0.2).length;
+  byId("riskTitle").innerHTML = `${mark(safe === 3 ? 1 : -1)}Risk: ${safe === 3 ? "passed" : "did not pass"}`;
+  byId("riskGroups").innerHTML = groups
+    .map(({ numbers: { v3, hold } }, i) => {
+      const scale = ruler(parts(71, [-v3.drawdown / 0.7, LIME], [-hold.drawdown / 0.7, PEACH]), 0.2 / 0.7);
+      return `<div class="row"><span>Group ${i + 1}</span><b>${percent(-v3.drawdown)} <em>${percent(-hold.drawdown)}</em></b>${scale}</div>`;
+    })
+    .join("");
+  byId("riskNote").textContent =
+    `The worst drop from the highest value. The white line is our limit, 20%. Version 3 stayed below it in ${safe} of 3 groups. We set both lines, edge and risk, before the test.`;
+}
+
+function proof({ groups }) {
+  const count = (test) => groups.filter(({ numbers: n }) => test(n)).length;
   const compare = [
     [(n) => n.v3.yearly > n.hold.yearly, "More profit than buy and hold"],
     [(n) => n.v3.sharpe > n.hold.sharpe, "Better Sharpe (profit for the risk) than buy and hold"],
     [(n) => n.v3.sharpe > n.v2_rules.sharpe, "Better Sharpe than the rules of version 2"],
   ];
-  checks("checks", [
-    ...rows,
-    ...compare.map(([test, text]) => [count(test) === 3, text, `${count(test)} of 3 groups`]),
-  ]);
+  checks(
+    "checks",
+    compare.map(([test, text]) => [count(test) === 3, text, `${count(test)} of 3 groups`]),
+  );
 }
 
 // The five factors, and what gives a vote for or against.
@@ -63,7 +91,7 @@ function smallBoard(version, openDecision) {
   byId("smallBoardTitle").textContent = `Votes on ${date}, in the crash`;
   byId("smallBoardNote").textContent =
     `${buys === 1 ? "1 stock" : buys ? `${buys} stocks` : "No stock"} had a buy vote on this day, and the three accounts held ${held} stocks in total. ` +
-    "Mint means more votes for, and red means more votes against. Select a stock to see its reasons.";
+    "Green means more votes for, and red means more votes against. Select a stock to see its reasons.";
   byId("smallBoard").innerHTML = rows
     .map(
       ({ name, total }) =>
@@ -76,13 +104,20 @@ function smallBoard(version, openDecision) {
   });
 }
 
-function limitTables({ limits, limits_off: off }, group) {
-  const write = (text) => (text.includes("missed") ? `<span class="missed">${text}</span>` : text);
-  table(
-    "limits",
-    ["Target or limit", "In this group"],
-    limits.map((row) => [row.rule, write(capital(row.groups[group]))]),
-  );
+// Each limit is at two thirds of its ruler. One tick is 5% of the limit.
+function limitRulers({ limits, limits_off: off }, group) {
+  byId("limits").innerHTML = limits
+    .map(({ rule, groups, used }) => {
+      const text = capital(groups[group]);
+      const state = text.includes("missed") ? ' class="missed"' : "";
+      if (!used) return `<div class="row long"><span>${rule}</span><small>${text}</small></div>`;
+      const share = used[group];
+      const goal = rule.startsWith("Profit");
+      const inside = [Math.min(share, 1) / 1.5, goal ? "var(--violet)" : LIME];
+      const scale = ruler(parts(31, inside, [share / 1.5, CORAL]), 1 / 1.5, 5);
+      return `<div class="row long"><span>${rule}</span>${scale}<small${state}>${text}</small></div>`;
+    })
+    .join("");
   table(
     "limitsOff",
     ["Off", "Per year", "Worst drop", "Sharpe"],
@@ -123,6 +158,8 @@ export function overview(data, version, openDecision) {
   byId("together").textContent =
     `All groups together: ${percent(together.v3.yearly)} per year with a worst drop of ${percent(-together.v3.drawdown)}. ` +
     `Buy and hold: ${percent(together.hold.yearly)} with ${percent(-together.hold.drawdown)}.`;
+  edge(v3);
+  risk(v3);
   proof(v3);
   factorTable(version, data.reasons);
   smallBoard(version, openDecision);
@@ -146,11 +183,15 @@ export function overview(data, version, openDecision) {
     (i) => {
       const { curves, years } = v3.groups[i];
       headline(v3.groups[i]);
-      limitTables(v3, i);
-      growthChart("growth", v3.days, curves, {
-        hold: "Buy and hold",
-        v2_rules: "Older rules (version 2)",
-        v3: "Version 3",
+      limitRulers(v3, i);
+      const names = { hold: "Buy and hold", v2_rules: "Older rules (version 2)", v3: "Version 3" };
+      growthChart("growth", v3.days, curves, names, {
+        period: { from: "2007-10-09", to: "2009-03-09", name: "The crash" },
+        onDay(day) {
+          dots(byId("worth"), `$${curves.v3[day].toFixed(2)}`);
+          byId("worthDay").textContent =
+            `on ${v3.days[day]}. Point at the chart, or touch it, to see another week.`;
+        },
       });
       yearChart("years", years, { v3: "Version 3", hold: "Buy and hold" });
     },

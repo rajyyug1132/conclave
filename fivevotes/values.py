@@ -21,23 +21,45 @@ class Measure:
     kind: str  # how to write it: percent, number, times, share or count
     plus: str  # when the vote is +1
     minus: str  # when the vote is -1
+    # For the ruler on the page, from "against" to "for": the left end, the level for -1,
+    # the level for +1, and the right end.
+    ruler: tuple[float, float, float, float]
 
 
 MEASURES = {
-    "trend": Measure("from the 200-day average", "percent", "above +2%", "below -2%"),
-    "strength": Measure(
-        "place in the group (100% is best)", "share", "above 66.7%", "33.3% or lower"
+    "trend": Measure(
+        "from the 200-day average",
+        "percent",
+        "above +2%",
+        "below -2%",
+        (-0.3, -0.02, 0.02, 0.3),
     ),
-    "dip": Measure("normal moves in 5 days", "number", "-1.00 or lower", "+1.00 or higher"),
-    "calm": Measure("the normal price movement", "times", "below 0.90", "above 1.30"),
+    "strength": Measure(
+        "place in the group (100% is best)",
+        "share",
+        "above 66.7%",
+        "33.3% or lower",
+        (0, 1 / 3, 2 / 3, 1),
+    ),
+    "dip": Measure(
+        "normal moves in 5 days", "number", "-1.00 or lower", "+1.00 or higher", (3, 1, -1, -3)
+    ),
+    "calm": Measure(
+        "the normal price movement", "times", "below 0.90", "above 1.30", (2, 1.3, 0.9, 0.4)
+    ),
     "heartbeat": Measure(
-        "unplanned SEC reports in 30 days", "count", "0", "2 or more, and far above normal"
+        "unplanned SEC reports in 30 days",
+        "count",
+        "0",
+        "2 or more, and far above normal",
+        (6, 2, 0, 0),
     ),
     "profit growth": Measure(
         "profit against one year before",
         "percent",
         "above +10%",
         "below -10%",
+        (-0.5, -0.1, 0.1, 0.5),
     ),
 }
 

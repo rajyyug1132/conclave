@@ -5,15 +5,15 @@ export const signed = (value) => (value > 0 ? `+${value}` : `${value}`);
 export const sum = (values) => values.reduce((a, b) => a + b, 0);
 export const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
-// The version that a page shows is mint, and the older one is steel.
+// The version that a page shows has the bright color, and the older one is violet.
 export const COLORS = {
-  v3: "var(--mint)",
-  v2: "var(--mint)",
-  v2_rules: "var(--steel)",
-  v1: "var(--steel)",
-  hold: "var(--brass)",
+  v3: "var(--lime)",
+  v2: "var(--lime)",
+  v2_rules: "var(--violet)",
+  v1: "var(--violet)",
+  hold: "var(--peach)",
 };
-const VOTE_COLORS = { 1: "#6fe3b0", 0: "#7d9488", "-1": "#ff8b78" };
+const VOTE_COLORS = { 1: "var(--lime)", 0: "#7f8696", "-1": "var(--coral)" };
 const MARKS = { 1: ["yes", "M4 12l5 5L20 6"], 0: ["zero", "M5 12h14"], "-1": ["no", "M6 6l12 12M18 6L6 18"] };
 
 export function mark(vote) {
@@ -23,7 +23,7 @@ export function mark(vote) {
 
 // Five small bars: one for each vote.
 export function pips(votes, dark = false) {
-  const color = (v) => (dark ? `rgba(8,25,18,${v === 0 ? 0.28 : v > 0 ? 0.9 : 0.5})` : VOTE_COLORS[v]);
+  const color = (v) => (dark ? `rgba(16,24,4,${v === 0 ? 0.28 : v > 0 ? 0.9 : 0.5})` : VOTE_COLORS[v]);
   return `<span class="pips">${votes.map((v) => `<i style="background:${color(v)}"></i>`).join("")}</span>`;
 }
 

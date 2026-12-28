@@ -69,7 +69,7 @@ We made three versions. Version 3 is the last one. We froze its rules, pushed th
 |---|---|
 | Decision system and factors | [How version 3 decides](#how-version-3-decides), `fivevotes/factors.py`, `fivevotes/v3.py`, and the "Decisions" page of the demo. [BACKTEST.md](BACKTEST.md) shows why we chose each factor, one source for each, and if it helped |
 | Backtest | [BACKTEST.md](BACKTEST.md): the comparison, predictions, targets, luck tests, costs, each limit that acted, each year. `trades_v3.csv` and `trades_v2.csv`: all 867 and 509 trades with their five values and votes |
-| Code | [Files](#files), and 46 tests in `tests/` that need no download |
+| Code | [Files](#files), and 47 tests in `tests/` that need no download |
 | Risk rules | [Risk limits of version 3](#risk-limits-of-version-3), with the worst result for each limit |
 | Limits, and the AI log | [ONE_PAGE.md](ONE_PAGE.md) |
 | Choices that we made alone | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
@@ -132,7 +132,7 @@ python -m fivevotes all                      # everything: download, sealed test
 Or one step at a time:
 
 ```bash
-python -m pytest                             # 46 tests, no download
+python -m pytest                             # 47 tests, no download
 python -m http.server -d web                 # the demo page, with the saved numbers
 
 python -m fivevotes fetch                    # Yahoo Finance prices and SEC EDGAR filing dates, about 1.5 minutes

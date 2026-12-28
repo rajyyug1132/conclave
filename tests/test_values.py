@@ -59,3 +59,15 @@ def test_every_value_can_be_written():
     texts = {name: written(name, 0.0425) for name in MEASURES}
     assert texts["trend"] == "+4.25%" and texts["calm"] == "0.04 times"
     assert written("trend", np.nan) == "no data" and written("profit growth", 50) == "+999% or more"
+
+
+def test_rulers_of_the_page_show_the_frozen_levels(market):  # noqa: F811
+    """Just outside the two levels of the ruler, the vote is -1 and +1. Between them, it is 0."""
+    for name, measure_ in MEASURES.items():
+        if name == "heartbeat":  # its level for -1 also needs the normal rate of the company
+            continue
+        left, against, good, right = measure_.ruler
+        tiny = (right - left) * 1e-6
+        for value, vote in ((against - tiny, -1), ((against + good) / 2, 0), (good + tiny, 1)):
+            table = pd.DataFrame(value, index=market.close.index, columns=market.close.columns)
+            assert (votes_from(name, table, market, Settings()) == vote).all(axis=None), name

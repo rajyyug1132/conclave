@@ -1,6 +1,7 @@
 // Version 1: factor switches, luck test and all versions that we tried.
 import { byId, capital, COLORS, percent } from "./format.js";
 import { lineChart } from "./charts.js";
+import { parts, ruler } from "./rulers.js";
 
 const label = (name) => (name === "heartbeat" ? "Filing heartbeat" : capital(name));
 
@@ -49,11 +50,11 @@ function luck(data) {
   byId("luck").innerHTML = data.names
     .map(
       (name) =>
-        `<div class="meter">${label(name)}<i><u style="width:${shuffle[name] * 100}%"></u><s></s></i><b>${percent(shuffle[name], 0)}</b></div>`,
+        `<div class="row"><span>${label(name)}</span><b>${percent(shuffle[name], 0)}</b>${ruler(parts(51, [shuffle[name], "var(--violet)"]), 0.95)}</div>`,
     )
     .join("");
   byId("luckNote").textContent =
-    "Share of 500 runs with random dates that the real system beats. The dashed line is 95%. No factor reaches it.";
+    "Share of 500 runs with random dates that the real system beats. The white line is 95%. No factor reaches it.";
 }
 
 function tables(data) {

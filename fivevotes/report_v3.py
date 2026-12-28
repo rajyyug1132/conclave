@@ -411,7 +411,10 @@ def plan_text() -> list[str]:
 
 
 def limits() -> list[dict]:
-    """Each target or limit: what we found in each group. A text with "missed" was not met."""
+    """Each target or limit: what we found in each group. A text with "missed" was not met.
+
+    used: the worst value (or the average profit) as a share of the limit, for the page's rulers.
+    """
     groups = [group["v3"] for group in saved()["test"]]
     events = [group["events"] for group in saved()["test"]]
 
@@ -433,9 +436,9 @@ def limits() -> list[dict]:
         for group, n in zip(groups, acted("month loss"), strict=True)
     ]
     shares = [held_values(lab, lab.test()).div(lab.test().equity, axis=0) for lab in labs()]
-    stocks = [f"largest {share.max().max():.1%}" for share in shares]
+    stocks = [float(share.max().max()) for share in shares]
     sectors = [
-        f"largest {sector_shares(lab, share).max().max():.1%}"
+        float(sector_shares(lab, share).max().max())
         for lab, share in zip(labs(), shares, strict=True)
     ]
     halves = [f"started {n} times" for n in acted("half size starts")]
@@ -443,16 +446,31 @@ def limits() -> list[dict]:
         f"{text}; the stop acted {group['sold_by']['stop']} times"
         for text, group in zip(met("worst_trade", 0.01, 2), saved()["test"], strict=True)
     ]
+    losses_used = [-group["worst_trade"] / 0.01 for group in groups]
+    months_used = [-group["worst_month"] / RULES.month_loss for group in groups]
+    drops_used = [-group["drawdown"] / RULES.total_loss for group in groups]
     rows = [
-        ["Profit in one month: 1%", *profit],
-        ["Loss on one trade: 1% of the account, with costs", *losses],
-        ["One stock: 10% at a buy, back to 10% above 12%", *stocks],
-        ["One sector: 25% at a buy, back to 25% above 30%", *sectors],
-        ["Loss in one month: no new buys after 5%", *months],
-        ["Half size: from 10% below the highest value", *halves],
-        ["Total drop: sell all at 20% and stay out", *met("drawdown", RULES.total_loss)],
+        ("Profit in one month: 1%", profit, [a / 0.01 for a in average]),
+        ("Loss on one trade: 1% of the account, with costs", losses, losses_used),
+        (
+            "One stock: 10% at a buy, back to 10% above 12%",
+            [f"largest {x:.1%}" for x in stocks],
+            [x / RULES.stock_high for x in stocks],
+        ),
+        (
+            "One sector: 25% at a buy, back to 25% above 30%",
+            [f"largest {x:.1%}" for x in sectors],
+            [x / RULES.sector_high for x in sectors],
+        ),
+        ("Loss in one month: no new buys after 5%", months, months_used),
+        ("Half size: from 10% below the highest value", halves, None),
+        (
+            "Total drop: sell all at 20% and stay out",
+            met("drawdown", RULES.total_loss),
+            drops_used,
+        ),
     ]
-    return [{"rule": rule, "groups": groups} for rule, *groups in rows]
+    return [{"rule": rule, "groups": texts, "used": used} for rule, texts, used in rows]
 
 
 def targets_text() -> list[str]:

@@ -22,13 +22,13 @@ export function table(id, head, rows) {
 }
 
 // curves: { v3: [...], hold: [...] }. The last name is the main line.
-export function growthChart(id, days, curves, names) {
+export function growthChart(id, days, curves, names, options) {
   const keys = Object.keys(names);
   const lines = keys.map((key, i) => {
     const main = i === keys.length - 1;
     return { name: names[key], color: COLORS[key], values: curves[key], width: main ? 3 : 2, fill: main };
   });
-  lineChart(byId(id), days, lines);
+  lineChart(byId(id), days, lines, options);
 }
 
 // years: { v3: { 2007: 0.1 }, hold: {...} }

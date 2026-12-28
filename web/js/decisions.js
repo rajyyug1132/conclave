@@ -1,6 +1,7 @@
 // The vote board, and the five votes of one stock on one day.
 import { byId, capital, choice, mark, percent, pips, signed, sum } from "./format.js";
 import { voteChart } from "./charts.js";
+import { ruler } from "./rulers.js";
 import { loadValues, valueOf } from "./values.js";
 import { decide, isBright, ranking, tileStyle, unpack } from "./votes.js";
 
@@ -13,15 +14,25 @@ function tile({ name, votes, total, trade }) {
     aria-pressed="${name === stock}" style="${tileStyle(total)}">${name}<b>${signed(total)}</b>${pips(votes, isBright(total))}</button>`;
 }
 
+// The scale of one factor: red ticks give -1, green ticks give +1, and the white line is the value.
+function scale({ number, ruler: [left, against, good, right] }) {
+  const place = (value) => Math.min(1, Math.max(0, (value - left) / (right - left)));
+  const colors = Array.from({ length: 41 }, (_, i) => {
+    const at = i / 40;
+    return at >= place(good) ? "var(--lime)" : at <= place(against) ? "var(--coral)" : null;
+  });
+  return ruler(colors, number === null ? null : place(number), 0);
+}
+
 // One vote, its reason, and the measured value with the levels that give +1 and -1.
 function ballot(name, vote, measured) {
   const value = measured
-    ? `<small class="value"><strong>${measured.value}</strong> ${measured.label}</small>
-       <small>+1: ${measured.plus}. -1: ${measured.minus}.</small>`
+    ? `<small class="value"><strong>${measured.value}</strong> ${measured.label}</small>${scale(measured)}
+       <small class="ends"><span>-1: ${measured.minus}</span><span>+1: ${measured.plus}</span></small>`
     : "";
   return `<li>${mark(vote)}
-    <span>${LABELS[name] || capital(name)}<small>${capital(reasons[name][vote])}</small>${value}</span>
-    <b>${signed(vote)}</b></li>`;
+    <span>${LABELS[name] || capital(name)}<small>${capital(reasons[name][vote])}</small></span>
+    <b>${signed(vote)}</b>${value && `<div>${value}</div>`}</li>`;
 }
 
 async function ballots(votes) {
@@ -61,16 +72,20 @@ function board() {
 function detail() {
   const { votes, total, trade, action } = decide(version, stock, day);
   byId("stock").value = stock;
+  byId("detail").dataset.action = action;
   byId("verdict").textContent = `${signed(total)} votes: ${action}`;
   const rule = `Buy at ${signed(version.buy)} or more, sell at ${signed(version.sell)} or less.`;
-  byId("verdictNote").textContent = `${rule} ${result(action, trade)}`;
+  byId("verdictNote").innerHTML = `${rule} ${result(action, trade)}`.replace(
+    /\d{4}-\d\d-\d\d/g,
+    "<time>$&</time>", // a date stays on one line
+  );
   ballots(votes);
   const first = Math.max(0, day - 59);
   const totals = Array.from({ length: day - first + 1 }, (_, i) =>
     sum(unpack(version.votes[stock], first + i)),
   );
   voteChart(byId("history"), totals, version.buy, (t) =>
-    t > 0 ? "var(--mint)" : t < 0 ? "var(--coral)" : "var(--soft)",
+    t > 0 ? "var(--lime)" : t < 0 ? "var(--coral)" : "var(--soft)",
   );
 }
 

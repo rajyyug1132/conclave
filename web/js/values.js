@@ -22,6 +22,7 @@ const FORMATS = {
 export function valueOf(file, stock, name, k, day) {
   const measure = file.measures[name];
   const saved = file.stocks[stock][k][day];
-  const value = saved === null ? "no data" : FORMATS[measure.kind](saved / file.steps[measure.kind]);
-  return { ...measure, value };
+  const number = saved === null ? null : saved / file.steps[measure.kind];
+  const value = number === null ? "no data" : FORMATS[measure.kind](number);
+  return { ...measure, number, value };
 }

@@ -2,23 +2,23 @@
 // the first holds votes 1 to 4 in base 3, the second holds vote 5.
 import { sum } from "./format.js";
 
-// From -5 (red) to +5 (mint). Bright tiles need dark text.
+// From -5 (red) to +5 (lime). Bright tiles need dark text.
 const TILE_COLORS = [
-  "#bd4a39",
-  "#a34838",
-  "#7f4035",
-  "#5f3730",
-  "#3c352f",
-  "#24382f",
-  "#24503d",
-  "#2c7a5a",
-  "#4bb088",
-  "#5ccb9b",
-  "#6fe3b0",
+  "#d1503f",
+  "#b0402f",
+  "#8d3529",
+  "#6b2f2a",
+  "#4a2d30",
+  "#343844",
+  "#3c4a2c",
+  "#51682a",
+  "#7d9f33",
+  "#98c03a",
+  "#b4e043",
 ];
 export const isBright = (total) => total >= 3;
 export const tileStyle = (total) =>
-  `background: ${TILE_COLORS[total + 5]}; color: ${isBright(total) ? "#08291c" : "#fff"}`;
+  `background: ${TILE_COLORS[total + 5]}; color: ${isBright(total) ? "#101804" : "#fff"}`;
 
 export function unpack(text, day) {
   let code = text.charCodeAt(day * 2) - 35;

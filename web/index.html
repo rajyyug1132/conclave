@@ -5,7 +5,7 @@
   <title>Conclave: five factors vote on each stock</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conclave: five factors vote each day to buy, sell or stay out. Backtest with costs, random votes and sealed tests.">
-  <meta name="theme-color" content="#0c1713">
+  <meta name="theme-color" content="#1b1f29">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -19,16 +19,17 @@
   <script type="module" src="js/app.js" onerror="loadAgain()"></script>
 </head>
 <body>
-  <nav class="rail" aria-label="Pages">
-    <a class="logo" href="#overview"><img src="icon.svg" alt="" width="34" height="34"><span>Conclave</span></a>
-    <a class="item" href="#overview"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 6-8"/></svg><span>Overview</span></a>
-    <a class="item" href="#decisions"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Decisions</span></a>
-    <a class="item" href="#trades"><svg viewBox="0 0 24 24"><path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/></svg><span>Trades</span></a>
-    <a class="item" href="#version2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M16 3l5 0 0 5"/></svg><span>Version 2</span></a>
-    <a class="item" href="#version1"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM8 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg><span>Version 1</span></a>
-    <a class="item" href="#sealed"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg><span>Sealed<span class="wide"> test</span></span></a>
-    <p class="fine">Historical data only. No real money. This is not financial advice.</p>
-  </nav>
+  <header class="head">
+    <a class="logo" href="#overview"><img src="icon.svg" alt="" width="32" height="32"><span>Conclave</span></a>
+    <nav aria-label="Pages">
+      <a class="item" href="#overview"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 6-8"/></svg><span>Overview</span></a>
+      <a class="item" href="#decisions"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Decisions</span></a>
+      <a class="item" href="#trades"><svg viewBox="0 0 24 24"><path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/></svg><span>Trades</span></a>
+      <a class="item" href="#version2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M16 3l5 0 0 5"/></svg><span>Version 2</span></a>
+      <a class="item" href="#version1"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM8 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg><span>Version 1</span></a>
+      <a class="item" href="#sealed"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg><span>Sealed<span class="wide-word"> test</span></span></a>
+    </nav>
+  </header>
 
   <main>
     <p id="status" role="status">Loading the backtest.</p>
@@ -41,25 +42,23 @@
         </div>
         <div class="choice" id="group" role="group" aria-label="Group of new stocks"></div>
       </header>
-      <dl class="figures" id="figures"></dl>
-      <div class="split wide-left">
-        <article class="card">
-          <h2>Value of $1.00</h2>
+      <div class="bento">
+        <article class="card glow green wide">
+          <div class="worth">
+            <h2>Value of $1.00 in version 3</h2>
+            <div class="dots" id="worth"></div>
+            <p id="worthDay"></p>
+          </div>
           <div class="chart tall" id="growth"></div>
+          <dl class="figures" id="figures"></dl>
         </article>
-        <article class="card">
-          <h2>What did the test prove?</h2>
-          <ul class="checks" id="checks"></ul>
-          <p class="note">Only companies that still exist are in this test, so 2008 looks better than it was. We would not trade this system.</p>
+        <article class="card glow violet narrow" id="edge">
+          <h2 id="edgeTitle"></h2>
+          <div class="gauge" id="gauge"></div>
+          <div class="rows" id="edgeGroups"></div>
+          <p class="note" id="edgeNote"></p>
         </article>
-      </div>
-      <div class="split">
-        <article class="card">
-          <h2>How it decides</h2>
-          <div class="scroll"><table class="words" id="factors"></table></div>
-          <p class="note" id="factorsNote"></p>
-        </article>
-        <article class="card">
+        <article class="card glow red wide">
           <div class="bar">
             <h2 id="smallBoardTitle"></h2>
             <a class="more" href="#decisions">Open the vote board</a>
@@ -67,42 +66,54 @@
           <div id="smallBoard"></div>
           <p class="note" id="smallBoardNote"></p>
         </article>
-      </div>
-      <div class="split">
-        <article class="card">
-          <h2>Risk limits</h2>
-          <div class="scroll"><table class="limits" id="limits"></table></div>
-          <p class="note">A sale because of a limit happens at the next open, so a loss can go past it. We never borrow, and we never sell short.</p>
+        <article class="card narrow" id="risk">
+          <h2 id="riskTitle"></h2>
+          <div class="legend"><span><i style="background: var(--lime)"></i>Version 3</span><span><i style="background: var(--peach)"></i>Buy and hold</span></div>
+          <div class="rows" id="riskGroups"></div>
+          <p class="note" id="riskNote"></p>
         </article>
-        <article class="card">
-          <h2>What if one limit is off?</h2>
-          <div class="scroll"><table class="limits" id="limitsOff"></table></div>
-          <p class="note">We calculated this after the test, and we changed no rule. Two limits never acted, so the test says nothing about them. Half size cost profit in groups 1 and 3, and it saved group 2.</p>
+        <article class="card half">
+          <h2>Each limit, and how much of it was used</h2>
+          <div class="rows" id="limits"></div>
+          <p class="note">The white line is the limit or the target. A sale because of a limit happens at the next open, so a loss can go past it. We never borrow, and we never sell short.</p>
         </article>
-      </div>
-      <div class="split">
-        <article class="card">
+        <div class="half stack">
+          <article class="card">
+            <h2>Against the other systems</h2>
+            <ul class="checks" id="checks"></ul>
+            <p class="note">Only companies that still exist are in this test, so 2008 looks better than it was. We would not trade this system.</p>
+          </article>
+          <article class="card">
+            <h2>What if one limit is off?</h2>
+            <div class="scroll"><table class="limits" id="limitsOff"></table></div>
+            <p class="note">We calculated this after the test, and we changed no rule. Two limits never acted, so the test says nothing about them. Half size cost profit in groups 1 and 3, and it saved group 2.</p>
+          </article>
+        </div>
+        <article class="card wide">
+          <h2>Profit in each year</h2>
+          <div class="chart" id="years"></div>
+          <p class="note" id="yearsNote"></p>
+        </article>
+        <article class="card narrow">
+          <h2>All three groups</h2>
+          <div class="scroll"><table class="tight" id="groups"></table></div>
+          <p class="note">Profit per year, and the worst drop below it. "Older rules" are the same five factors with the rules of version 2. They made more profit here, and we do not go back to them, because we would choose with knowledge of the answer.</p>
+        </article>
+        <article class="card half">
+          <h2>How it decides</h2>
+          <div class="scroll"><table class="words" id="factors"></table></div>
+          <p class="note" id="factorsNote"></p>
+        </article>
+        <article class="card half">
+          <h2>What we predicted before the test</h2>
+          <ul class="checks" id="predictions3"></ul>
+        </article>
+        <article class="card full">
           <h2>Why these factors, and did they help?</h2>
           <div class="scroll"><table class="words" id="sources"></table></div>
           <p class="note">"Helped" is the change of the Sharpe in groups 1, 2 and 3. No factor helped in all three. We found the sources after we chose the factors, and later studies are less positive for trend, strength and calm. The AI proposed the heartbeat, and a close idea was already published in 2017.</p>
         </article>
-        <div class="stack">
-          <article class="card">
-            <h2>What we predicted before the test</h2>
-            <ul class="checks" id="predictions3"></ul>
-          </article>
-          <article class="card">
-            <h2>All three groups</h2>
-            <div class="scroll"><table class="tight" id="groups"></table></div>
-            <p class="note">Profit per year, and the worst drop below it. "Older rules" are the same five factors with the rules of version 2. They made more profit here, and we do not go back to them, because we would choose with knowledge of the answer.</p>
-          </article>
-        </div>
       </div>
-      <article class="card">
-        <h2>Profit in each year</h2>
-        <div class="chart" id="years"></div>
-        <p class="note" id="yearsNote"></p>
-      </article>
     </section>
 
     <section class="page" id="decisions" hidden>
@@ -126,7 +137,7 @@
           <div id="board"></div>
           <div class="scale"><span>-5, all against</span><i></i><span>+5, all for</span><b class="held-key"></b><span>in a portfolio</span></div>
         </article>
-        <article class="card" id="detail">
+        <article class="card glow" id="detail">
           <div class="bar"><h2>Votes for</h2><select id="stock" aria-label="Stock"></select></div>
           <p id="verdict"></p>
           <p id="verdictNote"></p>
@@ -169,7 +180,7 @@
       </header>
       <dl class="figures" id="figures2"></dl>
       <div class="split wide-left">
-        <article class="card">
+        <article class="card glow green">
           <h2>Value of $1.00</h2>
           <div class="chart tall" id="growth2"></div>
         </article>
@@ -219,7 +230,7 @@
         </div>
       </header>
       <div class="split wide-left">
-        <article class="card">
+        <article class="card glow green">
           <h2>Value of $1.00</h2>
           <div class="chart tall" id="switchChart"></div>
         </article>
@@ -232,7 +243,7 @@
       <div class="split thirds">
         <article class="card">
           <h2>Better than random dates?</h2>
-          <div id="luck"></div>
+          <div class="rows" id="luck"></div>
           <p class="note" id="luckNote"></p>
         </article>
         <article class="card">
@@ -265,11 +276,11 @@
       </div>
       <div id="sealAfter" tabindex="-1" hidden>
         <div class="split wide-left">
-          <article class="card">
+          <article class="card glow green">
             <h2>Value of $1.00 after the seal was opened</h2>
             <div class="chart tall" id="sealedChart"></div>
           </article>
-          <article class="card verdict">
+          <article class="card glow red">
             <h2>It failed</h2>
             <p id="sealedText"></p>
             <ol class="checks" id="sealedChecks"></ol>
@@ -283,7 +294,7 @@
       </div>
     </section>
 
-    <footer>Prices: Yahoo Finance. Reports: SEC EDGAR.</footer>
+    <footer>Historical data only. No real money. This is not financial advice. Prices: Yahoo Finance. Reports: SEC EDGAR.</footer>
   </main>
 </body>
 </html>
