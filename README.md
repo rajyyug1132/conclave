@@ -95,7 +95,7 @@ All other cases are 0. All votes have the same weight. The system decides after 
 
 | Rule | Worst result: group 1, 2, 3 | What it did |
 |---|---|---|
-| One trade loses at most 1% of the account, with both costs. The stop is fixed, 8 average daily ranges below the buy price | 1.09%, 1.00%, 1.05% | the stop acted 26, 18 and 14 times |
+| One trade can lose about 1% of the account, with both costs. The stop is fixed, 8 average daily ranges below the buy price | 1.09%, 1.00%, 1.05% | the stop acted 26, 18 and 14 times |
 | At most 10% in one stock at a buy. Above 12% at the close, sell back to 10% | 10.7%, 11.2%, 11.1% | the sale never acted |
 | At most 25% in one sector at a buy. Above 30% at the close, sell back to 25% | 25.2%, 25.4%, 25.5% | the sale never acted |
 | No new buys for the rest of the month after a 5% loss | 6.8%, 7.0%, 6.4% | acted 4, 2 and 3 times |
@@ -116,7 +116,7 @@ At most 12 stocks. No borrowing and no short selling. Each buy and each sell cos
 - **No future data.** A test cuts the data at random days, and the votes must stay the same. All 867 buys of version 3 and all 509 buys of version 2 happened at the open of the trading day after the decision, and the report stops if one did not.
 - **A second simulator.** `tests/second_simulator.py` is written only from the text of `V3_PLAN.md`. It gives the same account value on each day.
 - **The log.** `runs.log` has the backtest runs that we used to build, choose and report versions 1 and 2. It does not have the scores of single factors (`v2-factors` prints them), the shuffled runs, the runs that only draw the page, repeats in a clean copy, and version 3.
-- **Small changes between downloads.** Yahoo rounds the prices a little differently each time (at most 0.00015% between our downloads for version 3). That can change a vote when two stocks are almost equal. In both of our repeats, the same strength vote changed on 7 June 2012 (SSP). One sale did not happen, and some later trades of group 2 changed: 295 trades and not 296, a Sharpe of 0.43 and not 0.44, and the same profit of 2.9% per year. **So you will probably see 0.43.** Both pass lines had the same result. The groups of version 2 stayed the same. In version 1, the first period moved between 7.7% and 7.8% per year, and some variants that we did not choose moved more, for example +4/-2 from 5.4% to 6.6%.
+- **Small changes between downloads.** Yahoo rounds the prices a little differently each time (at most 0.00015% between our downloads for version 3). That can change a vote when two stocks are almost equal. In both of our repeats, the same strength vote changed on 7 June 2012 (SSP). One sale did not happen, and some later trades of group 2 changed: 295 trades and not 296, a Sharpe of 0.43 and not 0.44, and the same profit of 2.9% per year. **So you can see 0.43 or 0.44.** Both pass lines had the same result. The groups of version 2 stayed the same. In version 1, the first period moved between 7.7% and 7.8% per year, and some variants that we did not choose moved more, for example +4/-2 from 5.4% to 6.6%.
 
 ## Run it
 

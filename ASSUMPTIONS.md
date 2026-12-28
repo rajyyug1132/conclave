@@ -4,7 +4,7 @@ Each line is a choice that we made without outside confirmation. Version 3 is fi
 
 ## Version 3: the choices that the rules left open
 
-Yyug gave the rules of version 3 ([V3_PLAN.md](V3_PLAN.md)). These details were not in his rules. The AI assistant chose them before the freeze, and he can review them here.
+An AI reviewer proposed the rules of version 3 ([V3_PLAN.md](V3_PLAN.md)), and Yyug accepted them. These details were not in those rules. The AI assistant chose them before the freeze, and Yyug can review them here.
 
 | Choice | What we took | Why |
 |---|---|---|
@@ -17,7 +17,7 @@ Yyug gave the rules of version 3 ([V3_PLAN.md](V3_PLAN.md)). These details were 
 | First month | The loss counts from the start value | There is no month before |
 | Stop on the day of the buy | It can act on the same day | The price can fall on that day too |
 | Average daily range | 20 trading days, as in version 1 | We did not want a new number |
-| Start of the filing count | 23 August 2004, when the SEC changed the item codes | From Yyug. The normal rate of a company needs two years of reports, so the first heartbeat votes are in September 2006, before the test starts |
+| Start of the filing count | 23 August 2004, when the SEC changed the item codes | The AI reviewer proposed this date, and Yyug accepted it. The normal rate of a company needs two years of reports, so the first heartbeat votes are in September 2006, before the test starts |
 | The same company | The first four letters of the name in the SEC file of 2006, or two words, must be the same as in the member list | A ticker can belong to another company today. This found WM (Waste Management, not Washington Mutual), MNST and YUM |
 | Fixed random number | 2007 | It is the first year of the test. We drew one time |
 | Moved votes | All shifts of at least 60 trading days from both ends, the same shift in all groups: 1,642 runs | A very small shift is almost the real system |
